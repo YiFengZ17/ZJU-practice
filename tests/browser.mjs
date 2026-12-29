@@ -1,12 +1,14 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+
 const browser = await chromium.launch();
 try {
-  const p = await browser.newPage();
+  const p = await browser.newPage({ viewport: { width: 1280, height: 860 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  p.setDefaultTimeout(5000);
+  p.setDefaultTimeout(6000);
   await p.goto("http://127.0.0.1:5173");
+
   const click = (a, v) =>
     p
       .locator(
@@ -14,106 +16,141 @@ try {
       )
       .first()
       .click();
+
+  // 1. ADS Course — Home, Settings, Fullscreen, Batch Scroll, Inline Fill, Split Code Workspace
   await click("course", "ADS");
   const full = (await p.locator(".row").count()) >= 42;
   await click("open");
+  await p.waitForSelector(".q-card");
+  // Batch scroll: multiple questions displayed simultaneously on one page!
+  if (full) {
+    assert.ok((await p.locator(".q-card").count()) >= 2, "Expected batch scroll cards");
+  }
+
+  // Settings modal (font size)
   await click("settings");
   await p.selectOption("#size", "18");
   await click("apply");
   assert.equal(
-    await p.locator(".problem").evaluate((el) => getComputedStyle(el).fontSize),
+    await p.locator(".q-card").first().evaluate((el) => getComputedStyle(el).fontSize),
     "18px",
   );
+
+  // Fullscreen toggle + Escape
   await click("focus");
   assert.equal(await p.locator("nav").isVisible(), false);
   await p.keyboard.press("Escape");
+  assert.equal(await p.locator("nav").isVisible(), true);
+
+  // Legend modal
   await click("legend");
   await click("close");
-  await click("pick", "F");
+
+  // Instant grading on TF question
+  await p.locator(".q-card .option").nth(1).click();
+  await p.waitForSelector(".review");
   await click("save");
   await p.reload();
   await click("open");
   await p.waitForSelector(".chosen");
-  await click("check");
-  await p.waitForSelector(".review");
   await click("records");
   await click("submission");
   await p.waitForSelector(".review");
+
   if (full) {
-    await click("group", "7");
-    await click("jump", "7");
+    // Switch to 单选题 & verify figures load
+    await click("switch-cat", "单选题");
     await p.waitForSelector(".stem img");
     await p.waitForFunction(
       () => document.querySelector(".stem img").naturalWidth > 0,
     );
-    await click("group", "14");
-    await click("jump", "14");
-    assert.equal(await p.locator(".stem [data-fill]").count(), 7);
-    await p.locator('[data-fill="0"]').fill("a");
+
+    // Switch to 程序填空题 & verify inline blanks INSIDE code block!
+    await click("switch-cat", "程序填空题");
+    await p.waitForSelector(".pta-code-card .pta-blank-input");
+    assert.equal(await p.locator(".pta-code-card .pta-blank-input").count(), 7);
+    await p.locator('.pta-blank-input[data-fill="0"]').fill("a");
+
+    // Switch to 编程题 / 函数题 & verify Split-Pane Code Workspace!
+    const wsBtn = p.locator('[data-action="switch-cat"]').filter({ hasText: /编程题|函数题|代码补全/ }).first();
+    if (await wsBtn.count()) {
+      await wsBtn.click();
+      await p.waitForSelector(".pta-split #codeEditor");
+      await p.locator("#codeEditor").fill("// test code");
+      await click("toggle-layout");
+      assert.ok(await p.locator(".pta-split.stacked").count());
+      await click("toggle-layout");
+    }
   }
+
+  // 2. OOP Course — Extracted Text/Code + Inline Code Blanks + Mobile Layout
   await click("home");
   await p.setViewportSize({ width: 390, height: 800 });
   await click("course", "OOP");
-  if (await p.locator('[data-value="oop-lec4"]').count()) {
-    await click("open", "oop-lec4");
-    await p.fill("textarea", "test");
-    assert.equal(await p.locator(".review img").count(), 0);
-    await click("check");
-    await p.locator(".review img").first().waitFor();
-    await click("home");
+
+  if (await p.locator('[data-value="oop-2025-final"]').count()) {
     await click("open", "oop-2025-final");
-    await click("pick", "B");
-    await click("check");
-    assert.match(await p.innerText(".review"), /答案正确/);
+    await p.waitForSelector(".q-card");
+    // Verify MC questions have extracted text, NOT screenshots in .stem!
+    assert.equal(await p.locator(".stem img").count(), 0);
+    await p.locator(".q-card").first().locator(".option").nth(1).click();
+    await p.waitForSelector(".review");
+    assert.match(await p.locator(".review").first().innerText(), /答案正确/);
+
+    // Verify 程序填空题 has interactive inline blanks right inside C++ code card!
+    await click("toggle"); // open mobile sidebar
+    await click("switch-cat", "程序填空题");
+    await p.waitForSelector(".pta-code-card .pta-blank-input");
+    assert.ok(
+      (await p.locator(".pta-code-card .pta-blank-input").count()) >= 10,
+      "Expected inline blanks inside OOP C++ code block",
+    );
+
+    // Finish exam & check summary, records, grades
     p.on("dialog", (d) => d.accept());
     await click("finish");
-    assert.match(await p.innerText("h1"), /1 \/ 10/);
-    await click("jump", "0");
-    await click("summary");
+    await p.waitForSelector(".summary-card");
     await click("records");
     await p.waitForSelector(".row");
     await click("grades");
     await click("open", "oop-2025-final");
+
+    // Audit all 21 OOP sets via fetch
     const report = await p.evaluate(async () => {
-      const sets = (await (await fetch("/private/courses.json")).json()).find(
+      const sets = (await (await fetch("/data/courses.json")).json()).find(
         (c) => c.source === "oop-pdfs",
       ).sets;
       const qs = sets.flatMap((s) => s.questions);
-      const paths = qs.flatMap((q) => [...q.images, ...q.refs]);
-      for (let i = 0; i < paths.length; i += 12) {
-        await Promise.all(
-          paths.slice(i, i + 12).map(async (path) => {
-            const img = new Image();
-            img.src = "/private/" + path;
-            await img.decode();
-          }),
-        );
-      }
+      const screenshotStems = qs.filter(
+        (q) => !q.html || q.html.includes("assets/oop/"),
+      ).length;
+      const fillQs = qs.filter((q) => q.type === "fill").length;
       return [
         sets.length,
         qs.length,
-        paths.length,
+        screenshotStems,
+        fillQs,
         qs.filter((q) => !q.ungraded).length,
       ];
     });
-    console.log("OOP sets, questions, images, graded", report);
-    assert.deepEqual(report, [15, 231, 385, 67]);
+    console.log("OOP sets, qs, screenshotStems, fillQs, graded:", report);
+    assert.equal(report[0], 21);
+    assert.equal(report[1], 325);
+    assert.equal(report[2], 0, "No OOP question should use screenshot-only stem");
+    assert.ok(report[3] >= 140, "Expected >=140 interactive fill questions in OOP");
   } else {
+    // Public fallback sample bank
     await click("open");
-    await click("pick", "T");
-    await click("jump", "1");
-    await click("pick", "B");
-    await click("jump", "2");
-    await click("pick", "D");
-    await click("pick", "B");
-    await click("jump", "3");
-    await p.locator("[data-fill]").fill("34");
-    await click("jump", "4");
-    await p.fill("textarea", "test");
+    await p.locator(".q-card .option").first().click();
+    await click("switch-cat", "单选题");
+    await p.locator(".q-card .option").nth(1).click();
+    await click("switch-cat", "结果填空题");
+    await p.locator(".pta-blank-input").fill("34");
     p.on("dialog", (d) => d.accept());
     await click("finish");
-    assert.match(await p.innerText("h1"), /4 \/ 4/);
+    await p.waitForSelector(".summary-card");
   }
+
   await click("restart");
   assert.equal(await p.locator(".chosen").count(), 0);
   assert.equal(

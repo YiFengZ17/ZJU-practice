@@ -9,25 +9,34 @@
       "questions": [
         {
           "type": "tf",
+          "label": "1-1",
+          "score": 2,
           "stem": "C++ 的 class 中，未指定访问权限的成员默认为 private。",
+          "html": "<p>C++ 的 <code>class</code> 中，未指定访问权限的成员默认为 <code>private</code>。</p>",
           "answer": "T",
           "explanation": "class 默认私有，struct 默认公有。"
         },
         {
           "type": "mc",
+          "label": "2-1",
+          "score": 3,
           "stem": "以下哪个声明表示类 A 的拷贝构造函数？",
+          "html": "<p>以下哪个声明表示类 <code>A</code> 的拷贝构造函数？</p>",
           "options": [
-            "A();",
-            "A(const A&);",
-            "A& operator=(const A&);",
-            "~A();"
+            "<code>A();</code>",
+            "<code>A(const A&amp;);</code>",
+            "<code>A&amp; operator=(const A&amp;);</code>",
+            "<code>~A();</code>"
           ],
           "answer": "B",
           "explanation": "B 通过对同类对象的常量引用构造新对象。C 是拷贝赋值运算符。"
         },
         {
           "type": "multi",
+          "label": "3-1",
+          "score": 4,
           "stem": "哪些成员函数可以是虚函数？",
+          "html": "<p>以下哪些成员函数可以声明为 <code>virtual</code> 虚函数？</p>",
           "options": [
             "构造函数",
             "析构函数",
@@ -39,15 +48,24 @@
         },
         {
           "type": "fill",
-          "stem": "填写输出结果。假设已包含 iostream。\nstruct A { int x = 3; };\nint main() { A a; A b = a; ++b.x; std::cout << a.x << b.x; }",
+          "category": "结果填空题",
+          "label": "4-1",
+          "score": 4,
+          "stem": "填写输出结果。假设已包含 iostream。",
+          "html": "<p>阅读以下 C++ 程序，填写输出结果：</p><pre><code class=\"language-cpp\">#include &lt;iostream&gt;\nstruct A { int x = 3; };\nint main() {\n    A a;\n    A b = a;\n    ++b.x;\n    std::cout &lt;&lt; a.x &lt;&lt; b.x;\n}</code></pre><p>输出：<input></p>",
           "answer": ["34"],
-          "explanation": "拷贝后两个对象各自持有一个整数。"
+          "explanation": "默认拷贝构造进行成员逐个拷贝，两个对象各自持有一个独立的 x。"
         },
         {
           "type": "prog",
+          "label": "7-1",
+          "score": 10,
+          "title": "前置 ++ 运算符重载",
           "stem": "为类 Counter 编写前置 ++ 运算符，递增成员 value 并返回当前对象的引用。",
+          "html": "<p>为类 <code>Counter</code> 编写前置 <code>++</code> 运算符成员函数，递增成员 <code>value</code> 并返回当前对象的引用。</p><pre><code class=\"language-cpp\">class Counter {\n    int value = 0;\npublic:\n    // 请实现前置 ++ 运算符\n};</code></pre>",
+          "reference_code": "Counter& operator++() {\n    ++value;\n    return *this;\n}",
           "answer": "Counter& operator++() { ++value; return *this; }",
-          "explanation": "返回引用可以支持连续前置递增。"
+          "explanation": "前置递增返回当前对象的引用，以支持连续递增如 ++(++c)。"
         }
       ]
     }
