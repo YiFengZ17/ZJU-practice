@@ -7,7 +7,7 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.setDefaultTimeout(6000);
-  await p.goto("http://127.0.0.1:5173");
+  await p.goto(process.env.BASE_URL || "http://127.0.0.1:5173");
 
   const click = (a, v) =>
     p
@@ -157,6 +157,34 @@ try {
     await p.evaluate(() => document.documentElement.scrollWidth),
     390,
   );
+  // Exercise actual production title renderers, including the previously missed code pager.
+  if (full) {
+    await p.route("**/data/pintia.json", async route => {
+      const sets = await (await route.fetch()).json();
+      for (const q of sets.find(s => +s.no === 3).questions) {
+        q.title = "![fig](a.png) [title](url) $$x^2$$ " + "\\[a+b\\]";
+      }
+      await route.fulfill({json:sets});
+    });
+    await p.setViewportSize({width:1280,height:860});
+    await p.goto((process.env.BASE_URL || "http://127.0.0.1:5173") + "#ADS");
+    await p.reload();
+    await click("open","lecture-3");
+    const inline = async selector => {
+      const el = p.locator(selector).first();
+      assert.equal(await el.locator(".katex").count(),2,selector);
+      assert.equal(await el.locator(".katex-display,.katex-error").count(),0,selector);
+      assert.ok(!(await el.innerText()).includes("a.png"));
+    };
+    await click("list");
+    await inline("table.data tbody button");
+    await click("jump");
+    await click("switch-cat","程序填空题");
+    await inline(".q-title");
+    await click("switch-cat","编程题");
+    await inline(".pager strong");
+    await inline("#wsLeftScroll h1");
+  }
   assert.deepEqual(errors, []);
   console.log("browser ok, full ADS:", full);
 } finally {

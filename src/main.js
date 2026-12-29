@@ -1,7 +1,8 @@
+import { read, write, progress as getProgress, persist, invalidate } from "./progress.js";
 import {
   adapt,
   answered,
-  grade,
+  scorePaper,
   gradeDetail,
   hasProgress,
   isCodeType,
@@ -14,6 +15,7 @@ import {
   enhanceStem,
   escapeText as esc,
   math,
+  makeBlankHtml,
   plainToHtml,
   rich,
 } from "./content.js";
@@ -47,75 +49,62 @@ const courses = Object.values(
 const baseUrl = (import.meta.env.BASE_URL || "./").replace(/\/?$/, "/");
 const ads = courses.find((c) => c.id === "ADS");
 let local = false;
-if (ads) {
-  try {
-    const data = await Promise.all(
-      ["exams", "pintia"].map(async (file) => {
-        const res = await fetch(baseUrl + "data/" + file + ".json");
-        if (!res.ok) throw new Error(res.statusText);
-        return res.json();
-      }),
-    );
-    ads.sets = [...adapt(...data), ...ads.sets.filter((s) => s.id !== "intro")];
+async function json(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + " " + response.status);
+  return response.json();
+}
+
+const data = name => json(baseUrl + "data/" + name + ".json");
+const extra = import.meta.env.DEV
+  ? json("/private/courses.json").catch(() => data("courses"))
+  : data("courses");
+
+await Promise.all([
+  ads && Promise.all([data("exams"), data("pintia")]).then(banks => {
+    ads.sets = [...adapt(...banks), ...ads.sets.filter(s => s.id !== "intro")];
     local = true;
-  } catch {
-    console.info("使用示例题库");
-  }
-}
-try {
-  let extra = null;
-  if (import.meta.env.DEV) {
-    try {
-      const devRes = await fetch("/private/courses.json");
-      if (devRes.ok && devRes.headers.get("content-type")?.includes("application/json")) {
-        extra = await devRes.json();
-      }
-    } catch {
-      /* fallback to public data */
+  }).catch(() => console.info("使用示例题库")),
+  extra.then(items => {
+    for (const item of items) {
+      const match = courses.find(c => c.id === item.id);
+      if (!match) courses.push(item);
+      else if (item.source === "oop-pdfs")
+        match.sets = [...item.sets, ...match.sets.filter(s => s.id !== "basics")];
+      else match.sets.push(...item.sets);
     }
-  }
-  if (!extra) {
-    const pubRes = await fetch(baseUrl + "data/courses.json");
-    if (pubRes.ok && pubRes.headers.get("content-type")?.includes("application/json")) {
-      extra = await pubRes.json();
-    }
-  }
-  if (Array.isArray(extra)) {
-    for (const item of extra) {
-      const match = courses.find((c) => c.id === item.id);
-      if (match && item.source === "oop-pdfs")
-        match.sets = [
-          ...item.sets,
-          ...match.sets.filter((s) => s.id !== "basics"),
-        ];
-      else if (match) match.sets.push(...item.sets);
-      else courses.push(item);
-    }
-  }
-} catch (error) {
-  console.error("补充题库加载失败", error);
-}
+  }).catch(error => console.error("补充题库加载失败", error)),
+]);
 
 const app = document.querySelector("#app");
-const key = "zju-practice:v1";
-const records = JSON.parse(localStorage.getItem(key) || "{}");
+const settings = {size:15, clock:true, instant:true, single:false, ...read("practice-settings")};
+const saveSettings = () => write("practice-settings", JSON.stringify(settings));
+let pending, syncEditor;
+function commitEditor() {
+  const sync = syncEditor;
+  syncEditor = null;
+  sync?.();
+}
 function save() {
-  localStorage.setItem(key, JSON.stringify(records));
+  commitEditor();
+  clearTimeout(pending);
+  pending = null;
+  const error = set && persist(course, set);
+  if (error) queueMicrotask(() => toast(error));
+  return !error;
 }
-
-const settings = JSON.parse(
-  localStorage.getItem("practice-settings") ||
-    '{"size":15,"clock":true,"instant":true,"single":false}',
-);
-if (settings.instant === undefined) settings.instant = true;
-if (settings.single === undefined) settings.single = false;
-function saveSettings() {
-  localStorage.setItem("practice-settings", JSON.stringify(settings));
+function scheduleSave() {
+  clearTimeout(pending);
+  pending = setTimeout(save, 250);
 }
-
+function flush() {
+  if (pending || syncEditor) save();
+}
+let lastCourse;
+try { lastCourse = localStorage.getItem("course"); } catch {}
 let course =
   courses.find((c) => "#" + c.id === location.hash) ||
-  courses.find((c) => c.id === localStorage.getItem("course")) ||
+  courses.find((c) => c.id === lastCourse) ||
   ads ||
   courses[0];
 let filter = "全部",
@@ -130,14 +119,9 @@ let filter = "全部",
   drawerCollapsed = true,
   splitPct = 48;
 
-const state = (s) =>
-  (records[course.id + "/" + s.id] ??= {
-    draft: {},
-    checked: {},
-    notes: {},
-    history: [],
-    index: 0,
-  });
+const state = s => getProgress(course, s, set === s);
+window.addEventListener("storage", e => invalidate(e.key, set && state(set)));
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
 const count = (s) => Object.values(state(s).draft).filter(answered).length;
 const total = (c) => c.sets.reduce((n, s) => n + s.questions.length, 0);
 
@@ -164,19 +148,23 @@ function categoryIcon(cat) {
   return icon(SquarePen, 16);
 }
 
-function groups(s = set) {
-  const seen = [...new Set(s.questions.map(questionCategory))];
-  return seen.sort((a, b) => {
-    const ia = typeOrder.indexOf(a),
-      ib = typeOrder.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  });
+const categories = new WeakMap();
+function groups() {
+  if (!categories.has(set)) {
+    const map = new Map();
+    set.questions.forEach((q, i) => {
+      const category = questionCategory(q);
+      if (!map.has(category)) map.set(category, []);
+      map.get(category).push(i);
+    });
+    const rank = c => typeOrder.includes(c) ? typeOrder.indexOf(c) : Infinity;
+    categories.set(set, {map, names:[...map.keys()].sort((a,b) => rank(a)-rank(b))});
+  }
+  return categories.get(set).names;
 }
-
-function members(cat, s = set) {
-  return s.questions
-    .map((q, j) => (questionCategory(q) === cat ? j : -1))
-    .filter((j) => j >= 0);
+function members(cat) {
+  groups();
+  return categories.get(set).map.get(cat) || [];
 }
 
 function statusOf(j, s = set) {
@@ -193,13 +181,8 @@ function statusOf(j, s = set) {
   return hasProgress(v) ? "filled" : "";
 }
 
-function setScoreInfo(s) {
-  const max = s.questions.reduce(
-    (sum, q) => sum + (typeof q.score === "number" ? q.score : 0),
-    0,
-  );
-  return max;
-}
+const points = questions => questions.reduce((sum, q) => sum + (Number(q.score) || 0), 0);
+const groupPoints = ids => points(ids.map(i => set.questions[i]));
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -321,9 +304,9 @@ setInterval(() => {
   const r = state(set);
   r.elapsed = (r.elapsed || 0) + 1;
   updateClock();
-  if (r.elapsed % 10 === 0) save();
+  pending ??= setTimeout(save, 9000);
 }, 1000);
-window.addEventListener("pagehide", save);
+window.addEventListener("pagehide", flush);
 
 function modal(title, content) {
   const dialog = app.querySelector("dialog");
@@ -447,15 +430,12 @@ function examOverview() {
   if (!set) return home();
   const r = state(set);
   const cats = groups();
-  const maxScore = setScoreInfo(set);
+  const maxScore = points(set.questions);
   const answeredCount = count(set);
   const catRows = cats.map((cat) => {
     const ids = members(cat);
     const doneCnt = ids.filter((j) => hasProgress(r.draft[j])).length;
-    const catScore = ids.reduce(
-      (sum, j) => sum + (typeof set.questions[j].score === "number" ? set.questions[j].score : 0),
-      0,
-    );
+    const catScore = groupPoints(ids);
     return [
       btn("switch-cat", esc(cat), "link", cat),
       ids.length,
@@ -497,10 +477,7 @@ function panel(i) {
     r = state(set),
     cats = groups(),
     ids = members(curr);
-  const catScore = ids.reduce(
-    (sum, j) => sum + (typeof set.questions[j].score === "number" ? set.questions[j].score : 0),
-    0,
-  );
+  const catScore = groupPoints(ids);
   return `<div class="side-scroll">
     <div class="line heading">题目总览<span>作答 / 题数</span></div>
     ${cats
@@ -557,17 +534,11 @@ function questionLabel(j) {
   return groups().indexOf(cat) + 1 + "-" + (members(cat).indexOf(j) + 1);
 }
 
-function questionTitle(j) {
-  const q = set.questions[j],
-    no = questionLabel(j);
-  const cleaned = cleanTitle(q.title);
-  if (cleaned) return no + " " + cleaned;
-  const plain = String(q.html || q.stem || "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  if (plain) return no + " " + plain.slice(0, 48) + (plain.length > 48 ? "…" : "");
-  return no + " " + questionCategory(q);
+function questionTitle(q) {
+  const title = cleanTitle(q.title);
+  if (title) return title;
+  const plain = String(q.html || q.stem || "").replace(/<[^>]+>/g, " ").trim();
+  return cleanTitle(plain.slice(0, 48)) + (plain.length > 48 ? "…" : "") || questionCategory(q);
 }
 
 /* ---------- Problem List Table (list view) ---------- */
@@ -593,10 +564,9 @@ function list(i = index) {
               wrong: "答案错误",
               self: "已提交 · 自评",
             }[st] || "未作答";
-          const displayTitle = cleanTitle(q.title) || questionTitle(j).replace(/^[^\s]+\s+/, "");
           return [
             esc(questionLabel(j)),
-            btn("jump", esc(displayTitle), "link", j),
+            btn("jump", esc(questionTitle(q)), "link", j),
             q.score != null ? esc(q.score) : "—",
             esc(stText),
           ];
@@ -638,25 +608,17 @@ function optionColsClass(options, isHtml) {
   return "cols-1";
 }
 
+function verdict(d) {
+  if (d.result === null) return {label:"请自评", cls:"self"};
+  if (d.result) return {label:"答案正确", cls:"ok"};
+  if (d.partial) return {label:"部分正确", cls:"partial"};
+  return {label:"答案错误", cls:"bad"};
+}
+
 function renderReviewHtml(q, v, locked) {
   if (!locked) return "";
   const d = gradeDetail(q, v);
-  const verdictLabel =
-    d.result === true
-      ? "答案正确"
-      : d.partial
-        ? "部分正确"
-        : d.result === false
-          ? "答案错误"
-          : "请自评";
-  const verdictCls =
-    d.result === true
-      ? "ok"
-      : d.partial
-        ? "partial"
-        : d.result === false
-          ? "bad"
-          : "self";
+  const {label: verdictLabel, cls: verdictCls} = verdict(d);
   const answerText = Array.isArray(q.answer)
     ? q.answer
         .map((a, k) => `[${k + 1}] ${Array.isArray(a) ? a.join(" / ") : a}`)
@@ -690,14 +652,7 @@ function formatExplain(text) {
   return esc(text).replace(/`([^`\n]+)`/g, "<code>$1</code>");
 }
 
-function renderQuestionCard(j) {
-  const r = state(set),
-    q = set.questions[j],
-    v = r.draft[j],
-    locked = !!r.checked[j],
-    d = gradeDetail(q, v);
-
-  const label = questionLabel(j);
+function questionContent(q) {
   const rightMeta = [
     q.author ? `作者 ${esc(q.author)}` : "",
     q.author ? "单位 浙江大学" : "",
@@ -712,58 +667,43 @@ function renderQuestionCard(j) {
       ? scansHtml(q.images, "题面")
       : plainToHtml(q.stem, q.type === "fill");
 
+  const origScanToggle =
+    import.meta.env.DEV && q.origImages && q.origImages.length
+      ? `<details class="orig-scans"><summary>查看原卷扫描对照</summary>${scansHtml(q.origImages, "原卷")}</details>`
+      : "";
+
+  return {rightMeta, stemContent, origScanToggle};
+}
+
+function renderQuestionCard(j) {
+  const r = state(set),
+    q = set.questions[j],
+    v = r.draft[j],
+    locked = !!r.checked[j];
+
+  const label = questionLabel(j);
+  const { rightMeta, stemContent, origScanToggle } = questionContent(q);
   let controlsHtml = "";
-  if (q.type === "tf") {
-    controlsHtml = `<div class="controls opts-tf">
-      ${["T", "F"]
-        .map((letter) => {
-          const chosen = v === letter;
-          const cls = [
-            "option",
-            chosen ? "chosen" : "",
-            locked && q.answer === letter ? "opt-right" : "",
-            locked && chosen && q.answer !== letter ? "opt-wrong" : "",
-          ]
-            .filter(Boolean)
-            .join(" ");
-          return `<button type="button" data-action="pick" data-q="${j}" data-value="${letter}" class="${cls}" aria-pressed="${chosen}" ${locked ? "disabled" : ""}><i>${letter}</i></button>`;
-        })
-        .join("")}
-    </div>`;
-  } else if (q.type === "mc" || q.type === "multi") {
-    const opts = q.options || [];
-    const gridCls = optionColsClass(opts, !!q.html);
-    controlsHtml = `<div class="controls opts-grid ${gridCls} ${q.type === "multi" ? "multi" : ""}">
-      ${opts
-        .map((o, k) => {
-          const letter = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[k];
-          const chosen = String(v || "").includes(letter);
-          const isRight = locked && String(q.answer || "").includes(letter);
-          const cls = [
-            "option",
-            chosen ? "chosen" : "",
-            isRight ? "opt-right" : "",
-            locked && chosen && !isRight ? "opt-wrong" : "",
-          ]
-            .filter(Boolean)
-            .join(" ");
-          return `<button type="button" data-action="pick" data-q="${j}" data-value="${letter}" class="${cls}" aria-pressed="${chosen}" ${locked ? "disabled" : ""}><i>${letter}.</i><div class="option-body">${q.html ? rich(o) : esc(o)}</div></button>`;
-        })
-        .join("")}
-    </div>`;
+  if (["tf", "mc", "multi"].includes(q.type)) {
+    const tf = q.type === "tf";
+    const opts = tf ? ["T", "F"] : q.options;
+    const layout = tf ? "opts-tf" : "opts-grid " + optionColsClass(opts, !!q.html) + (q.type === "multi" ? " multi" : "");
+    controlsHtml = `<div class="controls ${layout}">${opts.map((o,k) => {
+      const letter = tf ? o : String.fromCharCode(65 + k);
+      const chosen = String(v || "").includes(letter);
+      const right = locked && String(q.answer || "").includes(letter);
+      const cls = ["option", chosen && "chosen", right && "opt-right", locked && chosen && !right && "opt-wrong"].filter(Boolean).join(" ");
+      const body = tf ? `<i>${letter}</i>` : `<i>${letter}.</i><div class="option-body">${q.html ? rich(o) : esc(o)}</div>`;
+      return `<button type="button" data-action="pick" data-q="${j}" data-value="${letter}" class="${cls}" aria-pressed="${chosen}" ${locked ? "disabled" : ""}>${body}</button>`;
+    }).join("")}</div>`;
   } else if (q.type === "fill") {
     // Inline inputs will be hydrated inside .stem; add a hidden marker if fallback needed
-    controlsHtml = `<div class="controls fill-fallback" data-fill-fallback="${j}"></div>`;
+    controlsHtml = `<div class="controls fill-fallback"></div>`;
   } else {
     controlsHtml = `<div class="controls">
       <textarea data-q="${j}" placeholder="输入作答或草稿，提交后对照参考解析自评…" ${locked ? "readonly" : ""}>${esc(v || "")}</textarea>
     </div>`;
   }
-
-  const origScanToggle =
-    import.meta.env.DEV && q.origImages && q.origImages.length
-      ? `<details class="orig-scans"><summary>查看原卷扫描对照</summary>${scansHtml(q.origImages, "原卷")}</details>`
-      : "";
 
   const showInstantCheckBtn =
     !locked && (!settings.instant || (q.type !== "tf" && q.type !== "mc"));
@@ -808,37 +748,14 @@ function hydrateQuestionCard(cardEl, j) {
   if (stem) {
     enhanceStem(stem, q, j, v, locked, d);
   }
-  // If fill question has no inline .pta-blank-input in stem, render clean labeled inputs in fallback container
-  if (q.type === "fill" && Array.isArray(q.answer)) {
-    const inlineInputs = cardEl.querySelectorAll(".pta-blank-input");
-    const fb = cardEl.querySelector(`[data-fill-fallback="${j}"]`);
-    if (inlineInputs.length === 0 && fb) {
-      fb.innerHTML =
-        '<div class="fallback-fill"><small>按参考文本比对，等价写法请自行核对。</small>' +
-        q.answer
-          .map((_, k) => {
-            const val = Array.isArray(v) ? (v[k] ?? "") : "";
-            const ok = d.blankResults?.[k];
-            const stCls =
-              locked && ok === true
-                ? " is-right"
-                : locked && ok === false
-                  ? " is-wrong"
-                  : "";
-            return `<label><span>[${k + 1}]</span><span class="pta-blank-wrap${stCls}"><input type="text" class="pta-blank-input" data-q="${j}" data-fill="${k}" value="${esc(val)}" placeholder="填空 ${k + 1}" style="width:28ch" ${locked ? "readonly" : ""}></span></label>`;
-          })
-          .join("") +
-        "</div>";
-    }
+  const fallback = cardEl.querySelector(".fill-fallback");
+  if (fallback && Array.isArray(q.answer) && !stem.querySelector(".pta-blank-input")) {
+    fallback.innerHTML = '<div class="fallback-fill"><small>按参考文本比对，等价写法请自行核对。</small>' +
+      q.answer.map((_, k) => `<label><span>[${k + 1}]</span>${makeBlankHtml(k, q, j, v, locked, d)}</label>`).join("") +
+      "</div>";
   }
-  const qHead = cardEl.querySelector(".q-head");
-  if (qHead) math(qHead, { inlineOnly: true });
-  const stemEl = cardEl.querySelector(".stem");
-  if (stemEl) math(stemEl);
-  const ctrlEl = cardEl.querySelector(".controls");
-  if (ctrlEl) math(ctrlEl, { inlineOnly: true });
-  const revEl = cardEl.querySelector(".review");
-  if (revEl) math(revEl);
+  cardEl.querySelectorAll(".q-head, .controls, .stem, .review").forEach(el =>
+    math(el, {inlineOnly: el.matches(".q-head, .controls")}));
 }
 
 function refreshQuestionCard(j) {
@@ -923,6 +840,8 @@ function show(i, opts = {}) {
 function syncLineNumbers(textarea, gutter) {
   if (!textarea || !gutter) return;
   const lineCount = Math.max(1, textarea.value.split("\n").length);
+  if (gutter.dataset.lines === String(lineCount)) return;
+  gutter.dataset.lines = lineCount;
   let text = "";
   for (let n = 1; n <= lineCount; n++) text += n + "\n";
   gutter.textContent = text;
@@ -944,25 +863,14 @@ function showCodeWorkspace(i) {
   const title = cleanedTitle ? `${label} ${cleanedTitle}` : label + " " + cat;
   const prevIdx = pos > 0 ? ids[pos - 1] : null;
   const nextIdx = pos + 1 < ids.length ? ids[pos + 1] : null;
-  const stemContent = q.html
-    ? rich(q.html)
-    : q.images
-      ? scansHtml(q.images, "题面")
-      : plainToHtml(q.stem, false);
-  const note = (r.notes && r.notes[i]) || "";
-  const rightMeta = [
-    q.author ? `作者 ${esc(q.author)}` : "",
-    q.author ? "单位 浙江大学" : "",
-    !q.author && q.sourcePages ? `原卷第 ${q.sourcePages.join("、")} 页` : "",
-  ]
-    .filter(Boolean)
-    .join("　");
+  const { rightMeta, stemContent, origScanToggle } = questionContent(q);
+  const note = r.notes[i] || "";
 
   frame(
     `<div class="pager">
       <div style="display:flex;align-items:center;gap:8px">
         ${btn("toggle", icon(PanelLeft, 16), "fold-btn")}
-        ${btn("group-list", "‹ " + esc(cat), "link", i)}
+        ${btn("group", "‹ " + esc(cat), "link", i)}
       </div>
       <strong>${esc(title)}</strong>
       <div style="display:flex;gap:12px">
@@ -987,7 +895,7 @@ function showCodeWorkspace(i) {
                   <span>${rightMeta}</span>
                 </div>
                 <div class="stem">${stemContent}</div>
-                ${import.meta.env.DEV && q.origImages?.length ? `<details class="orig-scans"><summary>查看原卷扫描对照</summary>${scansHtml(q.origImages, "原卷")}</details>` : ""}`
+                ${origScanToggle}`
               : workspaceTab === "ref"
                 ? locked
                   ? renderReviewHtml(q, v, true)
@@ -1003,13 +911,13 @@ function showCodeWorkspace(i) {
           <span class="lang-pill">C++ (g++)</span>
           <div class="editor-bar-tools">
             ${btn("copy-editor", "复制代码")}
-            ${btn("clear-editor", "清空")}
+            ${r.done ? "" : btn("clear-editor", "清空")}
             ${btn("focus", focus ? "退出全屏" : "全屏")}
           </div>
         </div>
         <div class="code-editor-wrap">
           <div class="code-gutter" id="codeGutter">1</div>
-          <textarea id="codeEditor" class="code-editor-area" data-q="${i}" spellcheck="false" placeholder="// 在此处编写 C++ 代码，Tab 键自动缩进 4 空格…" ${locked && r.done ? "readonly" : ""}>${esc(v)}</textarea>
+          <textarea id="codeEditor" class="code-editor-area" data-q="${i}" spellcheck="false" placeholder="// 在此处编写 C++ 代码，Tab 键自动缩进 4 空格…" ${r.done ? "readonly" : ""}>${esc(v)}</textarea>
         </div>
         <div class="editor-drawer ${drawerCollapsed ? "collapsed" : ""}" id="editorDrawer">
           <div class="editor-drawer-head" data-action="toggle-drawer">
@@ -1032,6 +940,9 @@ function showCodeWorkspace(i) {
     "is-workspace",
   );
 
+  math(app.querySelector(".pager"), {inlineOnly:true});
+  const heading = app.querySelector("#wsLeftScroll h1");
+  if (heading) math(heading, {inlineOnly:true});
   const leftScroll = document.querySelector("#wsLeftScroll");
   if (leftScroll) {
     const stem = leftScroll.querySelector(".stem");
@@ -1048,34 +959,28 @@ function showCodeWorkspace(i) {
     editor.addEventListener("scroll", () => {
       gutter.scrollTop = editor.scrollTop;
     });
-    editor.addEventListener("input", () => {
-      r.draft[i] = editor.value;
-      save();
+    // Coalesce input bursts. Navigation, backgrounding and save drain the frame first.
+    const sync = () => {
+      updateDraft(i, editor.value);
       syncLineNumbers(editor, gutter);
-      updateSidebar(i);
-    });
-    editor.addEventListener("keydown", (e) => {
-      if (e.key === "Tab") {
-        e.preventDefault();
-        const start = editor.selectionStart,
-          end = editor.selectionEnd;
-        editor.value =
-          editor.value.slice(0, start) + "    " + editor.value.slice(end);
-        editor.selectionStart = editor.selectionEnd = start + 4;
-        r.draft[i] = editor.value;
-        save();
-        syncLineNumbers(editor, gutter);
-        updateSidebar(i);
-      }
-    });
+    };
+    editor.oninput = () => {
+      if (editor.readOnly || syncEditor) return;
+      syncEditor = sync;
+      requestAnimationFrame(commitEditor);
+    };
+    editor.onkeydown = e => {
+      if (e.key !== "Tab" || editor.readOnly) return;
+      e.preventDefault();
+      editor.setRangeText("    ", editor.selectionStart, editor.selectionEnd, "end");
+      editor.oninput();
+    };
   }
   const noteEl = document.querySelector("#wsNote");
-  if (noteEl) {
-    noteEl.addEventListener("input", () => {
-      (r.notes ??= {})[i] = noteEl.value;
-      save();
-    });
-  }
+  if (noteEl) noteEl.oninput = () => {
+    r.notes[i] = noteEl.value;
+    scheduleSave();
+  };
 
   // Draggable splitter
   const resizer = document.querySelector("#wsResizer");
@@ -1103,27 +1008,35 @@ function showCodeWorkspace(i) {
   }
 }
 
+function updateDraft(i, value) {
+  const r = state(set);
+  if (r.done) return;
+  const changed = hasProgress(r.draft[i]) !== hasProgress(value) || i !== r.index;
+  r.index = i;
+  r.draft[i] = value;
+  scheduleSave();
+  if (changed) updateSidebar(i);
+}
+
 function bindPaperInputs() {
   const r = state(set);
   app.oninput = (e) => {
     const el = e.target;
     const qIdx = el.dataset.q != null ? Number(el.dataset.q) : index;
     const q = set.questions[qIdx];
-    if (!q) return;
+    if (!q || el.readOnly) return;
     if (el.matches("textarea")) {
-      r.draft[qIdx] = el.value;
+      updateDraft(qIdx, el.value);
     } else if (el.hasAttribute("data-fill")) {
       const len = Array.isArray(q.answer) ? q.answer.length : 1;
       const arr = Array.isArray(r.draft[qIdx])
         ? [...r.draft[qIdx]]
         : Array(len).fill("");
       arr[Number(el.dataset.fill)] = el.value;
-      r.draft[qIdx] = arr;
+      updateDraft(qIdx, arr);
       // Auto-grow inline blank input width smoothly
       el.style.width = Math.max(14, Math.min(54, el.value.length + 4)) + "ch";
-    } else return;
-    save();
-    updateSidebar(qIdx);
+    }
   };
 }
 
@@ -1189,17 +1102,13 @@ function summary() {
   focus = false;
   const r = state(set),
     last = r.history.at(-1);
-  const totalMax = setScoreInfo(set);
-  const scoreGot = set.questions.reduce(
-    (sum, q, i) => sum + gradeDetail(q, r.draft[i]).got,
-    0,
-  );
+  const {got, max, auto, correct} = last?.max != null ? last : scorePaper(set.questions, r.draft);
   frame(
     `<div class="crumb">${btn("home", "← 题集列表")} / ${esc(set.title)}</div>
     <section class="summary-card">
-      <small style="color:var(--muted)">整卷结果 · 按题统计${totalMax ? ` · 自动判分得分 ${Math.round(scoreGot * 10) / 10} / ${totalMax} 分` : ""}</small>
-      <h1 style="margin:8px 0">${last?.auto ? "答对 " + last.correct + " / " + last.auto + " 题" : "已交卷 · 请对照参考解析自评"}</h1>
-      <p style="color:var(--muted)">另有 ${set.questions.length - (last?.auto || 0)} 题需对照参考解析自评，未答的自动批改题计错。</p>
+      <small style="color:var(--muted)">整卷结果 · 按题统计${max ? ` · 自动判分得分 ${got} / ${max} 分` : ""}</small>
+      <h1 style="margin:8px 0">${auto ? "答对 " + correct + " / " + auto + " 题" : "已交卷 · 请对照参考解析自评"}</h1>
+      <p style="color:var(--muted)">另有 ${set.questions.length - auto} 题需对照参考解析自评，未答的自动批改题计错。</p>
       <div class="numbers">${set.questions
         .map((q, i) => {
           const st = statusOf(i);
@@ -1233,22 +1142,13 @@ function checkSingleQuestion(j) {
     q = set.questions[j];
   if (!q || r.checked[j]) return;
   const d = gradeDetail(q, r.draft[j]);
-  const resText =
-    d.result === true
-      ? "答案正确"
-      : d.partial
-        ? "部分正确"
-        : d.result === false
-          ? "答案错误"
-          : "自评";
-  (r.submissions ??= []).push({
+  r.submissions.push({
     at: Date.now(),
     time: new Date().toLocaleString(),
     item: j,
-    result: resText,
+    result: verdict(d).label,
   });
   r.checked[j] = true;
-  save();
 }
 
 app.onclick = (e) => {
@@ -1292,10 +1192,10 @@ app.onclick = (e) => {
   const { action, value } = b.dataset,
     r = set && state(set);
 
+  if (action !== "save") flush();
   switch (action) {
     case "save":
-      save();
-      toast("保存成功");
+      if (save()) toast("保存成功");
       break;
     case "toggle":
       compact = !compact;
@@ -1337,12 +1237,10 @@ app.onclick = (e) => {
     }
     case "clear-editor": {
       const ed = document.querySelector("#codeEditor");
-      if (ed && confirm("清空当前代码草稿？")) {
+      if (ed && !ed.readOnly && confirm("清空当前代码草稿？")) {
         ed.value = "";
-        r.draft[index] = "";
+        ed.oninput();
         save();
-        syncLineNumbers(ed, document.querySelector("#codeGutter"));
-        updateSidebar(index);
       }
       break;
     }
@@ -1406,9 +1304,6 @@ app.onclick = (e) => {
       if (ids.length) show(ids[0], { scrollTo: true });
       break;
     }
-    case "group-list":
-      list(+value);
-      break;
     case "group":
       list(+value);
       break;
@@ -1434,7 +1329,7 @@ app.onclick = (e) => {
       break;
     case "course":
       course = courses.find((c) => c.id === value);
-      localStorage.setItem("course", course.id);
+      write("course", course.id);
       history.replaceState(null, "", "#" + course.id);
       filter = "全部";
       search = "";
@@ -1487,16 +1382,17 @@ app.onclick = (e) => {
           : value;
       index = qIdx;
       r.index = qIdx;
-      save();
       if (settings.instant && (q.type === "tf" || q.type === "mc")) {
         checkSingleQuestion(qIdx);
       }
+      save();
       refreshQuestionCard(qIdx);
       break;
     }
     case "check-one": {
       const qIdx = Number(b.dataset.q);
       checkSingleQuestion(qIdx);
+      save();
       refreshQuestionCard(qIdx);
       break;
     }
@@ -1509,6 +1405,7 @@ app.onclick = (e) => {
     }
     case "check-one-ws": {
       checkSingleQuestion(index);
+      save();
       workspaceTab = "ref";
       drawerCollapsed = false;
       showCodeWorkspace(index);
@@ -1544,15 +1441,10 @@ app.onclick = (e) => {
         )
       )
         return;
-      const results = set.questions.map((item, i) => {
-        r.checked[i] = true;
-        return grade(item, r.draft[i]);
-      });
+      set.questions.forEach((_, i) => {r.checked[i] = true});
       r.history.push({
-        at: Date.now(),
-        time: new Date().toLocaleString(),
-        correct: results.filter(Boolean).length,
-        auto: results.filter((x) => x !== null).length,
+        at: Date.now(), time: new Date().toLocaleString(),
+        ...scorePaper(set.questions, r.draft),
       });
       r.done = true;
       save();
@@ -1564,8 +1456,7 @@ app.onclick = (e) => {
       break;
     case "restart":
       if (confirm("保留历次成绩并清空本次作答？")) {
-        Object.assign(r, { checked: {}, draft: {}, done: false });
-        save();
+        Object.assign(r, { checked: {}, draft: {}, done: false, elapsed: 0 });
         show(0);
       }
       break;
@@ -1575,8 +1466,9 @@ app.onclick = (e) => {
 window.addEventListener("hashchange", () => {
   const target = courses.find((c) => "#" + c.id === location.hash);
   if (target && target !== course) {
+    flush();
     course = target;
-    localStorage.setItem("course", course.id);
+    write("course", course.id);
     filter = "全部";
     search = "";
     home();

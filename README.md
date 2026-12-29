@@ -37,3 +37,7 @@ node tests/browser.mjs # Playwright 端到端交互校验（需先启动开发�
 - ADS 题库数据与配图源自公开项目 [escape-Victor/zju-ads-practice](https://github.com/escape-Victor/zju-ads-practice)，仅供个人复习交流，题目与解析版权归课程组及原作者所有。
 - OOP 题库包含 6 套基于课内展示代码整理的「专题训练」、4 套随堂练习与 11 套历年期中/期末真题（均已提取为纯文本与 C++ 代码，原卷 PDF 与扫描图仅保留在本地 `private/` 目录，不随公开仓库分发）。
 - 仓库推送至 `main` 分支后，通过 `.github/workflows/deploy.yml` 自动测试、构建并部署至 GitHub Pages。
+
+## 回归测试和性能
+
+构建后运行 `npm run test:ui`，首次使用需执行 `npx playwright install chromium`。测试会自行启动和关闭本地服务。运行 `npm run bench` 测量编辑器连续输入和保存。详见[不变量、证明范围与反例](INVARIANTS.md)。

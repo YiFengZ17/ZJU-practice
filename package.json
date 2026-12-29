@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "test:ui": "node tests/ui.mjs",
+    "bench": "node tests/bench.mjs",
     "test": "node --test tests/*.test.js",
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --base=./"

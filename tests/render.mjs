@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch();
 try {
   const p = await browser.newPage();
-  await p.goto("http://127.0.0.1:5173");
+  await p.goto(process.env.BASE_URL || "http://127.0.0.1:5173");
   const report = await p.evaluate(async () => {
     const { rich, math } = await import("/src/content.js");
     const sets = (
@@ -72,6 +72,31 @@ try {
       }
     }
 
+    // Regression bb9b902: all public titles plus generated delimiter/markup combinations.
+    const {cleanTitle} = await import("/src/content.js");
+    const titles = [...sets,...oopSets].flatMap(s => s.questions.map(q => q.title || ""));
+    const html = document.createElement("div");
+    for (const tag of ["th","td","strong","h1"]) {
+      for (const [l,r] of [["$$","$$"], ["$","$"], ["\\[","\\]"], ["\\(","\\)"]]) {
+        for (const expr of ["x", "n^2", "\\frac{1}{n}", "a+b"]) {
+          const node = document.createElement(tag);
+          node.textContent = cleanTitle("![fig](a.png) [link](url) " + l + expr + r + " $unfinished");
+          math(node, {inlineOnly:true});
+          if (node.querySelectorAll(".katex").length !== 1 ||
+              node.querySelector(".katex-display,.katex-error") ||
+              !node.textContent.startsWith("link ") || node.textContent.includes("unfinished"))
+            report.issues.push([tag,l,expr,node.textContent]);
+        }
+      }
+    }
+    for (const title of titles) {
+      html.textContent = cleanTitle(title);
+      math(html, {inlineOnly:true});
+      if (html.querySelector(".katex-display,.katex-error")) report.issues.push(title);
+    }
+    html.textContent = "$$x$$";
+    math(html);
+    if (!html.querySelector(".katex-display")) report.issues.push("body display math lost");
     return report;
   });
   console.log(report);

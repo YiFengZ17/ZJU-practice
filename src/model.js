@@ -68,10 +68,9 @@ export function adapt(exams, lectures) {
 }
 
 export function normCpp(s) {
-  return String(s ?? "")
-    .trim()
-    .replace(/\s+/g, " ")
-    .replace(/\s*([=+\-*/%<>!&|^~?:,;()[\]{}.])\s*/g, "$1");
+  // Preserve quoted text and maximal-munch operators, including ++ and >>.
+  const tokens = String(s ?? "").match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\w]+|>>=|<<=|<=>|->\*|\.\.\.|\+\+|--|->|\.\*|::|<<|>>|&&|\|\||[+\-*/%&|^!=<>]=|\/\/|\/\*|\*\/|\S/gu);
+  return JSON.stringify(tokens || []);
 }
 
 export function blankMatch(expected, actual) {
@@ -85,44 +84,30 @@ export function blankMatch(expected, actual) {
   });
 }
 
-export function grade(q, value) {
-  if (q.ungraded || !["tf", "mc", "multi", "fill"].includes(q.type))
-    return null;
-  if (q.type === "fill") {
-    if (!Array.isArray(q.answer) || !q.answer.length) return null;
-    if (q.answer.every((a) => String(a ?? "").trim() === "?")) return null;
-    return q.answer.every((a, i) => blankMatch(a, value?.[i]));
-  }
-  if (!q.answer || q.answer === "?") return null;
-  return value === q.answer;
-}
+export const grade = (q, value) => gradeDetail(q, value).result;
 
 export function gradeDetail(q, value) {
-  const max = typeof q.score === "number" ? q.score : 0;
-  const res = grade(q, value);
-  if (res === null) return { result: null, got: 0, max, blankResults: null };
-  if (q.type === "fill" && Array.isArray(q.answer)) {
-    const blankResults = q.answer.map((a, i) => blankMatch(a, value?.[i]));
-    let got = 0;
-    if (max > 0) {
-      const weights =
-        Array.isArray(q.blanks) && q.blanks.length === q.answer.length
-          ? q.blanks.map((b) => Number(b?.score) || max / q.answer.length)
-          : q.answer.map(() => max / q.answer.length);
-      blankResults.forEach((ok, i) => {
-        if (ok) got += weights[i];
-      });
-      got = Math.round(got * 10) / 10;
-    }
-    return {
-      result: res,
-      partial: !res && blankResults.some(Boolean),
-      got,
-      max,
-      blankResults,
-    };
+  const max = Number.isFinite(q.score) && q.score > 0 ? q.score : 0;
+  const self = { result: null, got: 0, max, blankResults: null };
+  if (q.ungraded || !q.answer || q.answer === "?") return self;
+  if (["tf","mc","multi"].includes(q.type)) {
+    const result = value === q.answer;
+    return { ...self, result, partial:false, got:result ? max : 0 };
   }
-  return { result: res, partial: false, got: res ? max : 0, max, blankResults: null };
+  if (q.type !== "fill" || !Array.isArray(q.answer) ||
+      q.answer.every(a => String(a ?? "").trim() === "?")) return self;
+  const blankResults = q.answer.map((a,i) => blankMatch(a, value?.[i]));
+  const result = blankResults.every(Boolean);
+  const weights = q.answer.map((_,i) => Number(q.blanks?.[i]?.score));
+  const weighted = weights.every(w => Number.isFinite(w) && w >= 0) &&
+    Math.abs(weights.reduce((a,b) => a+b,0) - max) < 1e-8;
+  const sum = blankResults.reduce((n,ok,i) =>
+    ok ? n + (weighted ? weights[i] : max / blankResults.length) : n, 0);
+  return {
+    result, partial: !result && blankResults.some(Boolean),
+    got: result ? max : Math.min(max, Math.round(sum * 10) / 10),
+    max, blankResults,
+  };
 }
 
 export function answered(value) {
@@ -135,4 +120,17 @@ export function hasProgress(value) {
   return Array.isArray(value)
     ? value.some((x) => String(x ?? "").trim())
     : !!String(value ?? "").trim();
+}
+
+export function scorePaper(questions, draft) {
+  let auto = 0, correct = 0, got = 0, max = 0;
+  questions.forEach((q, i) => {
+    const d = gradeDetail(q, draft[i]);
+    if (d.result === null) return;
+    auto++;
+    if (d.result) correct++;
+    got += d.got;
+    max += d.max;
+  });
+  return { auto, correct, got: Math.round(got * 10) / 10, max };
 }

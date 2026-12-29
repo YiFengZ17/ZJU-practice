@@ -187,7 +187,7 @@ function detectLang(pre) {
   return "C++";
 }
 
-function makeBlankHtml(idx, q, qIndex, value, locked, detail) {
+export function makeBlankHtml(idx, q, qIndex, value, locked, detail) {
   const val = Array.isArray(value) ? (value[idx] ?? "") : "";
   const blankMeta = q.blanks?.[idx];
   const inferredScore =
@@ -282,18 +282,11 @@ export function math(root, { inlineOnly = false } = {}) {
     throwOnError: false,
     ignoredClasses: ["katex", "pta-code-card", "pta-blank-wrap"],
     ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
-    delimiters: inlineOnly
-      ? [
-          { left: "$$", right: "$$", display: false },
-          { left: "\\[", right: "\\]", display: false },
-          { left: "\\(", right: "\\)", display: false },
-          { left: "$", right: "$", display: false },
-        ]
-      : [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "\\(", right: "\\)", display: false },
-          { left: "$", right: "$", display: false },
-        ],
+    delimiters: [
+      { left: "$$", right: "$$", display: !inlineOnly },
+      { left: "\\[", right: "\\]", display: !inlineOnly },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "$", right: "$", display: false },
+    ],
   });
 }
