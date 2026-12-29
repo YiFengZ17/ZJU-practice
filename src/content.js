@@ -260,7 +260,21 @@ export function enhanceStem(container, q, qIndex, value, locked, detail) {
   });
 }
 
-export function math(root) {
+export function cleanTitle(raw) {
+  let s = String(raw ?? "").trim();
+  if (!s) return "";
+  // Strip raw markdown images & links
+  s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+  // Convert display $$...$$ into inline \(...\) so headers/tables never explode vertically
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, "\\($1\\)");
+  // Strip any dangling unclosed $ or $$ from truncated PTA titles
+  if ((s.match(/\$/g) || []).length % 2 === 1) {
+    s = s.replace(/\$[^$]*$/, "").trim();
+  }
+  return s.replace(/\s+/g, " ").trim();
+}
+
+export function math(root, { inlineOnly = false } = {}) {
   root
     .querySelectorAll(".gap")
     .forEach((el, i) => (el.textContent = "[" + (i + 1) + "]"));
@@ -268,11 +282,18 @@ export function math(root) {
     throwOnError: false,
     ignoredClasses: ["katex", "pta-code-card", "pta-blank-wrap"],
     ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
-    delimiters: [
-      { left: "$$", right: "$$", display: true },
-      { left: "\\[", right: "\\]", display: true },
-      { left: "\\(", right: "\\)", display: false },
-      { left: "$", right: "$", display: false },
-    ],
+    delimiters: inlineOnly
+      ? [
+          { left: "$$", right: "$$", display: false },
+          { left: "\\[", right: "\\]", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false },
+        ]
+      : [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false },
+        ],
   });
 }

@@ -10,6 +10,7 @@ import {
 } from "./model.js";
 import {
   buildCodeCardHtml,
+  cleanTitle,
   enhanceStem,
   escapeText as esc,
   math,
@@ -245,7 +246,7 @@ function frame(content, side = "", screen = "home", extraClass = "") {
     .join(" ");
   document.documentElement.style.setProperty("--size", settings.size + "px");
   const name = set ? set.title : "浙江大学《" + course.name + "》";
-  document.title = name + " - 本地练习";
+  document.title = name + " - 浙大刷题台";
   const r = set ? state(set) : null;
   const activeNav =
     screen === "home" || screen === "exam-overview"
@@ -393,7 +394,7 @@ function home() {
     </div>
     <div class="toolbar"><strong>题目集</strong><span>共 ${course.sets.length} 个题集，${total(course)} 道题</span><label>${icon(Search, 16)}<input id="search" type="search" placeholder="搜索题目集" value="${esc(search)}"></label></div>
     <div id="rows"></div>
-    <footer>本地练习 · 作答记录保存在当前浏览器 ${course === ads && local ? ' · <a href="https://github.com/escape-Victor/zju-ads-practice" target="_blank" rel="noopener">ADS 题库来源</a> · 仅供个人复习，题目及解析归课程组与原作者所有。' : ""}</footer>`,
+    <footer>浙大刷题台 · 作答记录保存在当前浏览器 ${course === ads && local ? ' · <a href="https://github.com/escape-Victor/zju-ads-practice" target="_blank" rel="noopener">ADS 题库来源</a> · 仅供个人复习，题目及解析归课程组与原作者所有。' : ""}</footer>`,
     side,
     "home",
   );
@@ -559,8 +560,13 @@ function questionLabel(j) {
 function questionTitle(j) {
   const q = set.questions[j],
     no = questionLabel(j);
-  if (q.title) return no + " " + q.title;
-  if (q.stem && !q.html) return no + " " + q.stem.slice(0, 40);
+  const cleaned = cleanTitle(q.title);
+  if (cleaned) return no + " " + cleaned;
+  const plain = String(q.html || q.stem || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (plain) return no + " " + plain.slice(0, 48) + (plain.length > 48 ? "…" : "");
   return no + " " + questionCategory(q);
 }
 
@@ -587,9 +593,10 @@ function list(i = index) {
               wrong: "答案错误",
               self: "已提交 · 自评",
             }[st] || "未作答";
+          const displayTitle = cleanTitle(q.title) || questionTitle(j).replace(/^[^\s]+\s+/, "");
           return [
             esc(questionLabel(j)),
-            btn("jump", esc(q.title || questionTitle(j)), "link", j),
+            btn("jump", esc(displayTitle), "link", j),
             q.score != null ? esc(q.score) : "—",
             esc(stText),
           ];
@@ -598,6 +605,8 @@ function list(i = index) {
     panel(i),
     "list",
   );
+  const tbl = app.querySelector("table.data");
+  if (tbl) math(tbl, { inlineOnly: true });
   window.scrollTo(0, 0);
 }
 
@@ -769,12 +778,15 @@ function renderQuestionCard(j) {
   </div>`
       : "";
 
+  const showHeaderTitle =
+    q.type !== "tf" && q.type !== "mc" && q.type !== "multi" && cleanTitle(q.title);
+
   return `<section class="q-card" id="q-${j}" data-q-index="${j}">
     <div class="q-head">
       <div class="q-head-left">
         <span class="q-label">${esc(label)}</span>
         ${q.score != null ? `<span class="q-score">分数 ${esc(q.score)}</span>` : ""}
-        ${q.title ? `<span class="q-title">${esc(q.title)}</span>` : ""}
+        ${showHeaderTitle ? `<span class="q-title">${esc(showHeaderTitle)}</span>` : ""}
       </div>
       ${rightMeta ? `<div class="q-head-right">${rightMeta}</div>` : ""}
     </div>
@@ -819,7 +831,14 @@ function hydrateQuestionCard(cardEl, j) {
         "</div>";
     }
   }
-  math(cardEl);
+  const qHead = cardEl.querySelector(".q-head");
+  if (qHead) math(qHead, { inlineOnly: true });
+  const stemEl = cardEl.querySelector(".stem");
+  if (stemEl) math(stemEl);
+  const ctrlEl = cardEl.querySelector(".controls");
+  if (ctrlEl) math(ctrlEl, { inlineOnly: true });
+  const revEl = cardEl.querySelector(".review");
+  if (revEl) math(revEl);
 }
 
 function refreshQuestionCard(j) {
@@ -921,7 +940,8 @@ function showCodeWorkspace(i) {
     pos = ids.indexOf(i);
 
   const label = questionLabel(i);
-  const title = q.title ? `${label} ${q.title}` : label + " " + cat;
+  const cleanedTitle = cleanTitle(q.title);
+  const title = cleanedTitle ? `${label} ${cleanedTitle}` : label + " " + cat;
   const prevIdx = pos > 0 ? ids[pos - 1] : null;
   const nextIdx = pos + 1 < ids.length ? ids[pos + 1] : null;
   const stemContent = q.html

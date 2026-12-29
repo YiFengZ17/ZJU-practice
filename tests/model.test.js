@@ -79,8 +79,13 @@ test("公开静态 ADS 题库与配图", { skip: !existsSync("public/data/exams.
   const sets = adapt(read("public/data/exams.json"), read("public/data/pintia.json"));
   validate(sets);
   const qs = sets.flatMap((s) => s.questions);
-  assert.equal(qs.length, 912);
+  assert.equal(qs.length, 900);
   for (const q of qs) {
+    assert.equal(
+      /这是一个.*样例|样例。答案为/.test(q.html || ""),
+      false,
+      `Dummy sample placeholder leaked: ${q.id}`,
+    );
     for (const [, file] of [q.html, ...q.options]
       .join("")
       .matchAll(/src="(assets\/[^"]+)"/g))

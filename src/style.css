@@ -723,6 +723,12 @@ footer,
   font-weight: 600;
   color: var(--ink-strong);
 }
+.q-head .katex-display,
+.data .katex-display,
+.pager .katex-display {
+  display: inline !important;
+  margin: 0 !important;
+}
 
 /* ---------- PTA Stem Typography & Inline Code Pills ---------- */
 .stem {

@@ -4,7 +4,7 @@
 
 - **在线体验（GitHub Pages）**：[https://yifengz17.github.io/ZJU-practice/](https://yifengz17.github.io/ZJU-practice/)
   - 面向对象程序设计（OOP）：`https://yifengz17.github.io/ZJU-practice/#OOP`（21 套题集，325 题）
-  - 高级数据结构与算法分析（ADS）：`https://yifengz17.github.io/ZJU-practice/#ADS`（42 套题集，912 题）
+  - 高级数据结构与算法分析（ADS）：`https://yifengz17.github.io/ZJU-practice/#ADS`（42 套题集，900 题）
 
 ## 特性
 
