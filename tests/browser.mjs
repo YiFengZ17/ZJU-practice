@@ -46,6 +46,16 @@ try {
   await click("legend");
   await click("close");
 
+  // Exam mode allows changing answers without revealing the verdict.
+  const mode = p.locator('[data-action="toggle-mode"]');
+  const checkOne = p.locator('[data-action="check-one"], [data-action="check-one-ws"]');
+  assert.equal(await mode.innerText(), "整卷模拟");
+  await p.locator(".q-card .option").first().click();
+  assert.equal(await checkOne.count(), 0);
+  assert.equal(await p.locator(".review").count(), 0);
+  await click("toggle-mode");
+  assert.equal(await mode.innerText(), "即时批改");
+
   // Instant grading on TF question
   await p.locator(".q-card .option").nth(1).click();
   await p.waitForSelector(".review");
@@ -53,6 +63,7 @@ try {
   await p.reload();
   await click("open");
   await p.waitForSelector(".chosen");
+  assert.equal(await mode.innerText(), "即时批改");
   await click("records");
   await click("submission");
   await p.waitForSelector(".review");
@@ -71,17 +82,27 @@ try {
     assert.equal(await p.locator(".pta-code-card .pta-blank-input").count(), 7);
     await p.locator('.pta-blank-input[data-fill="0"]').fill("a");
 
+    assert.ok(await checkOne.count());
+    await click("toggle-mode");
+    assert.equal(await checkOne.count(), 0);
+    assert.equal(await p.locator(".pta-blank-input").first().inputValue(), "a");
+
     // Switch to 编程题 / 函数题 & verify Split-Pane Code Workspace!
     const wsBtn = p.locator('[data-action="switch-cat"]').filter({ hasText: /编程题|函数题|代码补全/ }).first();
     if (await wsBtn.count()) {
       await wsBtn.click();
       await p.waitForSelector(".pta-split #codeEditor");
+      await click("ws-tab", "ref");
+      assert.equal(await checkOne.count(), 0);
+      await click("ws-tab", "desc");
       await p.locator("#codeEditor").fill("// test code");
       await click("toggle-layout");
       assert.ok(await p.locator(".pta-split.stacked").count());
       await click("toggle-layout");
     }
   }
+
+  if (full) await click("toggle-mode");
 
   // 2. OOP Course — Extracted Text/Code + Inline Code Blanks + Mobile Layout
   await click("home");
@@ -169,6 +190,20 @@ try {
     await p.setViewportSize({width:1280,height:860});
     await p.goto((process.env.BASE_URL || "http://127.0.0.1:5173") + "#ADS");
     await p.reload();
+    // Imported KaTeX can report zero parse errors while placing an exponent below its base.
+    await click("open", "final-2022-23");
+    for (const width of [390, 1280]) {
+      await p.setViewportSize({width, height:860});
+      const raised = await p.locator("#q-0 .stem .katex").last().evaluate(async formula => {
+        await document.fonts.ready;
+        const leaves = [...formula.querySelectorAll(".katex-html .mord")];
+        const rect = text => leaves.find(node => node.textContent === text).getBoundingClientRect();
+        const base = rect("2"), exponent = rect("n");
+        return exponent.bottom < base.bottom - base.height * 0.2 && exponent.left >= base.right - 1;
+      });
+      assert.ok(raised, "Ω(2^n) exponent misplaced at " + width + "px");
+    }
+    await click("home");
     await click("open","lecture-3");
     const inline = async selector => {
       const el = p.locator(selector).first();

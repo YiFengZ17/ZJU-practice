@@ -77,7 +77,7 @@ await Promise.all([
 ]);
 
 const app = document.querySelector("#app");
-const settings = {size:15, clock:true, instant:true, single:false, ...read("practice-settings")};
+const settings = {size:15, clock:true, instant:false, single:false, ...read("practice-settings")};
 const saveSettings = () => write("practice-settings", JSON.stringify(settings));
 let pending, syncEditor;
 function commitEditor() {
@@ -706,7 +706,7 @@ function renderQuestionCard(j) {
   }
 
   const showInstantCheckBtn =
-    !locked && (!settings.instant || (q.type !== "tf" && q.type !== "mc"));
+    settings.instant && !locked && q.type !== "tf" && q.type !== "mc";
   const perQActions =
     showInstantCheckBtn || (locked && !r.done)
       ? `<div class="q-foot">
@@ -865,6 +865,9 @@ function showCodeWorkspace(i) {
   const nextIdx = pos + 1 < ids.length ? ids[pos + 1] : null;
   const { rightMeta, stemContent, origScanToggle } = questionContent(q);
   const note = r.notes[i] || "";
+  const reviewHint = settings.instant
+    ? "提交本题后可查看参考答案与解析。"
+    : "交卷后可查看参考答案与解析。";
 
   frame(
     `<div class="pager">
@@ -899,7 +902,7 @@ function showCodeWorkspace(i) {
               : workspaceTab === "ref"
                 ? locked
                   ? renderReviewHtml(q, v, true)
-                  : `<div class="empty"><p style="margin-bottom:12px">提交本题后即可查看参考答案与解析，也可以直接展开核对。</p>${btn("check-one-ws", "提交并查看参考解析", "primary")}</div>`
+                  : `<div class="empty"><p style="margin-bottom:12px">${reviewHint}</p>${settings.instant ? btn("check-one-ws", "提交并查看参考解析", "primary") : ""}</div>`
                 : `<div style="margin-bottom:8px;color:var(--muted);font-size:13px">本地思路笔记（自动保存在当前浏览器）</div>
                    <textarea id="wsNote" style="width:100%;min-height:260px;border:1px solid #d5dae2;border-radius:5px;padding:12px;font-family:var(--mono);font-size:13.5px" placeholder="记录解题思路、边界条件、易错点…">${esc(note)}</textarea>`
           }
@@ -925,7 +928,7 @@ function showCodeWorkspace(i) {
             <span>${drawerCollapsed ? "▲ 展开" : "▼ 收起"}</span>
           </div>
           <div class="editor-drawer-body">
-            ${locked ? renderReviewHtml(q, v, true) : '<p style="color:var(--muted);font-size:13px">点击下方「提交本题作答」后可在此对照参考答案与解析。</p>'}
+            ${locked ? renderReviewHtml(q, v, true) : `<p style="color:var(--muted);font-size:13px">${reviewHint}</p>`}
           </div>
         </div>
       </div>
@@ -933,7 +936,7 @@ function showCodeWorkspace(i) {
     <div class="actions">
       ${btn("save", icon(Save, 15) + "保存", "border")}
       ${locked && !r.done ? btn("retry-one-ws", "重新作答", "border subtle") : ""}
-      ${btn("check-one-ws", locked ? "已提交 · 查看解析" : "提交本题作答", "primary")}
+      ${locked || settings.instant ? btn("check-one-ws", locked ? "已提交 · 查看解析" : "提交本题作答", "primary") : ""}
     </div>`,
     panel(i),
     "workspace",
@@ -1390,6 +1393,7 @@ app.onclick = (e) => {
       break;
     }
     case "check-one": {
+      if (!settings.instant) return;
       const qIdx = Number(b.dataset.q);
       checkSingleQuestion(qIdx);
       save();
@@ -1404,6 +1408,7 @@ app.onclick = (e) => {
       break;
     }
     case "check-one-ws": {
+      if (!settings.instant && !r.checked[index]) return;
       checkSingleQuestion(index);
       save();
       workspaceTab = "ref";

@@ -1,4 +1,5 @@
 import createDOMPurify from "dompurify";
+import katex from "katex";
 import "katex/dist/katex.min.css";
 import renderMath from "katex/contrib/auto-render";
 
@@ -278,6 +279,16 @@ export function math(root, { inlineOnly = false } = {}) {
   root
     .querySelectorAll(".gap")
     .forEach((el, i) => (el.textContent = "[" + (i + 1) + "]"));
+  // Imported KaTeX loses its positioning styles during sanitization. The bank
+  // retains the TeX as a trailing MathML text node. Fresh KaTeX ends in
+  // <semantics> instead, so a second pass leaves it and native MathML alone.
+  for (const m of root.querySelectorAll(".katex > .katex-mathml > math")) {
+    const source = m.lastChild;
+    if (source?.nodeType !== Node.TEXT_NODE || !source.data.trim()) continue;
+    const target = document.createElement("span");
+    katex.render(source.data, target, { throwOnError: false, trust: false });
+    m.closest(".katex").replaceWith(...target.childNodes);
+  }
   renderMath(root, {
     throwOnError: false,
     ignoredClasses: ["katex", "pta-code-card", "pta-blank-wrap"],

@@ -23,6 +23,7 @@ try {
       images: 0,
       issues: [],
       formulas: 0,
+      imported: 0,
       errors: 0,
     };
 
@@ -31,7 +32,17 @@ try {
       el.innerHTML = [q.stem_html, ...(q.options_html || [])]
         .map(rich)
         .join(" ");
+      const imported = [...el.querySelectorAll(".katex-mathml > math")].map(
+        m => m.lastChild?.textContent,
+      );
+      report.imported += imported.length;
       math(el);
+      const rendered = new Set([...el.querySelectorAll('.katex annotation[encoding="application/x-tex"]')]
+        .map(node => node.textContent));
+      for (const tex of imported)
+        if (!rendered.has(tex)) report.issues.push(["missing imported TeX", q.id, tex]);
+      if (el.querySelector(".katex-html .vlist > span:not([style]) > .pstrut"))
+        report.issues.push(["missing formula positioning", q.id]);
       report.adsCount++;
       report.formulas += el.querySelectorAll(".katex").length;
       report.errors += el.querySelectorAll(".katex-error").length;
