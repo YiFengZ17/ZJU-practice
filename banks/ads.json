@@ -1,0 +1,19 @@
+{
+  "id": "ADS",
+  "name": "高级数据结构与算法分析",
+  "sets": [
+    {
+      "id": "intro",
+      "kind": "章节练习",
+      "title": "平衡树 · 原创示例",
+      "questions": [
+        {
+          "type": "tf",
+          "stem": "AVL 树的任意节点，其左右子树高度差的绝对值至多为 1。",
+          "answer": "T",
+          "explanation": "这是 AVL 树的平衡条件。"
+        }
+      ]
+    }
+  ]
+}

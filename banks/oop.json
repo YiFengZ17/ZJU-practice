@@ -1,0 +1,55 @@
+{
+  "id": "OOP",
+  "name": "面向对象程序设计",
+  "sets": [
+    {
+      "id": "basics",
+      "kind": "章节练习",
+      "title": "类与对象 · 原创示例",
+      "questions": [
+        {
+          "type": "tf",
+          "stem": "C++ 的 class 中，未指定访问权限的成员默认为 private。",
+          "answer": "T",
+          "explanation": "class 默认私有，struct 默认公有。"
+        },
+        {
+          "type": "mc",
+          "stem": "以下哪个声明表示类 A 的拷贝构造函数？",
+          "options": [
+            "A();",
+            "A(const A&);",
+            "A& operator=(const A&);",
+            "~A();"
+          ],
+          "answer": "B",
+          "explanation": "B 通过对同类对象的常量引用构造新对象。C 是拷贝赋值运算符。"
+        },
+        {
+          "type": "multi",
+          "stem": "哪些成员函数可以是虚函数？",
+          "options": [
+            "构造函数",
+            "析构函数",
+            "静态成员函数",
+            "普通非静态成员函数"
+          ],
+          "answer": "BD",
+          "explanation": "构造函数和静态成员函数不能声明为 virtual。"
+        },
+        {
+          "type": "fill",
+          "stem": "填写输出结果。假设已包含 iostream。\nstruct A { int x = 3; };\nint main() { A a; A b = a; ++b.x; std::cout << a.x << b.x; }",
+          "answer": ["34"],
+          "explanation": "拷贝后两个对象各自持有一个整数。"
+        },
+        {
+          "type": "prog",
+          "stem": "为类 Counter 编写前置 ++ 运算符，递增成员 value 并返回当前对象的引用。",
+          "answer": "Counter& operator++() { ++value; return *this; }",
+          "explanation": "返回引用可以支持连续前置递增。"
+        }
+      ]
+    }
+  ]
+}

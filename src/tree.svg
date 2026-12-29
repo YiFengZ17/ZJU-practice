@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+<defs><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#fff" opacity=".16"/></pattern>
+<g id="node"><circle r="12" fill="#285fbd" stroke="#9bdcfe" stroke-width="2"/><circle r="4" fill="#ace9ff"/></g></defs>
+<path fill="url(#p)" d="M0 0h320v160H0z"/>
+<g stroke="#91cfff" stroke-width="2" fill="none"><path d="M32 128 70 78 108 128M70 78 150 28 230 78 192 128M230 78 268 128"/></g>
+<use href="#node" x="150" y="28"/><use href="#node" x="70" y="78"/><use href="#node" x="230" y="78"/><use href="#node" x="32" y="128"/><use href="#node" x="108" y="128"/><use href="#node" x="192" y="128"/><use href="#node" x="268" y="128"/>
+</svg>
