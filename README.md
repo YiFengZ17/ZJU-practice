@@ -5,6 +5,8 @@
 - **在线体验（GitHub Pages）**：[https://yifengz17.github.io/ZJU-practice/](https://yifengz17.github.io/ZJU-practice/)
   - 面向对象程序设计（OOP）：`https://yifengz17.github.io/ZJU-practice/#OOP`（21 套题集，325 题）
   - 高级数据结构与算法分析（ADS）：`https://yifengz17.github.io/ZJU-practice/#ADS`（42 套题集，900 题）
+  - [数值分析（NA）](https://yifengz17.github.io/ZJU-practice/#NA)（3 套期末重建卷，44 题）
+  - [计算机系统原理（CO）](https://yifengz17.github.io/ZJU-practice/#CO)（7 套 RISC-V 复习卷，149 题）
 
 ## 特性
 
@@ -36,6 +38,7 @@ node tests/browser.mjs # Playwright 端到端交互校验（需先启动开发�
 
 - ADS 题库数据与配图源自公开项目 [escape-Victor/zju-ads-practice](https://github.com/escape-Victor/zju-ads-practice)，仅供个人复习交流，题目与解析版权归课程组及原作者所有。
 - OOP 题库包含 6 套基于课内展示代码整理的「专题训练」、4 套随堂练习与 11 套历年期中/期末真题（均已提取为纯文本与 C++ 代码，原卷 PDF 与扫描图仅保留在本地 `private/` 目录，不随公开仓库分发）。
+- NA 收录 2022–2023 至 2024–2025 秋冬学期的期末重建卷。解答为整理者推导，非官方答案。CO 收录期中、期末、复习样卷与回忆卷，按配套参考答案整理。两门课均仅发布结构化题目与解答，不上传源 PDF 或个人批注。证明、计算和汇编等开放题交卷后对照参考解答自评。
 - 仓库推送至 `main` 分支后，通过 `.github/workflows/deploy.yml` 自动测试、构建并部署至 GitHub Pages。
 
 ## 回归测试和性能

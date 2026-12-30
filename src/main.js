@@ -60,21 +60,31 @@ const extra = import.meta.env.DEV
   ? json("/private/courses.json").catch(() => data("courses"))
   : data("courses");
 
+function mergeCourses(items) {
+  if (!Array.isArray(items)) return;
+  for (const item of items) {
+    const match = courses.find(c => c.id === item.id);
+    if (!match) courses.push(item);
+    else if (item.source === "oop-pdfs")
+      match.sets = [...item.sets, ...match.sets.filter(s => s.id !== "basics")];
+    else match.sets.push(...item.sets);
+  }
+}
+
 await Promise.all([
   ads && Promise.all([data("exams"), data("pintia")]).then(banks => {
     ads.sets = [...adapt(...banks), ...ads.sets.filter(s => s.id !== "intro")];
     local = true;
   }).catch(() => console.info("使用示例题库")),
-  extra.then(items => {
-    for (const item of items) {
-      const match = courses.find(c => c.id === item.id);
-      if (!match) courses.push(item);
-      else if (item.source === "oop-pdfs")
-        match.sets = [...item.sets, ...match.sets.filter(s => s.id !== "basics")];
-      else match.sets.push(...item.sets);
-    }
-  }).catch(error => console.error("补充题库加载失败", error)),
+  extra.then(mergeCourses).catch(error => console.error("补充题库加载失败", error)),
+  data("papers").then(mergeCourses).catch(error => console.info("扩展试卷库未加载", error)),
 ]);
+const courseOrder = ["ADS", "OOP", "NA", "CO"];
+courses.sort((a, b) => {
+  const ra = courseOrder.indexOf(a.id);
+  const rb = courseOrder.indexOf(b.id);
+  return (ra === -1 ? Infinity : ra) - (rb === -1 ? Infinity : rb);
+});
 
 const app = document.querySelector("#app");
 const settings = {size:15, clock:true, instant:false, single:false, ...read("practice-settings")};
@@ -425,6 +435,15 @@ function rows() {
   );
 }
 
+const defaultCodeLang = () =>
+  course.id === "ADS" || course.id === "OOP" ? "C++" : "";
+
+function instructionsHtml() {
+  const text = String(set?.instructions ?? "").trim();
+  if (!text) return "";
+  return `<section class="paper-note"><strong>试卷说明</strong><div class="paper-note-body">${esc(text)}</div></section>`;
+}
+
 /* ---------- Exam Overview (inside a set when clicking 概览) ---------- */
 function examOverview() {
   if (!set) return home();
@@ -449,6 +468,7 @@ function examOverview() {
       <div class="exam-card">
         <h1>${esc(set.title)}</h1>
         ${set.note ? `<p class="muted" style="margin-top:4px">${esc(set.note)}</p>` : ""}
+        ${instructionsHtml()}
         <div class="exam-stats">
           <div class="exam-stat"><small>题目总数</small><strong>${set.questions.length} 题</strong></div>
           <div class="exam-stat"><small>总分</small><strong>${maxScore ? maxScore + " 分" : "未标分"}</strong></div>
@@ -621,7 +641,7 @@ function renderReviewHtml(q, v, locked) {
   const {label: verdictLabel, cls: verdictCls} = verdict(d);
   const answerText = Array.isArray(q.answer)
     ? q.answer
-        .map((a, k) => `[${k + 1}] ${Array.isArray(a) ? a.join(" / ") : a}`)
+        .map((a, k) => `[${k + 1}] ${Array.isArray(a) ? (q.inferred ? a[0] : a.join(" / ")) : a}`)
         .join("\n")
     : String(q.answer ?? "");
   const hasRefCode = Boolean(q.reference_code && q.reference_code.trim());
@@ -637,7 +657,7 @@ function renderReviewHtml(q, v, locked) {
       <div class="verdict-k" style="margin-bottom:4px">参考答案</div>
       ${
         hasRefCode
-          ? buildCodeCardHtml(q.reference_code, "C++")
+          ? buildCodeCardHtml(q.reference_code, defaultCodeLang())
           : `<div class="review-ans">${esc(answerText === "?" || !answerText ? "暂无标准答案" : answerText)}</div>`
       }
       ${q.explanation ? `<div class="verdict-k" style="margin:8px 0 4px">解析</div><div class="review-explain">${formatExplain(q.explanation)}</div>` : ""}
@@ -656,7 +676,7 @@ function questionContent(q) {
   const rightMeta = [
     q.author ? `作者 ${esc(q.author)}` : "",
     q.author ? "单位 浙江大学" : "",
-    !q.author && q.sourcePages ? `原卷第 ${q.sourcePages.join("、")} 页` : "",
+    !q.author && q.sourcePages?.length ? `原卷第 ${q.sourcePages.join("、")} 页` : "",
   ]
     .filter(Boolean)
     .join("　");
@@ -746,7 +766,7 @@ function hydrateQuestionCard(cardEl, j) {
     d = gradeDetail(q, v);
   const stem = cardEl.querySelector(".stem");
   if (stem) {
-    enhanceStem(stem, q, j, v, locked, d);
+    enhanceStem(stem, q, j, v, locked, d, defaultCodeLang());
   }
   const fallback = cardEl.querySelector(".fill-fallback");
   if (fallback && Array.isArray(q.answer) && !stem.querySelector(".pta-blank-input")) {
@@ -801,7 +821,7 @@ function show(i, opts = {}) {
         ${btn("focus", focus ? "退出全屏" : "全屏浏览", "view-toggle")}
       </div>
     </div>
-    <div class="paper-stream">${cardsHtml}</div>
+    <div class="paper-stream">${instructionsHtml()}${cardsHtml}</div>
     <div class="actions">
       ${btn("save", icon(Save, 15) + "保存", "primary")}
       ${!r.done && !allChecked ? btn("check-cat", "核对本组全部", "border") : ""}
@@ -911,7 +931,7 @@ function showCodeWorkspace(i) {
       <div class="pta-resizer" id="wsResizer" title="拖动调整左右宽度"></div>
       <div class="pta-pane-right">
         <div class="editor-bar">
-          <span class="lang-pill">C++ (g++)</span>
+          <span class="lang-pill">${defaultCodeLang() ? "C++ (g++)" : "代码"}</span>
           <div class="editor-bar-tools">
             ${btn("copy-editor", "复制代码")}
             ${r.done ? "" : btn("clear-editor", "清空")}
@@ -920,7 +940,7 @@ function showCodeWorkspace(i) {
         </div>
         <div class="code-editor-wrap">
           <div class="code-gutter" id="codeGutter">1</div>
-          <textarea id="codeEditor" class="code-editor-area" data-q="${i}" spellcheck="false" placeholder="// 在此处编写 C++ 代码，Tab 键自动缩进 4 空格…" ${r.done ? "readonly" : ""}>${esc(v)}</textarea>
+          <textarea id="codeEditor" class="code-editor-area" data-q="${i}" spellcheck="false" placeholder="${defaultCodeLang() ? "// 在此处编写 C++ 代码，Tab 键自动缩进 4 空格…" : "在此处编写代码或解答，Tab 键自动缩进 4 空格…"}" ${r.done ? "readonly" : ""}>${esc(v)}</textarea>
         </div>
         <div class="editor-drawer ${drawerCollapsed ? "collapsed" : ""}" id="editorDrawer">
           <div class="editor-drawer-head" data-action="toggle-drawer">
@@ -949,7 +969,7 @@ function showCodeWorkspace(i) {
   const leftScroll = document.querySelector("#wsLeftScroll");
   if (leftScroll) {
     const stem = leftScroll.querySelector(".stem");
-    if (stem) enhanceStem(stem, q, i, v, locked, gradeDetail(q, v));
+    if (stem) enhanceStem(stem, q, i, v, locked, gradeDetail(q, v), defaultCodeLang());
     math(leftScroll);
   }
   const drawerBody = document.querySelector(".editor-drawer-body");

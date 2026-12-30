@@ -1,0 +1,3227 @@
+[
+  {
+    "id": "NA",
+    "name": "数值分析",
+    "sets": [
+      {
+        "id": "na-2024-final",
+        "title": "2024–2025 秋冬学期期末重建卷",
+        "kind": "期末",
+        "note": "期末重建卷 · 推导参考解答",
+        "instructions": "闭卷，120 分钟。第三大题起须写出推导过程。参考解答为独立推导，非官方答案。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Evaluate $f(x) = 2x^2 - 0.1x$ at $x = 5.21$ using 4-digit arithmetic with chopping (chop after every operation). The result is</p>",
+            "options": [
+              "53.75",
+              "53.76",
+              "53.77",
+              "53.74"
+            ],
+            "answer": "A",
+            "explanation": "按 4 位十进制浮点截断（chopping）运算规则，每次四则运算后保留 4 位有效数字并截断余位：\n1. $x = 5.21 = 0.5210 \\times 10^1$；\n2. $x^2 = 5.21 \\times 5.21 = 27.1441 \\xrightarrow{\\text{截断}} 27.14$；\n3. $2 \\odot \\mathrm{fl}(x^2) = 2 \\times 27.14 = 54.28$（若按 $(2x)\\cdot x$ 计算，$2 \\times 5.21 = 10.42$，$10.42 \\times 5.21 = 54.2882 \\xrightarrow{\\text{截断}} 54.28$，结果相同）；\n4. $0.1 \\odot x = 0.1 \\times 5.21 = 0.5210$；\n5. $54.28 \\ominus 0.5210 = \\mathrm{fl}(53.759) = 53.75$。\n（注：若采用 4 位舍入则得 $53.76$，精确值 $53.7672$ 舍入得 $53.77$。）故正确答案为 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q1",
+            "inferred": true
+          },
+          {
+            "label": "I-2",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Let $A$ be a real symmetric positive definite matrix, and let $\\lambda_1^*, \\lambda_2^*$ be initial guesses for eigenvalues $\\lambda_1, \\lambda_2$ of $A$ such that $|\\lambda_1^* - \\lambda_1| \\gt |\\lambda_2^* - \\lambda_2|$ (each guess lies closest to its own eigenvalue). Which iteration converges at the best rate?</p>",
+            "options": [
+              "$x_n = (A - \\lambda_1^* I) x_{n-1}$",
+              "$x_n = (A - \\lambda_2^* I) x_{n-1}$",
+              "$(A - \\lambda_1^* I) x_n = x_{n-1}$",
+              "$(A - \\lambda_2^* I) x_n = x_{n-1}$"
+            ],
+            "answer": "D",
+            "explanation": "选项 (A)、(B) 为带位移幂法，收敛到距位移最远的特征值，不能针对逼近初始猜测对应的特征值。选项 (C)、(D) 为带位移反幂法 $x_n = (A - \\lambda_k^* I)^{-1} x_{n-1}$，矩阵 $(A - \\lambda_k^* I)^{-1}$ 的特征值为 $\\frac{1}{\\lambda_j - \\lambda_k^*}$。由于 $\\lambda_k^*$ 距离 $\\lambda_k$ 最近，主导特征值为 $\\frac{1}{\\lambda_k - \\lambda_k^*}$，其收敛因子为 $\\max_{j \\ne k} \\frac{|\\lambda_k - \\lambda_k^*|}{|\\lambda_j - \\lambda_k^*|}$。位移 $\\lambda_k^*$ 越接近真实特征值 $\\lambda_k$（即 $|\\lambda_k^* - \\lambda_k|$ 越小），收敛越快。已知 $|\\lambda_2^* - \\lambda_2| < |\\lambda_1^* - \\lambda_1|$，故选项 D 收敛最快。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q2",
+            "inferred": true
+          },
+          {
+            "label": "I-3",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Which of the following iterations is unstable with respect to the growth of an error introduced in $x_0$?</p>",
+            "options": [
+              "$x_{n+1} = 3x_n + 2$",
+              "$x_{n+1} = \\frac{1}{6}x_n + 100$",
+              "$x_{n+1} = \\frac{7}{8}x_n + 20$",
+              "$x_{n+1} = 0.1x_n + 10$"
+            ],
+            "answer": "A",
+            "explanation": "对线性迭代 $x_{n+1} = c x_n + d$，若初值引入误差 $e_0 = \\tilde{x}_0 - x_0$，则第 $n$ 步误差满足 $e_n = c^n e_0$。当 $|c| > 1$ 时误差按指数增长，迭代不稳定；当 $|c| < 1$ 时误差衰减至 $0$，迭代稳定。各选项系数 $|c|$ 分别为：(A) $3 > 1$，(B) $\\frac{1}{6} < 1$，(C) $\\frac{7}{8} < 1$，(D) $0.1 < 1$。故只有 A 不稳定。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q3",
+            "inferred": true
+          },
+          {
+            "label": "I-4",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Given the nodes $x_0 = 1$, $x_1 = 2$, $x_2 = 3$, which of the following is <em>not</em> a Lagrange basis polynomial?</p>",
+            "options": [
+              "$-(x - 1)(x - 3)$",
+              "$\\frac{(x - 1)(x - 2)}{2}$",
+              "$\\frac{(x - 2)(x - 3)}{2}$",
+              "$\\frac{(x - 1)(x - 3)}{2}$"
+            ],
+            "answer": "D",
+            "explanation": "对节点 $x_0 = 1, x_1 = 2, x_2 = 3$，三个拉格朗日插值基函数分别为：\n$L_0(x) = \\frac{(x - 2)(x - 3)}{(1 - 2)(1 - 3)} = \\frac{(x - 2)(x - 3)}{2}$（对应 C）；\n$L_1(x) = \\frac{(x - 1)(x - 3)}{(2 - 1)(2 - 3)} = -(x - 1)(x - 3)$（对应 A）；\n$L_2(x) = \\frac{(x - 1)(x - 2)}{(3 - 1)(3 - 2)} = \\frac{(x - 1)(x - 2)}{2}$（对应 B）。\n选项 D 中的 $\\frac{(x - 1)(x - 3)}{2}$ 在 $x_1 = 2$ 处取值为 $-\\frac{1}{2} \\ne 1$，不是拉格朗日基函数。故正确答案为 D。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q4",
+            "inferred": true
+          },
+          {
+            "label": "II-1",
+            "type": "fill",
+            "score": 6,
+            "html": "<p>For the equation $5x^2 + x - 6 = 0$, determine whether each fixed-point iteration below, started from $x_0 = 0.9$, converges. Write <em>True</em> if it converges and <em>False</em> otherwise. (2 pts each)</p><p>(a) $x = \\sqrt{\\frac{6 - x}{5}}$ <input> &emsp; (b) $x = 6 - 5x^2$ <input> &emsp; (c) $x = \\sqrt{\\frac{-3x^2 - x + 6}{2}}$ <input></p>",
+            "answer": [
+              [
+                "True",
+                "true"
+              ],
+              [
+                "False",
+                "false"
+              ],
+              [
+                "False",
+                "false"
+              ]
+            ],
+            "explanation": "方程 $5x^2 + x - 6 = (5x + 6)(x - 1) = 0$ 的根为 $p_1 = 1$ 与 $p_2 = -1.2$，初值 $x_0 = 0.9$ 接近不动点 $p = 1$。\n(a) 设 $g_a(x) = \\sqrt{\\frac{6 - x}{5}}$，则 $g_a(1) = 1$，$g_a'(x) = -\\frac{1}{2\\sqrt{5(6 - x)}}$。在区间 $[0.9, 1.1]$ 上，$g_a([0.9, 1.1]) \\subset [0.989, 1.011] \\subset [0.9, 1.1]$ 且 $|g_a'(x)| \\le \\frac{1}{2\\sqrt{24.5}} \\approx 0.101 < 1$（特别地 $|g_a'(1)| = 0.1 < 1$），由压缩映像（不动点）定理，从 $x_0 = 0.9$ 出发收敛到 $1$，填 True。\n(b) 设 $g_b(x) = 6 - 5x^2$，则 $g_b'(x) = -10x$，在两个不动点处均有 $|g_b'(1)| = 10 > 1$、$|g_b'(-1.2)| = 12 > 1$。实际迭代：$x_0 = 0.9 \\to x_1 = 1.95 \\to x_2 = -13.0125 \\to -\\infty$，发散，填 False。\n(c) 设 $g_c(x) = \\sqrt{\\frac{-3x^2 - x + 6}{2}}$，则 $g_c(1) = 1$，$g_c'(x) = \\frac{-6x - 1}{2\\sqrt{2(-3x^2 - x + 6)}}$，在 $x = 1$ 处 $|g_c'(1)| = \\frac{7}{4} = 1.75 > 1$，不动点不稳定。实际迭代：$x_0 = 0.9 \\to x_1 \\approx 1.1554 \\to x_2 \\approx 0.6479 \\to x_3 \\approx 1.4305$，下一步根号内 $-3x_3^2 - x_3 + 6 \\approx -1.5696 < 0$，无实数解，不收敛，填 False。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q5",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-2",
+            "type": "written",
+            "category": "填空题",
+            "score": 6,
+            "html": "<p>Given nodes $x_0 = 1$, $x_1 = 2$ and the data $f(x_0), f(x_1), f'(x_0)$, find the three basis polynomials of the Hermite-type interpolant $P(x) = f(x_0) h_0(x) + f(x_1) h_1(x) + f'(x_0) \\hat{h}_0(x)$ of degree at most two. (2 pts each)</p><p>$h_0(x) =$ __________, &emsp; $h_1(x) =$ __________, &emsp; $\\hat{h}_0(x) =$ __________.</p>",
+            "answer": "$h_0(x) = 1 - (x - 1)^2 = -x^2 + 2x$，$h_1(x) = (x - 1)^2 = x^2 - 2x + 1$，$\\hat{h}_0(x) = -(x - 1)(x - 2) = -x^2 + 3x - 2$",
+            "explanation": "要求三个基多项式的次数不超过 $2$，且满足插值条件 $P(1) = f(1)$，$P(2) = f(2)$，$P'(1) = f'(1)$：\n1. $h_0(x)$ 满足 $h_0(1) = 1$，$h_0'(1) = 0$，$h_0(2) = 0$。按 $x - 1$ 展开可设 $h_0(x) = 1 + c(x - 1)^2$，代入 $h_0(2) = 0$ 得 $1 + c = 0 \\implies c = -1$，故 $h_0(x) = 1 - (x - 1)^2 = -x^2 + 2x = x(2 - x)$。\n2. $h_1(x)$ 满足 $h_1(1) = 0$，$h_1'(1) = 0$，$h_1(2) = 1$。由 $x = 1$ 为二重根且次数不超过 $2$，可设 $h_1(x) = c(x - 1)^2$，代入 $h_1(2) = 1$ 得 $c = 1$，故 $h_1(x) = (x - 1)^2 = x^2 - 2x + 1$。\n3. $\\hat{h}_0(x)$ 满足 $\\hat{h}_0(1) = 0$，$\\hat{h}_0(2) = 0$，$\\hat{h}_0'(1) = 1$。可设 $\\hat{h}_0(x) = c(x - 1)(x - 2)$，求导得 $\\hat{h}_0'(1) = c(1 - 2) = -c = 1 \\implies c = -1$，故 $\\hat{h}_0(x) = -(x - 1)(x - 2) = -x^2 + 3x - 2$。\n（每空 2 分，等价展开式或因式分解形式均正确。）",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2024-final-q6",
+            "inferred": true
+          },
+          {
+            "label": "II-3",
+            "type": "written",
+            "category": "填空题",
+            "score": 6,
+            "html": "<p>For $A = \\begin{pmatrix} 100 & 14 \\\\ 14 & 4 \\end{pmatrix}$, the eigenvalues are ________ and ________, and the condition number with respect to the spectral norm is $K_2(A) =$ ________. (2 pts each)</p>",
+            "answer": "特征值为 $102$ 和 $2$（顺序可互换），谱范数条件数 $K_2(A) = 51$",
+            "explanation": "计算特征多项式：\n$$\\det(\\lambda I - A) = (\\lambda - 100)(\\lambda - 4) - 14^2 = \\lambda^2 - 104\\lambda + (400 - 196) = \\lambda^2 - 104\\lambda + 204 = (\\lambda - 102)(\\lambda - 2) = 0$$\n解得特征值为 $\\lambda_1 = 102$ 和 $\\lambda_2 = 2$（两空顺序可互换）。\n由于 $A$ 是实对称正定矩阵，其谱范数条件数为最大与最小特征值绝对值之比：\n$$K_2(A) = \\|A\\|_2 \\|A^{-1}\\|_2 = \\frac{\\max_i |\\lambda_i|}{\\min_i |\\lambda_i|} = \\frac{102}{2} = 51$$\n（每空 2 分。）",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q7",
+            "inferred": true
+          },
+          {
+            "label": "II-4",
+            "type": "fill",
+            "score": 6,
+            "html": "<p>For the IVP $y' = f(t, y)$, consider the implicit two-step formula</p>$$w_{l+1} = a_0 w_l + a_1 w_{l-1} + \\beta h f_{l+1}, \\qquad f_{l+1} = f(t_{l+1}, w_{l+1}).$$<p>The values that give the smallest local truncation error (highest order) are $a_0 =$ <input>, $a_1 =$ <input>, $\\beta =$ <input>. (2 pts each)</p>",
+            "answer": [
+              [
+                "4/3",
+                "\\frac{4}{3}"
+              ],
+              [
+                "-1/3",
+                "-\\frac{1}{3}"
+              ],
+              [
+                "2/3",
+                "\\frac{2}{3}"
+              ]
+            ],
+            "explanation": "局部截断误差为 $\\tau_{l+1}(h) = \\frac{1}{h}[y(t_{l+1}) - a_0 y(t_l) - a_1 y(t_{l-1}) - \\beta h y'(t_{l+1})]$。在 $t_l$ 处进行泰勒展开（简记 $y = y(t_l)$）：\n$y(t_{l+1}) = y + hy' + \\frac{h^2}{2}y'' + \\frac{h^3}{6}y''' + O(h^4)$，\n$y(t_{l-1}) = y - hy' + \\frac{h^2}{2}y'' - \\frac{h^3}{6}y''' + O(h^4)$，\n$h y'(t_{l+1}) = hy' + h^2 y'' + \\frac{h^3}{2}y''' + O(h^4)$。\n令 $y, hy', h^2 y''$ 三项系数同时为零（即令格式对 $y = 1, t, t^2$ 精确成立，达到最高阶 2 阶）：\n1. $1 - a_0 - a_1 = 0 \\implies a_0 + a_1 = 1$；\n2. $1 + a_1 - \\beta = 0 \\implies \\beta = 1 + a_1$；\n3. $\\frac{1}{2} - \\frac{1}{2}a_1 - \\beta = 0$。\n将 $\\beta = 1 + a_1$ 代入第 3 式得 $-\\frac{1}{2} - \\frac{3}{2}a_1 = 0 \\implies a_1 = -\\frac{1}{3}$，进而 $a_0 = 1 - a_1 = \\frac{4}{3}$，$\\beta = 1 + a_1 = \\frac{2}{3}$（即二步 BDF2 公式，局部截断误差为 $-\\frac{2}{9}h^2 y'''(\\xi) = O(h^2)$）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q8",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-5",
+            "type": "written",
+            "category": "填空题",
+            "score": 6,
+            "html": "<p>The monic polynomials $\\varphi_k(x)$, $k = 0, 1, 2$, orthogonal on $[0, 4]$ with respect to the weight $\\rho(x) \\equiv 1$ are $\\varphi_0 =$ ________, $\\varphi_1 =$ ________, $\\varphi_2 =$ ________. (2 pts each)</p>",
+            "answer": "$\\varphi_0(x) = 1$，$\\varphi_1(x) = x - 2$，$\\varphi_2(x) = (x - 2)^2 - \\frac{4}{3} = x^2 - 4x + \\frac{8}{3}$",
+            "explanation": "按首一正交多项式三项递推公式（在 $[0, 4]$ 上，权函数 $\\rho(x) \\equiv 1$）：\n1. $\\varphi_0(x) = 1$，且 $\\int_0^4 \\varphi_0(x)^2 dx = 4$。\n2. $\\varphi_1(x) = x - B_1$，其中 $B_1 = \\frac{\\int_0^4 x \\cdot 1^2 dx}{\\int_0^4 1^2 dx} = \\frac{8}{4} = 2$，故 $\\varphi_1(x) = x - 2$。\n3. 计算 $\\int_0^4 \\varphi_1(x)^2 dx = \\int_0^4 (x - 2)^2 dx = \\int_{-2}^2 u^2 du = \\frac{16}{3}$。由对称性：\n$B_2 = \\frac{\\int_0^4 x(x - 2)^2 dx}{\\int_0^4 (x - 2)^2 dx} = \\frac{\\int_{-2}^2 (u + 2)u^2 du}{\\int_{-2}^2 u^2 du} = 2$，\n$C_2 = \\frac{\\int_0^4 \\varphi_1(x)^2 dx}{\\int_0^4 \\varphi_0(x)^2 dx} = \\frac{16/3}{4} = \\frac{4}{3}$。\n故 $\\varphi_2(x) = (x - B_2)\\varphi_1(x) - C_2\\varphi_0(x) = (x - 2)^2 - \\frac{4}{3} = x^2 - 4x + \\frac{8}{3}$。\n（亦可由 $[-1, 1]$ 上的首一勒让德多项式 $1, t, t^2 - \\frac{1}{3}$ 经变量替换 $t = \\frac{x - 2}{2}$ 并乘以 $2^k$ 直接得到。每空 2 分。）",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q9",
+            "inferred": true
+          },
+          {
+            "label": "III",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>Convergence of an Iterative Method</strong></p><p>Let</p>$$A = \\begin{pmatrix} 8 & 2 \\\\ 0 & 4 \\end{pmatrix}, \\qquad \\mathbf{b} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix},$$<p>and consider</p>$$\\mathbf{x}^{(k)} = \\mathbf{x}^{(k-1)} + \\omega \\left(A\\mathbf{x}^{(k-1)} - \\mathbf{b}\\right).$$<p>(1) For which values of $\\omega$ does the method converge for every initial vector? (8 pts)</p><p>(2) For which value of $\\omega$ does the method converge fastest? (4 pts)</p>",
+            "answer": "(1) $-\\frac{1}{4} < \\omega < 0$，即 $\\omega \\in (-\\frac{1}{4}, 0)$。\n(2) $\\omega = -\\frac{1}{6}$（此时最小谱半径为 $\\rho(T_{-1/6}) = \\frac{1}{3}$）。",
+            "explanation": "注意迭代式中为加号 $+\\omega(A\\mathbf{x}^{(k-1)} - \\mathbf{b})$。\n将迭代格式写为标准形式 $\\mathbf{x}^{(k)} = T_\\omega \\mathbf{x}^{(k-1)} + \\mathbf{c}$，其中迭代矩阵为：\n$$T_\\omega = I + \\omega A = \\begin{pmatrix} 1 + 8\\omega & 2\\omega \\\\ 0 & 1 + 4\\omega \\end{pmatrix}, \\qquad \\mathbf{c} = -\\omega \\mathbf{b}$$\n因为 $T_\\omega$ 为上三角矩阵，其特征值即主对角元：\n$$\\mu_1(\\omega) = 1 + 8\\omega, \\qquad \\mu_2(\\omega) = 1 + 4\\omega$$\n\n(1)（8分）该线性定常迭代对任意初始向量 $\\mathbf{x}^{(0)}$ 均收敛到唯一解 $\\mathbf{x}^* = A^{-1}\\mathbf{b}$ 的充要条件是谱半径 $\\rho(T_\\omega) < 1$（且 $\\omega \\ne 0$ 已自动满足），即：\n$$\\rho(T_\\omega) = \\max\\{|1 + 8\\omega|,\\, |1 + 4\\omega|\\} < 1$$\n分别解两个不等式：\n- $|1 + 8\\omega| < 1 \\iff -1 < 1 + 8\\omega < 1 \\iff -\\frac{1}{4} < \\omega < 0$；\n- $|1 + 4\\omega| < 1 \\iff -1 < 1 + 4\\omega < 1 \\iff -\\frac{1}{2} < \\omega < 0$。\n取交集得收敛范围为 $-\\frac{1}{4} < \\omega < 0$。\n\n(2)（4分）收敛最快等价于在 $(-\\frac{1}{4}, 0)$ 上使谱半径 $\\rho(T_\\omega) = \\max\\{|1 + 8\\omega|, |1 + 4\\omega|\\}$ 达到最小。\n- 当 $\\omega \\in (-\\frac{1}{4}, -\\frac{1}{8}]$ 时，$|1 + 8\\omega| = -1 - 8\\omega$ 严格递减，$|1 + 4\\omega| = 1 + 4\\omega$ 严格递增；\n- 当 $\\omega \\in [-\\frac{1}{8}, 0)$ 时，$0 \\le 1 + 8\\omega < 1 + 4\\omega < 1$，故 $\\rho(T_\\omega) = 1 + 4\\omega \\ge \\frac{1}{2}$。\n因此最小值在两支相交处取得：\n$$-1 - 8\\omega = 1 + 4\\omega \\implies 12\\omega = -2 \\implies \\omega = -\\frac{1}{6}$$\n此时 $\\rho(T_{-1/6}) = \\max\\{|-\\frac{1}{3}|, |\\frac{1}{3}|\\} = \\frac{1}{3}$ 为全局最小值。故当 $\\omega = -\\frac{1}{6}$ 时方法收敛最快。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q10",
+            "inferred": true
+          },
+          {
+            "label": "IV",
+            "type": "written",
+            "category": "证明题",
+            "score": 10,
+            "html": "<p><strong>Vector Norms</strong></p><p>Prove that $\\|\\mathbf{x}\\|_1 = \\sum_{i=1}^n |x_i|$ is a norm on $\\mathbb{R}^n$, where $x_i$ is the $i$-th component of $\\mathbf{x}$.</p>",
+            "answer": "依次验证向量范数的四条公理（非负性、正定性、绝对齐次性、三角不等式）：\n1. 非负性：对任意 $\\mathbf{x} \\in \\mathbb{R}^n$，因 $|x_i| \\ge 0$（$i = 1, \\dots, n$），故 $\\|\\mathbf{x}\\|_1 = \\sum_{i=1}^n |x_i| \\ge 0$。\n2. 正定性：若 $\\mathbf{x} = \\mathbf{0}$，则 $x_i = 0$（$\\forall i$），显然 $\\|\\mathbf{x}\\|_1 = 0$；反之若 $\\|\\mathbf{x}\\|_1 = \\sum_{i=1}^n |x_i| = 0$，因各项非负，必有 $|x_i| = 0$ 即 $x_i = 0$ 对所有 $i$ 成立，故 $\\mathbf{x} = \\mathbf{0}$。\n3. 齐次性：对任意 $\\alpha \\in \\mathbb{R}$ 及 $\\mathbf{x} \\in \\mathbb{R}^n$，$\\|\\alpha \\mathbf{x}\\|_1 = \\sum_{i=1}^n |\\alpha x_i| = \\sum_{i=1}^n |\\alpha||x_i| = |\\alpha| \\sum_{i=1}^n |x_i| = |\\alpha| \\|\\mathbf{x}\\|_1$。\n4. 三角不等式：对任意 $\\mathbf{x}, \\mathbf{y} \\in \\mathbb{R}^n$，由实数绝对值三角不等式 $|x_i + y_i| \\le |x_i| + |y_i|$，求和得 $\\|\\mathbf{x} + \\mathbf{y}\\|_1 = \\sum_{i=1}^n |x_i + y_i| \\le \\sum_{i=1}^n (|x_i| + |y_i|) = \\sum_{i=1}^n |x_i| + \\sum_{i=1}^n |y_i| = \\|\\mathbf{x}\\|_1 + \\|\\mathbf{y}\\|_1$。\n综上，$\\|\\mathbf{x}\\|_1$ 是 $\\mathbb{R}^n$ 上的向量范数。",
+            "explanation": "按 Burden & Faires《Numerical Analysis》第 7 章向量范数定义，完整证明需逐条验证以下要点（满分 10 分）：\n1. 非负性（2 分）：由 $|x_i| \\ge 0$ 推出 $\\|\\mathbf{x}\\|_1 \\ge 0$；\n2. 正定性（2 分）：双向证明 $\\|\\mathbf{x}\\|_1 = 0 \\iff \\mathbf{x} = \\mathbf{0}$；\n3. 绝对齐次性（3 分）：利用 $|\\alpha x_i| = |\\alpha||x_i|$ 提取公因子 $|\\alpha|$，证得 $\\|\\alpha \\mathbf{x}\\|_1 = |\\alpha|\\|\\mathbf{x}\\|_1$；\n4. 三角不等式（3 分）：对每一分量应用实数三角不等式 $|x_i + y_i| \\le |x_i| + |y_i|$ 并求和，证得 $\\|\\mathbf{x} + \\mathbf{y}\\|_1 \\le \\|\\mathbf{x}\\|_1 + \\|\\mathbf{y}\\|_1$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q11",
+            "inferred": true
+          },
+          {
+            "label": "V",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p><strong>Richardson Extrapolation</strong></p><p>The centered second-difference formula satisfies</p>$$f''(x_0) = \\frac{f(x_0 + h) - 2f(x_0) + f(x_0 - h)}{h^2} - \\frac{h^2}{12} f^{(4)}(x_0) - \\frac{h^4}{360} f^{(6)}(\\xi).$$<p>Use Richardson extrapolation to derive a formula that approximates $f''(x_0)$ with error $O(h^4)$. Write the final formula explicitly in terms of function values.</p>",
+            "answer": "$f''(x_0) \\approx \\frac{-f(x_0 + h) + 16f(x_0 + h/2) - 30f(x_0) + 16f(x_0 - h/2) - f(x_0 - h)}{3h^2}$（若取步长 $h$ 与 $2h$ 外推，等价形式为 $f''(x_0) \\approx \\frac{-f(x_0 + 2h) + 16f(x_0 + h) - 30f(x_0) + 16f(x_0 - h) - f(x_0 - 2h)}{12h^2}$）。",
+            "explanation": "记中心二阶差商为\n$$N_1(h) = \\frac{f(x_0 + h) - 2f(x_0) + f(x_0 - h)}{h^2}$$\n由题设展开式有：\n$$f''(x_0) = N_1(h) - \\frac{h^2}{12} f^{(4)}(x_0) + O(h^4) \\qquad (1)$$\n将步长 $h$ 替换为 $\\frac{h}{2}$，得：\n$$f''(x_0) = N_1\\!\\left(\\frac{h}{2}\\right) - \\frac{(h/2)^2}{12} f^{(4)}(x_0) + O(h^4) = N_1\\!\\left(\\frac{h}{2}\\right) - \\frac{h^2}{48} f^{(4)}(x_0) + O(h^4) \\qquad (2)$$\n为消去 $O(h^2)$ 误差项，将 $(2)$ 式乘以 $4$ 再减去 $(1)$ 式：\n$$3f''(x_0) = 4N_1\\!\\left(\\frac{h}{2}\\right) - N_1(h) + O(h^4)$$\n即得理查森外推公式：\n$$f''(x_0) = \\frac{4N_1(h/2) - N_1(h)}{3} + O(h^4)$$\n将 $N_1(h/2) = \\frac{4f(x_0 + h/2) - 8f(x_0) + 4f(x_0 - h/2)}{h^2}$ 与 $N_1(h)$ 代入展开：\n$$\\begin{aligned} N_2(h) &= \\frac{1}{3}\\left[4 \\cdot \\frac{4f(x_0 + h/2) - 8f(x_0) + 4f(x_0 - h/2)}{h^2} - \\frac{f(x_0 + h) - 2f(x_0) + f(x_0 - h)}{h^2}\\right] \\\\ &= \\frac{-f(x_0 + h) + 16f(x_0 + h/2) - 30f(x_0) + 16f(x_0 - h/2) - f(x_0 - h)}{3h^2} \\end{aligned}$$\n其截断误差为 $\\frac{1}{3}[4(-\\frac{h^4}{5760}f^{(6)}(\\xi_2)) - (-\\frac{h^4}{360}f^{(6)}(\\xi_1))] = O(h^4)$。\n（注：若用 $h$ 与 $2h$ 进行理查森外推 $f''(x_0) \\approx \\frac{4N_1(h) - N_1(2h)}{3}$，则得等价的 $O(h^4)$ 公式 $\\frac{-f(x_0 + 2h) + 16f(x_0 + h) - 30f(x_0) + 16f(x_0 - h) - f(x_0 - 2h)}{12h^2}$。）",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q12",
+            "inferred": true
+          },
+          {
+            "label": "VI",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>Weighted Least Squares</strong></p><p>Find $a$ and $b$ such that $y = ax + bx^3$ fits the following data in the weighted least-squares sense, using the given weights:</p><table><thead><tr><th>$x_i$</th><th>$1$</th><th>$2$</th><th>$3$</th></tr></thead><tbody><tr><td>$y_i$</td><td>$-4$</td><td>$24$</td><td>$6$</td></tr><tr><td>$w_i$</td><td>$1$</td><td>$\\frac{1}{4}$</td><td>$\\frac{1}{9}$</td></tr></tbody></table>",
+            "answer": "$a = \\frac{8}{7}$，$b = \\frac{23}{49}$（拟合函数为 $y = \\frac{8}{7}x + \\frac{23}{49}x^3$）。",
+            "explanation": "构造加权误差平方和：\n$$E(a, b) = \\sum_{i=1}^3 w_i (a x_i + b x_i^3 - y_i)^2$$\n分别对 $a, b$ 求偏导并令为零，得法方程组：\n$$\\begin{cases} \\left(\\sum_{i=1}^3 w_i x_i^2\\right) a + \\left(\\sum_{i=1}^3 w_i x_i^4\\right) b = \\sum_{i=1}^3 w_i x_i y_i \\\\ \\left(\\sum_{i=1}^3 w_i x_i^4\\right) a + \\left(\\sum_{i=1}^3 w_i x_i^6\\right) b = \\sum_{i=1}^3 w_i x_i^3 y_i \\end{cases}$$\n代入数据（注意 $w_i = \\frac{1}{x_i^2}$）逐项计算系数：\n- $\\sum w_i x_i^2 = 1 \\cdot 1^2 + \\frac{1}{4} \\cdot 2^2 + \\frac{1}{9} \\cdot 3^2 = 1 + 1 + 1 = 3$；\n- $\\sum w_i x_i^4 = 1 \\cdot 1^4 + \\frac{1}{4} \\cdot 2^4 + \\frac{1}{9} \\cdot 3^4 = 1 + 4 + 9 = 14$；\n- $\\sum w_i x_i^6 = 1 \\cdot 1^6 + \\frac{1}{4} \\cdot 2^6 + \\frac{1}{9} \\cdot 3^6 = 1 + 16 + 81 = 98$；\n- $\\sum w_i x_i y_i = 1 \\cdot 1 \\cdot (-4) + \\frac{1}{4} \\cdot 2 \\cdot 24 + \\frac{1}{9} \\cdot 3 \\cdot 6 = -4 + 12 + 2 = 10$；\n- $\\sum w_i x_i^3 y_i = 1 \\cdot 1 \\cdot (-4) + \\frac{1}{4} \\cdot 8 \\cdot 24 + \\frac{1}{9} \\cdot 27 \\cdot 6 = -4 + 48 + 18 = 62$。\n因此法方程组为：\n$$\\begin{cases} 3a + 14b = 10 \\\\ 14a + 98b = 62 \\end{cases}$$\n将第一式乘以 $7$ 得 $21a + 98b = 70$，减去第二式得 $7a = 8 \\implies a = \\frac{8}{7}$。\n代回第一式得 $14b = 10 - \\frac{24}{7} = \\frac{46}{7} \\implies b = \\frac{46}{98} = \\frac{23}{49}$。\n（验算：$E(a, b) = (a + b + 4)^2 + (a + 4b - 12)^2 + (a + 9b - 2)^2$，系数矩阵 $\\begin{pmatrix} 3 & 14 \\\\ 14 & 98 \\end{pmatrix}$ 正定，故为唯一全局极小值点。）",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2024-final-q13",
+            "inferred": true
+          },
+          {
+            "label": "VII",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p><strong>Region of Absolute Stability</strong></p><p>For each of the following methods for the IVP $y' = f(t, y)$, determine the region of absolute stability using the test equation $y' = \\lambda y, \\operatorname{Re}(\\lambda) \\lt 0$. Which method is more stable, or are they the same?</p><p>(1) The implicit second-order Runge–Kutta method</p>$$w_{i+1} = w_i + hK_1, \\qquad K_1 = f\\!\\left(t_i + \\frac{h}{2},\\, w_i + \\frac{h}{2}K_1\\right).$$<p>(2) The one-step Adams–Moulton (implicit) method</p>$$w_{i+1} = w_i + \\frac{h}{2}(f_{i+1} + f_i).$$",
+            "answer": "(1) 绝对稳定区域为整个开左半复平面 $R = \\{h\\lambda \\in \\mathbb{C} : \\operatorname{Re}(h\\lambda) < 0\\}$（即对任意步长 $h > 0$ 均绝对稳定，A-稳定）。\n(2) 绝对稳定区域同样为整个开左半复平面 $R = \\{h\\lambda \\in \\mathbb{C} : \\operatorname{Re}(h\\lambda) < 0\\}$（A-稳定）。\n比较结论：两种方法的绝对稳定区域完全相同（稳定性相同）。",
+            "explanation": "取试验方程 $y' = \\lambda y$（$\\operatorname{Re}(\\lambda) < 0$，$h > 0$），记 $z = h\\lambda = a + bi \\in \\mathbb{C}$（$a, b \\in \\mathbb{R}$）。\n\n(1) 对隐式二阶 Runge–Kutta 方法（隐式中点法），将 $f(t, y) = \\lambda y$ 代入：\n$$K_1 = \\lambda\\!\\left(w_i + \\frac{h}{2}K_1\\right) \\implies \\left(1 - \\frac{h\\lambda}{2}\\right)K_1 = \\lambda w_i \\implies K_1 = \\frac{\\lambda}{1 - \\frac{h\\lambda}{2}} w_i$$\n代入 $w_{i+1} = w_i + hK_1$ 得：\n$$w_{i+1} = \\left(1 + \\frac{h\\lambda}{1 - \\frac{h\\lambda}{2}}\\right) w_i = \\frac{1 + \\frac{h\\lambda}{2}}{1 - \\frac{h\\lambda}{2}} w_i = \\frac{2 + z}{2 - z} w_i$$\n绝对稳定条件要求增长因子满足 $|\\frac{2 + z}{2 - z}| < 1$，即 $|2 + z|^2 < |2 - z|^2$：\n$$(2 + a)^2 + b^2 < (2 - a)^2 + b^2 \\iff 8a < 0 \\iff a = \\operatorname{Re}(h\\lambda) < 0$$\n故其绝对稳定区域为开左半复平面 $R = \\{h\\lambda \\in \\mathbb{C} : \\operatorname{Re}(h\\lambda) < 0\\}$（对一切 $h > 0$ 绝对稳定，即 A-稳定）。\n\n(2) 对一步 Adams–Moulton 隐式方法（梯形法），将 $f_i = \\lambda w_i$、$f_{i+1} = \\lambda w_{i+1}$ 代入：\n$$w_{i+1} = w_i + \\frac{h}{2}(\\lambda w_{i+1} + \\lambda w_i) \\implies \\left(1 - \\frac{h\\lambda}{2}\\right) w_{i+1} = \\left(1 + \\frac{h\\lambda}{2}\\right) w_i$$\n解得：\n$$w_{i+1} = \\frac{1 + \\frac{h\\lambda}{2}}{1 - \\frac{h\\lambda}{2}} w_i = \\frac{2 + z}{2 - z} w_i$$\n（从多步法稳定性多项式角度，$Q(\\beta, h\\lambda) = (1 - \\frac{h\\lambda}{2})\\beta - (1 + \\frac{h\\lambda}{2}) = 0$ 的唯一根为 $\\beta = \\frac{2 + z}{2 - z}$。）\n同 (1)，$|\\beta| < 1 \\iff |2 + z|^2 < |2 - z|^2 \\iff \\operatorname{Re}(h\\lambda) < 0$。故其绝对稳定区域同样为整个开左半复平面 $R = \\{h\\lambda \\in \\mathbb{C} : \\operatorname{Re}(h\\lambda) < 0\\}$（A-稳定）。\n\n(3) 比较：两种方法作用于线性试验方程时给出完全相同的放大因子 $\\frac{1 + h\\lambda/2}{1 - h\\lambda/2}$，因此具有完全相同的绝对稳定区域（整个左半复平面），稳定性相同。",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2024-final-q14",
+            "inferred": true
+          }
+        ]
+      },
+      {
+        "id": "na-2023-final",
+        "title": "2023–2024 秋冬学期期末重建卷",
+        "kind": "期末",
+        "note": "期末重建卷 · 推导参考解答",
+        "instructions": "闭卷，120 分钟。第三大题起须写出推导过程。参考解答为独立推导，非官方答案。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Let $x = \\frac{2}{3}$ and $y = 0.6665$. Compute $x - y$ using 4-digit chopping arithmetic (i.e. $fl(fl(x) - fl(y))$), and find the relative error of the result with respect to the exact value $x - y$.</p>",
+            "options": [
+              "$0.1000 \\times 10^{-3}$; relative error $0.4$",
+              "$0.1000 \\times 10^{-3}$; relative error $0.04$",
+              "$0.2000 \\times 10^{-3}$; relative error $0.2$",
+              "$0.1667 \\times 10^{-3}$; relative error $0$"
+            ],
+            "answer": "A",
+            "explanation": "采用4位截断（chopping）浮点运算：$fl(x) = fl(\\frac{2}{3}) = 0.6666$，$fl(y) = 0.6665$，因此 $fl(fl(x) - fl(y)) = 0.6666 - 0.6665 = 0.0001 = 0.1000 \\times 10^{-3}$。精确值为 $x - y = \\frac{2}{3} - \\frac{6665}{10000} = \\frac{1}{6000}$。绝对误差为 $|\\frac{1}{6000} - \\frac{1}{10000}| = \\frac{1}{15000}$，相对误差为 $\\frac{1/15000}{1/6000} = \\frac{2}{5} = 0.4$。故选 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2023-final-q1",
+            "inferred": true
+          },
+          {
+            "label": "I-2",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Let $S$ be the natural cubic spline interpolating $(0, 1), (1, 2), (2, 0), (3, 1)$, written on $[x_j, x_{j+1}]$ as $S_j(x) = a_j + b_j(x - x_j) + c_j(x - x_j)^2 + d_j(x - x_j)^3$. Then</p>",
+            "options": [
+              "$c_1 = -3,\\; c_2 = 3$",
+              "$c_1 = -6,\\; c_2 = 6$",
+              "$c_1 = -\\frac{3}{2},\\; c_2 = \\frac{3}{2}$",
+              "$c_1 = 3,\\; c_2 = -3$"
+            ],
+            "answer": "A",
+            "explanation": "节点为 $x_0=0, x_1=1, x_2=2, x_3=3$，步长 $h_0=h_1=h_2=1$，函数值 $a_0=1, a_1=2, a_2=0, a_3=1$。自然三次样条满足边界条件 $c_0 = c_3 = 0$，且系数 $c_j$ 满足三对角方程组 $h_{j-1}c_{j-1} + 2(h_{j-1}+h_j)c_j + h_j c_{j+1} = \\frac{3}{h_j}(a_{j+1}-a_j) - \\frac{3}{h_{j-1}}(a_j-a_{j-1})$。代入 $j=1,2$ 得：\n$4c_1 + c_2 = 3(0 - 2) - 3(2 - 1) = -9$，\n$c_1 + 4c_2 = 3(1 - 0) - 3(0 - 2) = 9$。\n两式相加得 $5(c_1+c_2)=0 \\implies c_2=-c_1$，代入第一式得 $3c_1=-9$，故 $c_1=-3, c_2=3$。故选 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2023-final-q2",
+            "inferred": true
+          },
+          {
+            "label": "I-3",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>To solve $e^x - x^2 + 3x - 2 = 0$ one uses the fixed-point iteration $x_{n+1} = g(x_n)$ with</p><p>$$g(x) = \\frac{2 - e^x + x^2}{3}$$</p><p>On which interval does the Fixed-Point Theorem guarantee a unique fixed point and convergence for <em>every</em> starting value in the interval?</p>",
+            "options": [
+              "$[0, 1]$",
+              "$[1, 2]$",
+              "$[-1, 0]$",
+              "$[2, 3]$"
+            ],
+            "answer": "A",
+            "explanation": "由不动点定理，需在闭区间 $[a,b]$ 上满足：(1) $g([a,b]) \\subseteq [a,b]$；(2) 存在常数 $k \\lt 1$ 使 $|g'(x)| \\le k$。求导得 $g'(x) = \\frac{2x - e^x}{3}$，$g''(x) = \\frac{2 - e^x}{3}$。在 $[0,1]$ 上，$g'(x)$ 在 $x = \\ln 2$ 处取极大值 $\\frac{2\\ln 2 - 2}{3} \\approx -0.2046 \\lt 0$，端点处 $g'(0) = -\\frac{1}{3}$，$g'(1) = \\frac{2-e}{3} \\approx -0.2394$，故在 $[0,1]$ 上恒有 $-\\frac{1}{3} \\le g'(x) \\lt 0$，即 $|g'(x)| \\le \\frac{1}{3} \\lt 1$。同时 $g$ 在 $[0,1]$ 上严格单调递减，$g(0) = \\frac{1}{3} \\in [0,1]$，$g(1) = \\frac{3-e}{3} \\approx 0.0939 \\in [0,1]$，故 $g([0,1]) \\subseteq [0,1]$。其余区间均不满足映入自身（如 $g(1) \\approx 0.0939 \\notin [1,2]$，$g(0)=\\frac{1}{3} \\notin [-1,0]$，$g(2) = \\frac{6-e^2}{3} \\lt 0 \\notin [2,3]$）。故选 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2023-final-q3",
+            "inferred": true
+          },
+          {
+            "label": "I-4",
+            "type": "mc",
+            "score": 4,
+            "html": "<p>Gaussian elimination with <em>scaled partial pivoting</em> (scale factors computed once from the original matrix) is applied to</p><p>$$A = \\begin{pmatrix} 3 & 600 & 1 \\\\ 2 & 4 & 1 \\\\ 5 & 30 & -2 \\end{pmatrix}.$$</p><p>Denote the original rows by $R_1, R_2, R_3$. The pivot rows chosen in step 1 and step 2 are, respectively,</p>",
+            "options": [
+              "$R_3, R_1$",
+              "$R_2, R_1$",
+              "$R_2, R_3$",
+              "$R_1, R_2$"
+            ],
+            "answer": "B",
+            "explanation": "先计算原矩阵各行的比例因子：$s_1 = \\max(|3|, |600|, |1|) = 600$，$s_2 = \\max(|2|, |4|, |1|) = 4$，$s_3 = \\max(|5|, |30|, |-2|) = 30$。\n第 1 步（第 1 列）：比较 $|a_{i1}|/s_i$：$R_1$ 为 $3/600 = 0.005$，$R_2$ 为 $2/4 = 0.5$，$R_3$ 为 $5/30 = 1/6 \\approx 0.1667$。最大值对应 $R_2$，故第 1 步选 $R_2$ 为主元行。\n用 $R_2$ 对 $R_1, R_3$ 消元：\n$R_1 \\leftarrow R_1 - \\frac{3}{2} R_2 = (0,\\; 594,\\; -0.5)$，\n$R_3 \\leftarrow R_3 - \\frac{5}{2} R_2 = (0,\\; 20,\\; -4.5)$。\n第 2 步（第 2 列）：利用原比例因子比较剩余两行：$R_1$ 为 $|594|/600 = 0.99$，$R_3$ 为 $|20|/30 = 2/3 \\approx 0.6667$。最大值对应 $R_1$，故第 2 步选 $R_1$ 为主元行。综上依次为 $R_2, R_1$，选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2023-final-q4",
+            "inferred": true
+          },
+          {
+            "label": "II-1",
+            "type": "written",
+            "category": "填空题",
+            "score": 5,
+            "html": "<p>The Lagrange basis polynomials for the nodes $x_0 = 4, x_1 = 7, x_2 = 9$ are</p><p>$L_0(x) =$ __________, &nbsp; $L_1(x) =$ __________, &nbsp; $L_2(x) =$ __________.</p>",
+            "answer": "$L_0(x) = \\frac{(x - 7)(x - 9)}{15} = \\frac{1}{15}(x^2 - 16x + 63)$，$L_1(x) = -\\frac{(x - 4)(x - 9)}{6} = -\\frac{1}{6}(x^2 - 13x + 36)$，$L_2(x) = \\frac{(x - 4)(x - 7)}{10} = \\frac{1}{10}(x^2 - 11x + 28)$",
+            "explanation": "由 Lagrange 插值基函数定义 $L_k(x) = \\prod_{j \\ne k} \\frac{x - x_j}{x_k - x_j}$：\n$L_0(x) = \\frac{(x - 7)(x - 9)}{(4 - 7)(4 - 9)} = \\frac{(x - 7)(x - 9)}{(-3)(-5)} = \\frac{(x - 7)(x - 9)}{15} = \\frac{1}{15}(x^2 - 16x + 63)$；\n$L_1(x) = \\frac{(x - 4)(x - 9)}{(7 - 4)(7 - 9)} = \\frac{(x - 4)(x - 9)}{3(-2)} = -\\frac{(x - 4)(x - 9)}{6} = -\\frac{1}{6}(x^2 - 13x + 36)$；\n$L_2(x) = \\frac{(x - 4)(x - 7)}{(9 - 4)(9 - 7)} = \\frac{(x - 4)(x - 7)}{5 \\cdot 2} = \\frac{(x - 4)(x - 7)}{10} = \\frac{1}{10}(x^2 - 11x + 28)$。\n可验算三者之和恒为 $1$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q5",
+            "inferred": true
+          },
+          {
+            "label": "II-2",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>Apply Newton's method to $f(x) = x^2 - 2$ with $x_0 = 1$. Then $x_1 =$ <input> and $x_2 =$ <input> (give exact fractions).</p>",
+            "answer": [
+              "3/2",
+              "17/12"
+            ],
+            "explanation": "对 $f(x) = x^2 - 2$，$f'(x) = 2x$，Newton 迭代公式为 $x_{n+1} = x_n - \\frac{x_n^2 - 2}{2x_n} = \\frac{1}{2}\\left(x_n + \\frac{2}{x_n}\\right)$。\n由 $x_0 = 1$ 得：\n$x_1 = \\frac{1}{2}\\left(1 + \\frac{2}{1}\\right) = \\frac{3}{2}$；\n$x_2 = \\frac{1}{2}\\left(\\frac{3}{2} + \\frac{4}{3}\\right) = \\frac{1}{2} \\cdot \\frac{17}{6} = \\frac{17}{12}$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q6",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-3",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>For $A = \\begin{pmatrix} 10 & 7 \\\\ 7 & 5 \\end{pmatrix}$, $\\|A\\|_\\infty =$ <input>, $\\|A^{-1}\\|_\\infty =$ <input>, and the condition number $K_\\infty(A) =$ <input>.</p>",
+            "answer": [
+              "17",
+              "17",
+              "289"
+            ],
+            "explanation": "矩阵无穷范数为最大行绝对值之和：$\\|A\\|_\\infty = \\max(|10| + |7|, |7| + |5|) = \\max(17, 12) = 17$。\n由 $\\det(A) = 10 \\times 5 - 7 \\times 7 = 1$，得 $A^{-1} = \\begin{pmatrix} 5 & -7 \\\\ -7 & 10 \\end{pmatrix}$，故 $\\|A^{-1}\\|_\\infty = \\max(|5| + |-7|, |-7| + |10|) = 17$。\n条件数 $K_\\infty(A) = \\|A\\|_\\infty \\|A^{-1}\\|_\\infty = 17 \\times 17 = 289$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q7",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-4",
+            "type": "written",
+            "category": "填空题",
+            "score": 5,
+            "html": "<p>Per step (after start-up), the classical fourth-order Runge–Kutta method requires __________ evaluations of $f(t, y)$, while the four-step Adams–Bashforth explicit method requires __________. Hence the method with the smaller computational cost per step is __________.</p>",
+            "answer": "4；1；the four-step Adams–Bashforth explicit method（四步显式 Adams–Bashforth 法）",
+            "explanation": "经典四阶 Runge–Kutta 方法每步需计算 $k_1, k_2, k_3, k_4$，共需要 4 次 $f(t, y)$ 的函数值计算；四步显式 Adams–Bashforth 多步法在起步完成后，利用已保存的历史导数值，每推进新的一步只需计算 1 次 $f(t_i, w_i)$。因此每步计算量较小的是四步显式 Adams–Bashforth 方法（the four-step Adams–Bashforth explicit method）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q8",
+            "inferred": true
+          },
+          {
+            "label": "II-5",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>For $y' = -100y$, $y(0) = 1$, Euler's method is absolutely stable only if the step size satisfies $0 \\lt h \\lt$ <input>.</p>",
+            "answer": [
+              [
+                "0.02",
+                "1/50",
+                "2/100"
+              ]
+            ],
+            "explanation": "对测试方程 $y' = \\lambda y$（此处 $\\lambda = -100$），显式 Euler 法为 $w_{i+1} = (1 + h\\lambda)w_i = (1 - 100h)w_i$。绝对稳定性要求放大因子满足 $|1 - 100h| \\lt 1$，即 $-1 \\lt 1 - 100h \\lt 1$，解得 $0 \\lt h \\lt \\frac{2}{100} = 0.02$（即 $\\frac{1}{50}$）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q9",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-6",
+            "type": "written",
+            "category": "填空题",
+            "score": 5,
+            "html": "<p>The Trapezoidal rule (single interval) gives $\\int_4^8 \\ln x\\,dx \\approx$ __________ (4 decimal places). Compared with the exact value, this approximation is __________ (larger / smaller), because __________.</p>",
+            "answer": "6.9315；smaller；$f''(x) = -\\frac{1}{x^2} \\lt 0$ on $[4, 8]$（即 $\\ln x$ 在 $[4, 8]$ 上严格上凸/凹向下，或由梯形公式余项 $E = -\\frac{(b-a)^3}{12}f''(\\xi) \\gt 0$）",
+            "explanation": "单区间梯形公式给出：\n$T = \\frac{8 - 4}{2}(\\ln 4 + \\ln 8) = 2 \\ln 32 = 10 \\ln 2 \\approx 6.9314718 \\approx 6.9315$。\n（精确值为 $\\int_4^8 \\ln x\\,dx = [x\\ln x - x]_4^8 = 16\\ln 2 - 4 \\approx 7.0904$。）\n由于 $f(x) = \\ln x$ 在 $[4, 8]$ 上满足 $f''(x) = -\\frac{1}{x^2} \\lt 0$，函数图像严格凹向下（弦位于曲线下方），或等价地，梯形公式的截断误差为 $\\int_4^8 \\ln x\\,dx - T = -\\frac{(8 - 4)^3}{12} f''(\\xi) = \\frac{16}{3\\xi^2} \\gt 0$（$\\xi \\in (4, 8)$），因此梯形近似值比精确值偏小（smaller）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q10",
+            "inferred": true
+          },
+          {
+            "label": "III",
+            "type": "written",
+            "category": "综合题",
+            "score": 10,
+            "html": "<p><strong>Stability of a Recurrence</strong></p><p>The sequence $\\{I_n\\}$ is generated by</p><p>$$I_n = n + \\frac{n + 1}{4} I_{n-1}, \\qquad n = 1, 2, \\dots$$</p><p>Suppose $I_0$ is stored with a round-off error $\\epsilon_0$, and all subsequent arithmetic is exact.</p><p>(a) Derive a recurrence for the error $\\epsilon_n$ in $I_n$, and solve it to express $\\epsilon_n$ in terms of $\\epsilon_0$ and $n$. (5 pts)</p><p>(b) Is the algorithm stable? Justify your answer. (2 pts)</p><p>(c) Propose a stable way to compute $I_{10}$, assuming an approximate value of $I_N$ for some large $N$ is available, and show how the initial error propagates in your scheme. (3 pts)</p>",
+            "answer": "(a) 误差递推式为 $\\epsilon_n = \\frac{n+1}{4}\\epsilon_{n-1}$（$n = 1, 2, \\dots$），通解为 $\\epsilon_n = \\frac{(n+1)!}{4^n}\\epsilon_0$。\n(b) 不稳定。因为当 $n \\ge 4$ 时每步误差放大因子 $\\frac{n+1}{4} \\gt 1$，且 $\\frac{(n+1)!}{4^n} \\to \\infty$（超指数增长），初始舍入误差会被急剧放大。\n(c) 采用反向递推公式 $I_{n-1} = \\frac{4}{n+1}(I_n - n)$，从较大的 $N$ 的近似值 $\\tilde{I}_N$ 反向递推至 $n=11$ 得到 $I_{10}$。设初始误差为 $\\delta_N = \\tilde{I}_N - I_N$，则误差满足 $\\delta_{n-1} = \\frac{4}{n+1}\\delta_n$，从而 $\\delta_{10} = \\frac{4^{N-10} \\cdot 11!}{(N+1)!}\\delta_N$，每步误差缩小倍数不小于 $3$ 倍，当 $N$ 较大时误差迅速衰减，算法稳定。",
+            "explanation": "(a) 设精确序列为 $I_n$，带初始误差的计算序列为 $\\tilde{I}_n$，记误差 $\\epsilon_n = \\tilde{I}_n - I_n$（或 $I_n - \\tilde{I}_n$）。由 $\\tilde{I}_n = n + \\frac{n+1}{4}\\tilde{I}_{n-1}$ 与 $I_n = n + \\frac{n+1}{4}I_{n-1}$ 相减，得误差递推关系：\n$$\\epsilon_n = \\frac{n+1}{4}\\epsilon_{n-1}, \\quad n = 1, 2, \\dots$$\n逐次展开：\n$$\\epsilon_n = \\frac{n+1}{4} \\cdot \\frac{n}{4} \\cdots \\frac{2}{4}\\epsilon_0 = \\frac{(n+1)!}{4^n}\\epsilon_0.$$\n(b) 该正向递推算法不稳定。由 (a) 可知，绝对误差满足 $|\\epsilon_n| = \\frac{(n+1)!}{4^n}|\\epsilon_0|$。当 $n \\ge 4$ 时，每步误差放大因子 $\\frac{n+1}{4} \\gt 1$ 且随 $n$ 增大而趋于无穷，误差系数 $\\frac{(n+1)!}{4^n}$ 随 $n$ 呈超指数级增长（远超线性增长 $O(n)$），微小的初始舍入误差会被剧烈放大。\n(c) 将原递推式反解为反向递推格式：\n$$I_{n-1} = \\frac{4}{n+1}(I_n - n), \\quad n = N, N-1, \\dots, 11.$$\n给定较大 $N$ 处的近似值 $\\tilde{I}_N = I_N + \\delta_N$，由 $n=N$ 倒推至 $I_{10}$。记 $\\delta_n = \\tilde{I}_n - I_n$，两式相减得误差传播递推式：\n$$\\delta_{n-1} = \\frac{4}{n+1}\\delta_n, \\quad n = N, N-1, \\dots, 11.$$\n因此传到 $I_{10}$ 的误差为：\n$$\\delta_{10} = \\left(\\prod_{k=11}^{N} \\frac{4}{k+1}\\right) \\delta_N = \\frac{4^{N-10} \\cdot 11!}{(N+1)!}\\delta_N.$$\n由于对所有 $k \\ge 11$ 均有 $\\frac{4}{k+1} \\le \\frac{4}{12} = \\frac{1}{3} \\lt 1$，每一步误差都严格衰减，且 $N$ 越大衰减因子越小，因此反向递推是数值稳定的。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q11",
+            "inferred": true
+          },
+          {
+            "label": "IV",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>Hermite Interpolation</strong></p><p>Let $f(x) = \\sqrt{x}$. The following data are given:</p><p>$$f(1) = 1, \\quad f'(1) = \\frac{1}{2}, \\quad f(4) = 2, \\quad f'(4) = \\frac{1}{4}.$$</p><p>(a) Construct the Hermite interpolating polynomial $H_3(x)$ using divided differences. (6 pts)</p><p>(b) Use $H_3$ to approximate $f(2) = \\sqrt{2}$. (2 pts)</p><p>(c) Derive an upper bound for the error $|f(2) - H_3(2)|$ and compare it with the actual error. (4 pts)</p>",
+            "answer": "(a) $H_3(x) = 1 + \\frac{1}{2}(x - 1) - \\frac{1}{18}(x - 1)^2 + \\frac{1}{108}(x - 1)^2(x - 4) = \\frac{1}{108}x^3 - \\frac{1}{9}x^2 + \\frac{25}{36}x + \\frac{11}{27}$。\n(b) $H_3(2) = \\frac{77}{54} \\approx 1.425926$。\n(c) 误差上界为 $|f(2) - H_3(2)| \\le \\frac{5}{32} = 0.15625$；实际误差为 $|\\sqrt{2} - \\frac{77}{54}| \\approx 0.011712$，实际误差远小于理论上界（约为上界的 $7.5\\%$）。",
+            "explanation": "(a) 构造重节点序列 $z_0 = 1, z_1 = 1, z_2 = 4, z_3 = 4$，对应函数值 $f(z_0) = f(z_1) = 1$，$f(z_2) = f(z_3) = 2$。逐阶计算差商：\n一阶差商：\n$f[z_0, z_1] = f'(1) = \\frac{1}{2}$，\n$f[z_1, z_2] = \\frac{f(4) - f(1)}{4 - 1} = \\frac{2 - 1}{3} = \\frac{1}{3}$，\n$f[z_2, z_3] = f'(4) = \\frac{1}{4}$。\n二阶差商：\n$f[z_0, z_1, z_2] = \\frac{\\frac{1}{3} - \\frac{1}{2}}{4 - 1} = -\\frac{1}{18}$，\n$f[z_1, z_2, z_3] = \\frac{\\frac{1}{4} - \\frac{1}{3}}{4 - 1} = -\\frac{1}{36}$。\n三阶差商：\n$f[z_0, z_1, z_2, z_3] = \\frac{-\\frac{1}{36} - (-\\frac{1}{18})}{4 - 1} = \\frac{1}{108}$。\n由此得 Hermite 插值多项式（Newton 形式）：\n$$H_3(x) = 1 + \\frac{1}{2}(x - 1) - \\frac{1}{18}(x - 1)^2 + \\frac{1}{108}(x - 1)^2(x - 4)$$\n展开化简可得 $H_3(x) = \\frac{1}{108}x^3 - \\frac{1}{9}x^2 + \\frac{25}{36}x + \\frac{11}{27}$。\n(b) 代入 $x = 2$：\n$$H_3(2) = 1 + \\frac{1}{2}(1) - \\frac{1}{18}(1)^2 + \\frac{1}{108}(1)^2(-2) = \\frac{3}{2} - \\frac{1}{18} - \\frac{1}{54} = \\frac{77}{54} \\approx 1.425926.$$\n(c) Hermite 插值余项公式为：\n$$f(x) - H_3(x) = \\frac{f^{(4)}(\\xi)}{4!}(x - 1)^2(x - 4)^2, \\quad \\xi \\in (1, 4).$$\n对 $f(x) = x^{1/2}$ 连续求导得：\n$f'(x) = \\frac{1}{2}x^{-1/2}$，$f''(x) = -\\frac{1}{4}x^{-3/2}$，$f'''(x) = \\frac{3}{8}x^{-5/2}$，$f^{(4)}(x) = -\\frac{15}{16}x^{-7/2}$。\n在 $[1, 4]$ 上 $|f^{(4)}(\\xi)| = \\frac{15}{16}\\xi^{-7/2}$ 单调递减，在 $\\xi = 1$ 处取得最大值 $\\frac{15}{16}$。代入 $x = 2$：\n$$|f(2) - H_3(2)| \\le \\frac{15/16}{24} (2 - 1)^2 (2 - 4)^2 = \\frac{15}{16 \\times 24} \\times 4 = \\frac{5}{32} = 0.15625.$$\n实际误差为 $|\\sqrt{2} - \\frac{77}{54}| \\approx |1.414214 - 1.425926| \\approx 0.011712$。\n比较可知，实际误差满足理论误差界且远小于上界（上界约为实际误差的 13.3 倍），这是因为误差界采用了左端点 $\\xi = 1$ 处最保守的四阶导数最大值。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2023-final-q12",
+            "inferred": true
+          },
+          {
+            "label": "V",
+            "type": "written",
+            "category": "综合题",
+            "score": 12,
+            "html": "<p><strong>Iterative Methods for Linear Systems</strong></p><p>Let</p><p>$$A = \\begin{pmatrix} 4 & 3 & 0 \\\\ 3 & 4 & -1 \\\\ 0 & -1 & 4 \\end{pmatrix}.$$</p><p>(a) Show that $A$ is symmetric positive definite. (2 pts)</p><p>(b) Find the spectral radius of the Jacobi iteration matrix $T_j$ and of the Gauss–Seidel iteration matrix $T_g$. Do the two methods converge? (5 pts)</p><p>(c) Find the optimal relaxation parameter $\\omega$ for the SOR method and the spectral radius of the corresponding SOR iteration matrix $T_\\omega$. (5 pts)</p>",
+            "answer": "(a) $A^T = A$ 且各阶顺序主子式 $D_1 = 4 \\gt 0$，$D_2 = 7 \\gt 0$，$D_3 = 24 \\gt 0$，故 $A$ 对称正定。\n(b) $\\rho(T_j) = \\frac{\\sqrt{10}}{4} = \\sqrt{\\frac{5}{8}} \\approx 0.7906$，$\\rho(T_g) = \\frac{5}{8} = 0.625$；由于两者均小于 $1$，Jacobi 迭代法与 Gauss–Seidel 迭代法均收敛。\n(c) 最优松弛因子 $\\omega = \\frac{16 - 4\\sqrt{6}}{5} \\approx 1.2404$，对应的谱半径 $\\rho(T_\\omega) = \\omega - 1 = \\frac{11 - 4\\sqrt{6}}{5} \\approx 0.2404$。",
+            "explanation": "(a) 显然 $A^T = A$，故 $A$ 为对称矩阵。计算其各阶顺序主子式：\n$D_1 = 4 \\gt 0$；\n$D_2 = \\det\\begin{pmatrix} 4 & 3 \\\\ 3 & 4 \\end{pmatrix} = 16 - 9 = 7 \\gt 0$；\n$D_3 = \\det(A) = 4(16 - 1) - 3(12 - 0) = 60 - 36 = 24 \\gt 0$。\n由 Sylvester 判别法，各阶顺序主子式全大于零，故 $A$ 对称正定。\n(b) 令 $A = D - L - U$，其中 $D = \\mathrm{diag}(4, 4, 4)$，$L = \\begin{pmatrix} 0 & 0 & 0 \\\\ -3 & 0 & 0 \\\\ 0 & 1 & 0 \\end{pmatrix}$，$U = \\begin{pmatrix} 0 & -3 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$。\nJacobi 迭代矩阵为：\n$$T_j = D^{-1}(L + U) = \\begin{pmatrix} 0 & -\\frac{3}{4} & 0 \\\\ -\\frac{3}{4} & 0 & \\frac{1}{4} \\\\ 0 & \\frac{1}{4} & 0 \\end{pmatrix}.$$\n其特征多项式为：\n$$\\det(\\lambda I - T_j) = \\lambda\\left(\\lambda^2 - \\frac{1}{16}\\right) - \\frac{9}{16}\\lambda = \\lambda\\left(\\lambda^2 - \\frac{5}{8}\\right) = 0,$$\n解得特征值 $\\lambda = 0, \\pm\\sqrt{\\frac{5}{8}} = \\pm\\frac{\\sqrt{10}}{4}$，故 $\\rho(T_j) = \\frac{\\sqrt{10}}{4} \\approx 0.7906$。\n对 Gauss–Seidel 迭代矩阵 $T_g = (D - L)^{-1}U$，由于 $A$ 为三对角对称正定矩阵，直接有 $\\rho(T_g) = [\\rho(T_j)]^2 = \\frac{5}{8} = 0.625$。亦可直接求解 $\\det(\\lambda(D - L) - U) = 0$：\n$$\\det\\begin{pmatrix} 4\\lambda & 3 & 0 \\\\ 3\\lambda & 4\\lambda & -1 \\\\ 0 & -\\lambda & 4\\lambda \\end{pmatrix} = 4\\lambda(16\\lambda^2 - \\lambda) - 3(12\\lambda^2) = 8\\lambda^2(8\\lambda - 5) = 0,$$\n特征值为 $0, 0, \\frac{5}{8}$，同样得 $\\rho(T_g) = \\frac{5}{8} = 0.625$。\n因为 $\\rho(T_j) \\lt 1$ 且 $\\rho(T_g) \\lt 1$，所以两种迭代法对任意初值均收敛（且 Gauss–Seidel 收敛更快）。\n(c) 由于 $A$ 为三对角对称正定矩阵，由 SOR 最优松弛因子定理：\n$$\\omega = \\frac{2}{1 + \\sqrt{1 - [\\rho(T_j)]^2}} = \\frac{2}{1 + \\sqrt{1 - \\frac{5}{8}}} = \\frac{2}{1 + \\frac{\\sqrt{6}}{4}} = \\frac{8}{4 + \\sqrt{6}} = \\frac{16 - 4\\sqrt{6}}{5} \\approx 1.2404.$$\n对应的最优 SOR 迭代矩阵谱半径为：\n$$\\rho(T_\\omega) = \\omega - 1 = \\frac{11 - 4\\sqrt{6}}{5} \\approx 0.2404.$$",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2023-final-q13",
+            "inferred": true
+          },
+          {
+            "label": "VI",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p><strong>Best Approximation</strong></p><p>Let $f(x) = 8x^3 + 4x^2 - 4x + 1$ on $[0, 1]$.</p><p>(a) Find the polynomial $P_2$ of degree at most two that approximates $f$ uniformly best on $[0, 1]$ (i.e. minimizes $\\max_{0 \\le x \\le 1} |f(x) - P_2(x)|$), and give the minimal maximum error. (5 pts)</p><p>(b) Find the polynomial $Q_2$ of degree at most two that minimizes $\\int_0^1 [f(x) - Q_2(x)]^2\\,dx$ (weight function $w(x) \\equiv 1$). (5 pts)</p>",
+            "answer": "(a) $P_2(x) = 16x^2 - \\frac{17}{2}x + \\frac{5}{4}$，最小最大误差为 $\\max_{0 \\le x \\le 1} |f(x) - P_2(x)| = \\frac{1}{4}$。\n(b) $Q_2(x) = 16x^2 - \\frac{44}{5}x + \\frac{7}{5}$。",
+            "explanation": "(a) 作区间变换 $t = 2x - 1$ 将 $x \\in [0, 1]$ 映到 $t \\in [-1, 1]$。三次 Chebyshev 多项式为 $T_3(t) = 4t^3 - 3t$，移位到 $[0, 1]$ 上得：\n$$T_3(2x - 1) = 4(2x - 1)^3 - 3(2x - 1) = 32x^3 - 48x^2 + 18x - 1.$$\n由 Chebyshev 交错点组定理（及首一多项式零偏差性质），使 $\\max_{0 \\le x \\le 1}|f(x) - P_2(x)|$ 最小的误差函数必满足：\n$$f(x) - P_2(x) = \\frac{8}{32} T_3(2x - 1) = \\frac{1}{4}(32x^3 - 48x^2 + 18x - 1) = 8x^3 - 12x^2 + \\frac{9}{2}x - \\frac{1}{4}.$$\n因此最佳一致逼近二次多项式为：\n$$P_2(x) = (8x^3 + 4x^2 - 4x + 1) - \\left(8x^3 - 12x^2 + \\frac{9}{2}x - \\frac{1}{4}\\right) = 16x^2 - \\frac{17}{2}x + \\frac{5}{4}.$$\n最小最大误差为 $\\max_{0 \\le x \\le 1}|f(x) - P_2(x)| = \\frac{1}{4} \\max_{t \\in [-1, 1]} |T_3(t)| = \\frac{1}{4}$（在 $x = 0, \\frac{1}{4}, \\frac{3}{4}, 1$ 处依次取 $-\\frac{1}{4}, \\frac{1}{4}, -\\frac{1}{4}, \\frac{1}{4}$）。\n(b) 三次 Legendre 多项式为 $L_3(t) = \\frac{1}{2}(5t^3 - 3t)$，经变换 $t = 2x - 1$ 移位到 $[0, 1]$ 上得与所有次数 $\\le 2$ 多项式正交的三次多项式：\n$$L_3(2x - 1) = \\frac{1}{2}\\left[5(2x - 1)^3 - 3(2x - 1)\\right] = 20x^3 - 30x^2 + 12x - 1.$$\n由最佳平方逼近的正交性条件，$f(x) - Q_2(x)$ 必须与 $\\mathrm{span}\\{1, x, x^2\\}$ 在 $[0, 1]$ 上正交且首项为 $8x^3$，故：\n$$f(x) - Q_2(x) = \\frac{8}{20} L_3(2x - 1) = \\frac{2}{5}(20x^3 - 30x^2 + 12x - 1) = 8x^3 - 12x^2 + \\frac{24}{5}x - \\frac{2}{5}.$$\n因此最佳平方逼近二次多项式为：\n$$Q_2(x) = (8x^3 + 4x^2 - 4x + 1) - \\left(8x^3 - 12x^2 + \\frac{24}{5}x - \\frac{2}{5}\\right) = 16x^2 - \\frac{44}{5}x + \\frac{7}{5}.$$",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2023-final-q14",
+            "inferred": true
+          },
+          {
+            "label": "VII",
+            "type": "written",
+            "category": "综合题",
+            "score": 10,
+            "html": "<p><strong>Orthogonal Polynomials and Gaussian Quadrature</strong></p><p>(a) Find the monic polynomials $\\phi_1, \\phi_2, \\phi_3$ of degrees $1, 2, 3$ that, together with $\\phi_0 \\equiv 1$, are orthogonal on $[0, 2]$ with respect to $w(x) \\equiv 1$. (5 pts)</p><p>(b) Determine $x_0, x_1, A_0, A_1$ so that</p><p>$$\\int_0^2 f(x)\\,dx \\approx A_0 f(x_0) + A_1 f(x_1)$$</p><p>has the highest possible degree of precision, and state that degree. (3 pts)</p><p>(c) Use the formula in (b) to approximate $\\int_0^2 e^x\\,dx$. (2 pts)</p>",
+            "answer": "(a) $\\phi_1(x) = x - 1$，$\\phi_2(x) = (x - 1)^2 - \\frac{1}{3} = x^2 - 2x + \\frac{2}{3}$，$\\phi_3(x) = (x - 1)^3 - \\frac{3}{5}(x - 1) = x^3 - 3x^2 + \\frac{12}{5}x - \\frac{2}{5}$。\n(b) $x_0 = 1 - \\frac{\\sqrt{3}}{3}$，$x_1 = 1 + \\frac{\\sqrt{3}}{3}$（$x_0, x_1$ 可互换），$A_0 = A_1 = 1$；最高代数精度为 $3$。\n(c) $\\int_0^2 e^x\\,dx \\approx e^{1 - \\frac{\\sqrt{3}}{3}} + e^{1 + \\frac{\\sqrt{3}}{3}} = 2e\\cosh\\left(\\frac{\\sqrt{3}}{3}\\right) \\approx 6.368108$。",
+            "explanation": "(a) 记内积 $(u, v) = \\int_0^2 u(x)v(x)\\,dx$。作平移变换 $t = x - 1$，则 $x \\in [0, 2]$ 对应 $t \\in [-1, 1]$ 且 $dx = dt$，首一性不变，故 $\\phi_k(x)$ 即 $[-1, 1]$ 上的首一 Legendre 多项式在 $t = x - 1$ 处的表达式；亦可用三项递推公式 $\\phi_k(x) = (x - B_k)\\phi_{k-1}(x) - C_k\\phi_{k-2}(x)$ 计算：\n1. $\\phi_0(x) = 1$，$(\\phi_0, \\phi_0) = 2$；$B_1 = \\frac{\\int_0^2 x\\,dx}{2} = 1$，得\n$$\\phi_1(x) = x - 1, \\quad (\\phi_1, \\phi_1) = \\int_0^2 (x - 1)^2\\,dx = \\frac{2}{3}.$$\n2. $B_2 = \\frac{\\int_0^2 x(x-1)^2\\,dx}{2/3} = 1$，$C_2 = \\frac{(\\phi_1, \\phi_1)}{(\\phi_0, \\phi_0)} = \\frac{1}{3}$，得\n$$\\phi_2(x) = (x - 1)^2 - \\frac{1}{3} = x^2 - 2x + \\frac{2}{3}, \\quad (\\phi_2, \\phi_2) = \\int_{-1}^1 \\left(t^2 - \\frac{1}{3}\\right)^2 dt = \\frac{8}{45}.$$\n3. $B_3 = \\frac{\\int_0^2 x\\phi_2^2(x)\\,dx}{8/45} = 1$，$C_3 = \\frac{(\\phi_2, \\phi_2)}{(\\phi_1, \\phi_1)} = \\frac{8/45}{2/3} = \\frac{4}{15}$，得\n$$\\phi_3(x) = (x - 1)\\left[(x - 1)^2 - \\frac{1}{3}\\right] - \\frac{4}{15}(x - 1) = (x - 1)^3 - \\frac{3}{5}(x - 1) = x^3 - 3x^2 + \\frac{12}{5}x - \\frac{2}{5}.$$\n(b) 两点 Gauss 求积公式的最高代数精度为 $2n - 1 = 3$。求积节点取正交多项式 $\\phi_2(x) = (x - 1)^2 - \\frac{1}{3} = 0$ 的两个根：\n$$x_0 = 1 - \\frac{\\sqrt{3}}{3}, \\quad x_1 = 1 + \\frac{\\sqrt{3}}{3}.$$\n由公式对 $f(x) = 1$ 和 $f(x) = x - 1$ 精确成立，得：\n$A_0 + A_1 = \\int_0^2 1\\,dx = 2$，\n$A_0\\left(-\\frac{\\sqrt{3}}{3}\\right) + A_1\\left(\\frac{\\sqrt{3}}{3}\\right) = \\int_0^2 (x - 1)\\,dx = 0$，\n解得 $A_0 = A_1 = 1$。\n(c) 将 $f(x) = e^x$ 代入两点 Gauss 求积公式：\n$$\\int_0^2 e^x\\,dx \\approx e^{1 - \\frac{\\sqrt{3}}{3}} + e^{1 + \\frac{\\sqrt{3}}{3}} = 2e\\cosh\\left(\\frac{\\sqrt{3}}{3}\\right) \\approx 1.526000 + 4.842108 = 6.368108.$$\n（注：精确值为 $e^2 - 1 \\approx 6.389056$，误差约 $0.02095$。）",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2023-final-q15",
+            "inferred": true
+          }
+        ]
+      },
+      {
+        "id": "na-2022-final",
+        "title": "2022–2023 秋冬学期期末重建卷",
+        "kind": "期末",
+        "note": "期末重建卷 · 推导参考解答",
+        "instructions": "闭卷，120 分钟。第三大题起须写出推导过程。参考解答为独立推导，非官方答案。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "mc",
+            "score": 3,
+            "html": "<p>Let $A$ be a symmetric positive definite matrix. Suppose $\\lambda_1^* &gt; \\lambda_2^* &gt; 1$ are estimates of its two largest eigenvalues $\\lambda_1 &gt; \\lambda_2$, with $\\lambda_2^*$ much closer to $\\lambda_2$ than to any other eigenvalue of $A$. Which iteration converges fastest to (an eigenvector associated with) $\\lambda_2$?</p>",
+            "options": [
+              "$x^{(n)} = A x^{(n-1)}$",
+              "$A x^{(n)} = x^{(n-1)}$",
+              "$x^{(n)} = (A - \\lambda_2^* I) x^{(n-1)}$",
+              "$(A - \\lambda_2^* I) x^{(n)} = x^{(n-1)}$"
+            ],
+            "answer": "D",
+            "explanation": "由于 $A$ 对称正定，其特征值全为正实数。(A) 为幂法，收敛于最大特征值 $\\lambda_1$ 对应的特征向量；(B) 为反幂法 $x^{(n)} = A^{-1}x^{(n-1)}$，收敛于最小特征值对应的特征向量；(C) 为原点位移幂法，收敛于距离 $\\lambda_2^*$ 最远的特征值对应的特征向量；(D) 为带位移的反幂法 $x^{(n)} = (A - \\lambda_2^* I)^{-1} x^{(n-1)}$，矩阵 $(A - \\lambda_2^* I)^{-1}$ 的特征值为 $\\frac{1}{\\lambda_i - \\lambda_2^*}$。因为 $\\lambda_2^*$ 远比其他特征值更接近 $\\lambda_2$，所以 $\\left|\\frac{1}{\\lambda_2 - \\lambda_2^*}\\right|$ 远大于其他特征值的模，故该迭代以最快速度收敛到 $\\lambda_2$ 对应的特征向量。选 D。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2022-final-q1",
+            "inferred": true
+          },
+          {
+            "label": "I-2",
+            "type": "mc",
+            "score": 3,
+            "html": "<p>For the linear system $A\\mathbf{x} = \\mathbf{b}$, write $A = D + L + U$, where $D$ is diagonal and $L, U$ are strictly lower and strictly upper triangular, respectively. The Gauss–Seidel iteration is</p>",
+            "options": [
+              "$\\mathbf{x}^{(k)} = -D^{-1}(L + U)\\mathbf{x}^{(k-1)} + D^{-1}\\mathbf{b}$",
+              "$\\mathbf{x}^{(k)} = -(D + L)^{-1}U\\mathbf{x}^{(k-1)} + (D + L)^{-1}\\mathbf{b}$",
+              "$\\mathbf{x}^{(k)} = (D - L)^{-1}U\\mathbf{x}^{(k-1)} + (D - L)^{-1}\\mathbf{b}$",
+              "$\\mathbf{x}^{(k)} = -(D + U)^{-1}L\\mathbf{x}^{(k-1)} + (D + U)^{-1}\\mathbf{b}$"
+            ],
+            "answer": "B",
+            "explanation": "注意本题分解为 $A = D + L + U$（加号而非减号）。Gauss–Seidel 迭代利用最新分量更新下三角部分，即 $(D + L)\\mathbf{x}^{(k)} + U\\mathbf{x}^{(k-1)} = \\mathbf{b}$，整理得 $\\mathbf{x}^{(k)} = -(D + L)^{-1}U\\mathbf{x}^{(k-1)} + (D + L)^{-1}\\mathbf{b}$。(A) 为 Jacobi 迭代，(C) 对应 $A = D - L - U$ 的符号约定，(D) 为逆向 Gauss–Seidel 迭代。选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2022-final-q2",
+            "inferred": true
+          },
+          {
+            "label": "I-3",
+            "type": "mc",
+            "score": 3,
+            "html": "<p>Consider $\\dfrac{dy}{dt} = -6y$, $t \\in [0, 2]$. For Euler’s (explicit) method to be absolutely stable, the step size $h$ must satisfy</p>",
+            "options": [
+              "$0 &lt; h &lt; \\frac{1}{6}$",
+              "$0 &lt; h &lt; \\frac{1}{3}$",
+              "$0 &lt; h &lt; \\frac{1}{2}$",
+              "$0 &lt; h &lt; \\frac{2}{3}$"
+            ],
+            "answer": "B",
+            "explanation": "对检验方程 $y' = \\lambda y$（此处 $\\lambda = -6$）应用显式 Euler 法得 $w_{i+1} = w_i + h(-6w_i) = (1 - 6h)w_i$。绝对稳定条件为 $|1 + h\\lambda| = |1 - 6h| < 1$，即 $-1 < 1 - 6h < 1$，解得 $0 < h < \\frac{1}{3}$。选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2022-final-q3",
+            "inferred": true
+          },
+          {
+            "label": "I-4",
+            "type": "mc",
+            "score": 3,
+            "html": "<p>Which set of polynomials is orthogonal on $[0, 2]$ with respect to the weight function $w(x) \\equiv 1$?</p>",
+            "options": [
+              "$\\{1,\\; x,\\; x^2\\}$",
+              "$\\{1,\\; x - 1,\\; x^2 - 2x + \\frac{1}{3}\\}$",
+              "$\\{1,\\; x - 1,\\; x^2 - 2x + \\frac{2}{3}\\}$",
+              "$\\{1,\\; x - \\frac{1}{2},\\; x^2 - x + \\frac{1}{6}\\}$"
+            ],
+            "answer": "C",
+            "explanation": "在 $[-1, 1]$ 上关于权函数 $w(t) \\equiv 1$ 的首一 Legendre 正交多项式为 $1,\\; t,\\; t^2 - \\frac{1}{3}$。通过线性变换 $t = x - 1$ 将区间 $[0, 2]$ 映射到 $[-1, 1]$，得到正交多项式组：$1$，$x - 1$，以及 $(x - 1)^2 - \\frac{1}{3} = x^2 - 2x + \\frac{2}{3}$。直接验证内积：$\\int_0^2 (x - 1)\\,dx = 0$，$\\int_0^2 (x^2 - 2x + \\frac{2}{3})\\,dx = \\frac{8}{3} - 4 + \\frac{4}{3} = 0$，$\\int_0^2 (x - 1)(x^2 - 2x + \\frac{2}{3})\\,dx = 0$。选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2022-final-q4",
+            "inferred": true
+          },
+          {
+            "label": "I-5",
+            "type": "mc",
+            "score": 3,
+            "html": "<p>Newton’s method applied to $f(x) = 3\\ln x + x = 0$ gives the iteration</p>",
+            "options": [
+              "$x_{n+1} = \\dfrac{3x_n(1 - \\ln x_n)}{3 + x_n}$",
+              "$x_{n+1} = \\dfrac{3x_n(1 + \\ln x_n)}{3 + x_n}$",
+              "$x_{n+1} = x_n - \\dfrac{3\\ln x_n + x_n}{3x_n + 1}$",
+              "$x_{n+1} = \\dfrac{x_n(3 - \\ln x_n)}{3 + x_n}$"
+            ],
+            "answer": "A",
+            "explanation": "由 $f(x) = 3\\ln x + x$ 得 $f'(x) = \\frac{3}{x} + 1 = \\frac{3 + x}{x}$。代入 Newton 迭代公式得 $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)} = x_n - \\frac{x_n(3\\ln x_n + x_n)}{3 + x_n} = \\frac{3x_n + x_n^2 - 3x_n\\ln x_n - x_n^2}{3 + x_n} = \\frac{3x_n(1 - \\ln x_n)}{3 + x_n}$。选 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "na-2022-final-q5",
+            "inferred": true
+          },
+          {
+            "label": "II-1",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>Consider the Gaussian-type quadrature</p>$$\\int_{-1}^{1} \\frac{f(x)}{\\sqrt{1 - x^2}}\\,dx \\approx A_0 f(x_0) + A_1 f(x_1) + A_2 f(x_2), \\quad x_0 &lt; x_1 &lt; x_2,$$<p>chosen to have the highest possible degree of precision. Then $x_0 =$ <input>, $x_1 =$ <input>, $x_2 =$ <input>, and $A_0 = A_1 = A_2 =$ <input>.</p>",
+            "answer": [
+              [
+                "-sqrt(3)/2",
+                "-√3/2",
+                "-\\frac{\\sqrt{3}}{2}"
+              ],
+              "0",
+              [
+                "sqrt(3)/2",
+                "√3/2",
+                "\\frac{\\sqrt{3}}{2}"
+              ],
+              [
+                "pi/3",
+                "π/3",
+                "\\frac{\\pi}{3}"
+              ]
+            ],
+            "explanation": "这是 3 点 Gauss–Chebyshev 求积公式，权函数 $w(x) = \\frac{1}{\\sqrt{1 - x^2}}$ 在 $[-1, 1]$ 上对应的正交多项式为第一类 Chebyshev 多项式 $T_n(x) = \\cos(n\\arccos x)$。取 3 次 Chebyshev 多项式 $T_3(x) = 4x^3 - 3x = 0$，按升序得三个求积节点 $x_0 = -\\frac{\\sqrt{3}}{2}$，$x_1 = 0$，$x_2 = \\frac{\\sqrt{3}}{2}$。$m$ 点 Gauss–Chebyshev 求积系数均为 $\\frac{\\pi}{m}$，这里 $m = 3$，故 $A_0 = A_1 = A_2 = \\frac{\\pi}{3}$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q6",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-2",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>The number $x^* = 0.20000$ is obtained from $x$ by rounding to 5 significant digits. An upper bound for the relative error $|x - x^*|/|x^*|$ is <input>. Using 5-digit rounding arithmetic, $0.10003 \\times 10^2 - 0.1 \\times 10^{-4} =$ <input>.</p>",
+            "answer": [
+              [
+                "2.5×10^-5",
+                "2.5e-5",
+                "0.25×10^-4",
+                "0.000025",
+                "2.5\\times 10^{-5}"
+              ],
+              [
+                "0.10003×10^2",
+                "10.003",
+                "0.10003\\times 10^2"
+              ]
+            ],
+            "explanation": "1) $x^* = 0.20000 = 0.20000 \\times 10^0$ 是 $x$ 四舍五入到 5 位有效数字的结果，其绝对误差满足 $|x - x^*| \\le \\frac{1}{2} \\times 10^{-5} = 0.5 \\times 10^{-5}$。因此相对误差限为 $\\frac{|x - x^*|}{|x^*|} \\le \\frac{0.5 \\times 10^{-5}}{0.2} = 2.5 \\times 10^{-5}$（亦可由公式 $\\frac{1}{2a_1} \\times 10^{-(n-1)}$，取 $a_1 = 2, n = 5$ 得 $\\frac{1}{4} \\times 10^{-4} = 2.5 \\times 10^{-5}$）。\n2) 精确差值为 $0.10003 \\times 10^2 - 0.1 \\times 10^{-4} = 10.003 - 0.00001 = 10.00299 = 0.1000299 \\times 10^2$。按 5 位十进制舍入运算，第 6 位数字为 9，进位后结果为 $0.10003 \\times 10^2$（即 $10.003$），体现了浮点运算中的“大数吃小数”现象。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q7",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-3",
+            "type": "fill",
+            "score": 5,
+            "html": "<p>Given $f(0) = 1.0$, $f(2) = 1.2$, $f(3) = 1.3$. Using the interpolating polynomial of degree at most two through these points, $\\int_{1}^{3} f(x)\\,dx \\approx$ <input> and $f'(2) \\approx$ <input>.</p>",
+            "answer": [
+              [
+                "2.4",
+                "12/5"
+              ],
+              [
+                "0.1",
+                "1/10"
+              ]
+            ],
+            "explanation": "计算均差：$f[0, 2] = \\frac{1.2 - 1.0}{2 - 0} = 0.1$，$f[2, 3] = \\frac{1.3 - 1.2}{3 - 2} = 0.1$，二阶均差 $f[0, 2, 3] = \\frac{0.1 - 0.1}{3 - 0} = 0$。故过这三点的次数不超过 2 的唯一插值多项式退化为一次多项式 $P_2(x) = 1.0 + 0.1x$。因此：\n1) $\\int_1^3 f(x)\\,dx \\approx \\int_1^3 (1 + 0.1x)\\,dx = [x + 0.05x^2]_1^3 = 3.45 - 1.05 = 2.4$；\n2) $f'(2) \\approx P_2'(2) = 0.1$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q8",
+            "inferred": true,
+            "category": "填空题"
+          },
+          {
+            "label": "II-4",
+            "type": "written",
+            "category": "填空题",
+            "score": 5,
+            "html": "<p>The Doolittle factorization $A = LU$ ($L$ unit lower triangular) of $A = \\begin{pmatrix} 2 &amp; 1 \\\\ 4 &amp; 4 \\end{pmatrix}$ is $L = \\underline{\\qquad}$, $U = \\underline{\\qquad}$.</p>",
+            "answer": "$L = \\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}, U = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$",
+            "explanation": "设 $L = \\begin{pmatrix} 1 & 0 \\\\ l_{21} & 1 \\end{pmatrix}$，$U = \\begin{pmatrix} u_{11} & u_{12} \\\\ 0 & u_{22} \\end{pmatrix}$。由 $A = LU$ 得：\n$u_{11} = 2$，$u_{12} = 1$；\n$l_{21} u_{11} = 4 \\implies l_{21} = 2$；\n$l_{21} u_{12} + u_{22} = 4 \\implies 2 \\times 1 + u_{22} = 4 \\implies u_{22} = 2$。\n验证：$\\begin{pmatrix} 1 & 0 \\\\ 2 & 1 \\end{pmatrix}\\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 4 & 4 \\end{pmatrix} = A$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q9",
+            "inferred": true
+          },
+          {
+            "label": "II-5",
+            "type": "written",
+            "category": "填空题",
+            "score": 5,
+            "html": "<p>The Lagrange basis polynomials for the nodes $x_0 = 2$, $x_1 = 1$, $x_2 = 4$ are</p>$$L_0(x) = \\underline{\\qquad}, \\quad L_1(x) = \\underline{\\qquad}, \\quad L_2(x) = \\underline{\\qquad}.$$",
+            "answer": "$L_0(x) = -\\frac{1}{2}(x - 1)(x - 4) = -\\frac{1}{2}x^2 + \\frac{5}{2}x - 2;$\n$L_1(x) = \\frac{1}{3}(x - 2)(x - 4) = \\frac{1}{3}x^2 - 2x + \\frac{8}{3};$\n$L_2(x) = \\frac{1}{6}(x - 1)(x - 2) = \\frac{1}{6}x^2 - \\frac{1}{2}x + \\frac{1}{3}$",
+            "explanation": "注意节点顺序为 $x_0 = 2, x_1 = 1, x_2 = 4$。按 Lagrange 基函数定义计算：\n$L_0(x) = \\frac{(x - x_1)(x - x_2)}{(x_0 - x_1)(x_0 - x_2)} = \\frac{(x - 1)(x - 4)}{(2 - 1)(2 - 4)} = -\\frac{1}{2}(x - 1)(x - 4) = -\\frac{1}{2}x^2 + \\frac{5}{2}x - 2$；\n$L_1(x) = \\frac{(x - x_0)(x - x_2)}{(x_1 - x_0)(x_1 - x_2)} = \\frac{(x - 2)(x - 4)}{(1 - 2)(1 - 4)} = \\frac{1}{3}(x - 2)(x - 4) = \\frac{1}{3}x^2 - 2x + \\frac{8}{3}$；\n$L_2(x) = \\frac{(x - x_0)(x - x_1)}{(x_2 - x_0)(x_2 - x_1)} = \\frac{(x - 2)(x - 1)}{(4 - 2)(4 - 1)} = \\frac{1}{6}(x - 1)(x - 2) = \\frac{1}{6}x^2 - \\frac{1}{2}x + \\frac{1}{3}$。\n核验：$L_0(x) + L_1(x) + L_2(x) = 1$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q10",
+            "inferred": true
+          },
+          {
+            "label": "III",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p><strong>Stability of Recurrences</strong></p><p>Two recurrences are used to generate a sequence:</p>$$\\text{(i) } x_n = 4x_{n-1} + 3, \\qquad \\text{(ii) } x_n = \\frac{x_{n-1}}{6} + 5, \\qquad n \\ge 1.$$<p>Suppose the initial value $x_0$ carries a round-off error $\\epsilon$, and all subsequent arithmetic is exact.</p><p>(a) For each recurrence, derive the error $e_n$ in $x_n$ in terms of $\\epsilon$ and $n$. (6 pts)</p><p>(b) Which recurrence is stable? Justify your answer, and describe the growth of the error in each case. (4 pts)</p>",
+            "answer": "(a) 设计算序列为 $\\tilde{x}_n$，误差 $e_n = \\tilde{x}_n - x_n$ 且 $e_0 = \\epsilon$：\n对于递推 (i)：$e_n = 4^n \\epsilon$；\n对于递推 (ii)：$e_n = \\frac{\\epsilon}{6^n} = 6^{-n}\\epsilon$。\n(b) 递推 (ii) 是稳定的，递推 (i) 是不稳定的。在 (i) 中 $|e_n| = 4^n|\\epsilon|$，误差随 $n$ 呈指数增长（发散）；在 (ii) 中 $|e_n| = 6^{-n}|\\epsilon|$，误差随 $n$ 呈指数衰减并趋于 $0$。",
+            "explanation": "(a) 设带初始舍入误差的计算值为 $\\tilde{x}_0 = x_0 + \\epsilon$，后续运算完全精确，令 $e_n = \\tilde{x}_n - x_n$，则 $e_0 = \\epsilon$。\n- 对递推 (i)：精确值满足 $x_n = 4x_{n-1} + 3$，计算值满足 $\\tilde{x}_n = 4\\tilde{x}_{n-1} + 3$。两式相减得误差递推关系 $e_n = 4e_{n-1}$。逐次递推得 $e_n = 4^n e_0 = 4^n \\epsilon$。\n- 对递推 (ii)：精确值满足 $x_n = \\frac{x_{n-1}}{6} + 5$，计算值满足 $\\tilde{x}_n = \\frac{\\tilde{x}_{n-1}}{6} + 5$。两式相减得 $e_n = \\frac{1}{6}e_{n-1}$。逐次递推得 $e_n = \\left(\\frac{1}{6}\\right)^n e_0 = 6^{-n}\\epsilon$。\n(b) 数值稳定性要求初始舍入误差在递推过程中不被放大（至少不呈指数增长）。\n- 递推 (i) 的误差传播因子为 $4 > 1$，$|e_n| = 4^n|\\epsilon|$ 随 $n$ 呈指数级快速增长（当 $\\epsilon \\neq 0$ 时 $\\lim_{n\\to\\infty}|e_n| = \\infty$），因此递推 (i) 数值不稳定。\n- 递推 (ii) 的误差传播因子为 $\\frac{1}{6} < 1$，$|e_n| = 6^{-n}|\\epsilon| \\le |\\epsilon|$ 随 $n$ 呈指数级衰减且 $\\lim_{n\\to\\infty} e_n = 0$，因此递推 (ii) 数值稳定。",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q11",
+            "inferred": true
+          },
+          {
+            "label": "IV",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>Quadrature with a Weight</strong></p><p>Consider the quadrature formula</p>$$\\int_0^1 x\\, f(x)\\,dx \\approx A\\,f(0) + B\\,f(1) + C\\,f\\!\\left(\\tfrac{1}{2}\\right).$$<p>(a) Determine $A, B, C$ so that the formula has the highest possible degree of precision. (8 pts)</p><p>(b) State the degree of precision of the resulting formula and verify your claim. (4 pts)</p>",
+            "answer": "(a) $A = 0$，$B = \\frac{1}{6}$，$C = \\frac{1}{3}$。\n(b) 代数精度（degree of precision）为 $2$。对 $f(x) = 1, x, x^2$ 公式精确成立；对 $f(x) = x^3$，精确积分 $\\int_0^1 x^4\\,dx = \\frac{1}{5}$，而求积公式给出 $\\frac{1}{6} \\cdot 1^3 + \\frac{1}{3} \\cdot (\\frac{1}{2})^3 = \\frac{5}{24} \\neq \\frac{1}{5}$，故代数精度为 $2$。",
+            "explanation": "(a) 公式含 3 个待定系数 $A, B, C$，令公式对 $f(x) = 1, x, x^2$ 精确成立：\n1) $f(x) = 1$：$\\int_0^1 x\\,dx = \\frac{1}{2} \\implies A + B + C = \\frac{1}{2}$；\n2) $f(x) = x$：$\\int_0^1 x^2\\,dx = \\frac{1}{3} \\implies B + \\frac{1}{2}C = \\frac{1}{3}$；\n3) $f(x) = x^2$：$\\int_0^1 x^3\\,dx = \\frac{1}{4} \\implies B + \\frac{1}{4}C = \\frac{1}{4}$。\n由 (2) 减去 (3) 得 $\\frac{1}{4}C = \\frac{1}{3} - \\frac{1}{4} = \\frac{1}{12}$，故 $C = \\frac{1}{3}$。\n代入 (2) 得 $B = \\frac{1}{3} - \\frac{1}{6} = \\frac{1}{6}$。\n代入 (1) 得 $A = \\frac{1}{2} - \\frac{1}{6} - \\frac{1}{3} = 0$。\n因此求积公式为 $\\int_0^1 x f(x)\\,dx \\approx \\frac{1}{6}f(1) + \\frac{1}{3}f(\\frac{1}{2})$。\n(b) 由 (a) 的构造及线性性，该公式对所有次数 $\\le 2$ 的多项式精确成立。检验 $f(x) = x^3$：\n左端精确值：$\\int_0^1 x \\cdot x^3\\,dx = \\int_0^1 x^4\\,dx = \\frac{1}{5}$；\n右端求积值：$0 \\cdot 0^3 + \\frac{1}{6} \\cdot 1^3 + \\frac{1}{3} \\cdot \\left(\\frac{1}{2}\\right)^3 = \\frac{1}{6} + \\frac{1}{24} = \\frac{5}{24}$。\n因为 $\\frac{1}{5} \\neq \\frac{5}{24}$，所以该求积公式对 $x^3$ 不精确，其代数精度为 $2$。（注：该式等价于对 $g(x) = xf(x)$ 应用 Simpson 公式，对 $g$ 精度为 3 即对 $f$ 精度为 2。）",
+            "sourcePages": [
+              2
+            ],
+            "id": "na-2022-final-q12",
+            "inferred": true
+          },
+          {
+            "label": "V",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>A Stationary Iterative Method</strong></p><p>Let</p>$$A = \\begin{pmatrix} 6 &amp; 2 \\\\ 0 &amp; 4 \\end{pmatrix}, \\qquad \\mathbf{b} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix},$$<p>and consider the iteration</p>$$\\mathbf{x}^{(k)} = \\mathbf{x}^{(k-1)} + \\omega\\left(A\\mathbf{x}^{(k-1)} - \\mathbf{b}\\right), \\qquad k \\ge 1.$$<p>(a) For which values of $\\omega$ does the iteration converge for every initial vector $\\mathbf{x}^{(0)}$? (8 pts)</p><p>(b) For which value of $\\omega$ is the convergence fastest? Give the corresponding spectral radius. (4 pts)</p>",
+            "answer": "(a) $-\\frac{1}{3} < \\omega < 0$。\n(b) 当 $\\omega = -\\frac{1}{5}$ 时收敛最快，对应的谱半径为 $\\rho(T(-\\frac{1}{5})) = \\frac{1}{5}$。",
+            "explanation": "(a) 将迭代格式改写为标准定常迭代形式：\n$\\mathbf{x}^{(k)} = (I + \\omega A)\\mathbf{x}^{(k-1)} - \\omega\\mathbf{b}$，\n其迭代矩阵为 $T(\\omega) = I + \\omega A = \\begin{pmatrix} 1 + 6\\omega & 2\\omega \\\\ 0 & 1 + 4\\omega \\end{pmatrix}$。\n由于 $T(\\omega)$ 为上三角矩阵，其特征值为对角元 $\\mu_1 = 1 + 6\\omega$ 和 $\\mu_2 = 1 + 4\\omega$，谱半径为 $\\rho(T(\\omega)) = \\max(|1 + 6\\omega|, |1 + 4\\omega|)$。\n该迭代对任意初值 $\\mathbf{x}^{(0)}$ 均收敛（到 $A\\mathbf{x} = \\mathbf{b}$ 的唯一解）当且仅当 $\\rho(T(\\omega)) < 1$：\n$|1 + 6\\omega| < 1 \\iff -2 < 6\\omega < 0 \\iff -\\frac{1}{3} < \\omega < 0$；\n$|1 + 4\\omega| < 1 \\iff -2 < 4\\omega < 0 \\iff -\\frac{1}{2} < \\omega < 0$。\n取两者交集得收敛范围为 $-\\frac{1}{3} < \\omega < 0$。\n(b) 收敛最快等价于在 $(-\\frac{1}{3}, 0)$ 上极小化谱半径 $\\rho(T(\\omega)) = \\max(|1 + 6\\omega|, |1 + 4\\omega|)$。\n- 当 $\\omega \\in [-\\frac{1}{6}, 0)$ 时，$1 + 4\\omega > 1 + 6\\omega \\ge 0$，$\\rho(T(\\omega)) = 1 + 4\\omega$，单调递增；\n- 当 $\\omega \\in (-\\frac{1}{3}, -\\frac{1}{4}]$ 时，$1 + 6\\omega < 1 + 4\\omega \\le 0$，$\\rho(T(\\omega)) = -(1 + 6\\omega)$，单调递减；\n- 当 $\\omega \\in (-\\frac{1}{4}, -\\frac{1}{6})$ 时，$|1 + 6\\omega| = -1 - 6\\omega$ 严格递减而 $|1 + 4\\omega| = 1 + 4\\omega$ 严格递增。\n故最小值在两者相等处取得：$-(1 + 6\\omega) = 1 + 4\\omega \\implies 10\\omega = -2 \\implies \\omega = -\\frac{1}{5}$。\n此时对应的最优谱半径为 $\\rho(T(-\\frac{1}{5})) = \\left|1 + 4\\left(-\\frac{1}{5}\\right)\\right| = \\left|1 + 6\\left(-\\frac{1}{5}\\right)\\right| = \\frac{1}{5}$。",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2022-final-q13",
+            "inferred": true
+          },
+          {
+            "label": "VI",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>Discrete Least Squares</strong></p><p>Find the least-squares approximation of the form $y = ax^2 + b$ for the data below (all weights equal to $1$), and compute the error $E = \\sum_i w_i (y_i - ax_i^2 - b)^2$.</p><table><tbody><tr><th>$x_i$</th><td>0</td><td>1</td><td>4</td></tr><tr><th>$y_i$</th><td>1</td><td>2</td><td>8</td></tr><tr><th>$w_i$</th><td>1</td><td>1</td><td>1</td></tr></tbody></table>",
+            "answer": "最小二乘拟合函数为 $y = \\frac{203}{482}x^2 + \\frac{617}{482}$（即 $a = \\frac{203}{482} \\approx 0.42116$，$b = \\frac{617}{482} \\approx 1.28008$）；\n平方误差 $E = \\frac{81}{482} \\approx 0.16805$。",
+            "explanation": "要求极小化 $E(a, b) = \\sum_{i=1}^3 w_i(y_i - a x_i^2 - b)^2 = \\sum_{i=1}^3 (y_i - a x_i^2 - b)^2$。\n令 $\\frac{\\partial E}{\\partial a} = 0$，$\\frac{\\partial E}{\\partial b} = 0$，得法方程组：\n$\\left(\\sum x_i^4\\right)a + \\left(\\sum x_i^2\\right)b = \\sum x_i^2 y_i$，\n$\\left(\\sum x_i^2\\right)a + \\left(\\sum 1\\right)b = \\sum y_i$。\n由数据 $(0, 1), (1, 2), (4, 8)$ 计算各求和项：\n$\\sum 1 = 3$；\n$\\sum x_i^2 = 0^2 + 1^2 + 4^2 = 17$；\n$\\sum x_i^4 = 0^4 + 1^4 + 4^4 = 257$；\n$\\sum y_i = 1 + 2 + 8 = 11$；\n$\\sum x_i^2 y_i = 0 \\cdot 1 + 1 \\cdot 2 + 16 \\cdot 8 = 130$。\n代入法方程组：\n$257a + 17b = 130$，\n$17a + 3b = 11$。\n系数行列式 $\\Delta = 257 \\times 3 - 17^2 = 771 - 289 = 482$。\n由 Cramer 法则：\n$a = \\frac{130 \\times 3 - 17 \\times 11}{482} = \\frac{390 - 187}{482} = \\frac{203}{482}$；\n$b = \\frac{257 \\times 11 - 17 \\times 130}{482} = \\frac{2827 - 2210}{482} = \\frac{617}{482}$。\n计算各点残差 $r_i = y_i - a x_i^2 - b$：\n$r_1 = 1 - \\frac{617}{482} = -\\frac{135}{482}$；\n$r_2 = 2 - \\frac{203 + 617}{482} = \\frac{144}{482}$；\n$r_3 = 8 - \\frac{16 \\times 203 + 617}{482} = \\frac{3856 - 3865}{482} = -\\frac{9}{482}$。\n因此最小二乘误差为：\n$E = r_1^2 + r_2^2 + r_3^2 = \\frac{(-135)^2 + 144^2 + (-9)^2}{482^2} = \\frac{81(15^2 + 16^2 + 1^2)}{482^2} = \\frac{81 \\times 482}{482^2} = \\frac{81}{482} \\approx 0.16805$。\n（亦可由 $E = \\sum y_i^2 - a\\sum x_i^2 y_i - b\\sum y_i = 69 - \\frac{203 \\times 130 + 617 \\times 11}{482} = 69 - \\frac{33177}{482} = \\frac{81}{482}$ 核验。）",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2022-final-q14",
+            "inferred": true
+          },
+          {
+            "label": "VII",
+            "type": "written",
+            "category": "计算题",
+            "score": 14,
+            "html": "<p><strong>Natural Cubic Spline</strong></p><p>Construct the natural cubic spline $S(x)$ that interpolates the data</p><table><tbody><tr><th>$x_i$</th><td>0</td><td>1</td><td>2</td></tr><tr><th>$y_i$</th><td>1</td><td>2</td><td>6</td></tr></tbody></table><p>(a) Write $S(x) = S_j(x) = a_j + b_j(x - x_j) + c_j(x - x_j)^2 + d_j(x - x_j)^3$ on $[x_j, x_{j+1}]$, $j = 0, 1$. Set up the linear system for $c_0, c_1, c_2$ and solve it. (6 pts)</p><p>(b) Give $S_0(x)$ and $S_1(x)$ explicitly. (6 pts)</p><p>(c) Use $S$ to approximate $f(1.5)$. (2 pts)</p>",
+            "answer": "(a) 线性方程组为 $\\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 4 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}\\begin{pmatrix} c_0 \\\\ c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 9 \\\\ 0 \\end{pmatrix}$，解得 $c_0 = 0$，$c_1 = \\frac{9}{4}$，$c_2 = 0$。\n(b) $S_0(x) = 1 + \\frac{1}{4}x + \\frac{3}{4}x^3$（$x \\in [0, 1]$）；\n$S_1(x) = 2 + \\frac{5}{2}(x - 1) + \\frac{9}{4}(x - 1)^2 - \\frac{3}{4}(x - 1)^3$（$x \\in [1, 2]$，展开为 $-\\frac{3}{4}x^3 + \\frac{9}{2}x^2 - \\frac{17}{4}x + \\frac{5}{2}$）。\n(c) $f(1.5) \\approx S(1.5) = S_1(1.5) = \\frac{119}{32} = 3.71875$。",
+            "explanation": "节点为 $x_0 = 0, x_1 = 1, x_2 = 2$，函数值 $a_0 = 1, a_1 = 2, a_2 = 6$，步长 $h_0 = x_1 - x_0 = 1$，$h_1 = x_2 - x_1 = 1$。\n(a) 自然三次样条满足边界条件 $S''(x_0) = 0$ 及 $S''(x_2) = 0$，即 $c_0 = 0$，$c_2 = 0$。\n内节点 $x_1$ 处的一阶导数连续条件给出：\n$h_0 c_0 + 2(h_0 + h_1) c_1 + h_1 c_2 = \\frac{3}{h_1}(a_2 - a_1) - \\frac{3}{h_0}(a_1 - a_0)$。\n代入数值：$c_0 + 4c_1 + c_2 = 3(6 - 2) - 3(2 - 1) = 12 - 3 = 9$。\n写成矩阵方程为 $\\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 4 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}\\begin{pmatrix} c_0 \\\\ c_1 \\\\ c_2 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 9 \\\\ 0 \\end{pmatrix}$。\n解得 $c_0 = 0$，$c_1 = \\frac{9}{4}$，$c_2 = 0$。\n(b) 由系数公式 $b_j = \\frac{a_{j+1} - a_j}{h_j} - \\frac{h_j}{3}(2c_j + c_{j+1})$ 与 $d_j = \\frac{c_{j+1} - c_j}{3h_j}$：\n- 对 $j = 0$（$[0, 1]$）：\n$a_0 = 1$，$b_0 = \\frac{2 - 1}{1} - \\frac{1}{3}(0 + \\frac{9}{4}) = 1 - \\frac{3}{4} = \\frac{1}{4}$，$c_0 = 0$，$d_0 = \\frac{9/4 - 0}{3} = \\frac{3}{4}$。\n故 $S_0(x) = 1 + \\frac{1}{4}x + \\frac{3}{4}x^3$，$x \\in [0, 1]$。\n- 对 $j = 1$（$[1, 2]$）：\n$a_1 = 2$，$b_1 = \\frac{6 - 2}{1} - \\frac{1}{3}(2 \\cdot \\frac{9}{4} + 0) = 4 - \\frac{3}{2} = \\frac{5}{2}$，$c_1 = \\frac{9}{4}$，$d_1 = \\frac{0 - 9/4}{3} = -\\frac{3}{4}$。\n故 $S_1(x) = 2 + \\frac{5}{2}(x - 1) + \\frac{9}{4}(x - 1)^2 - \\frac{3}{4}(x - 1)^3$，$x \\in [1, 2]$。\n核验：$S_0(0) = 1, S_0(1) = S_1(1) = 2, S_1(2) = 6$；$S_0'(1) = S_1'(1) = \\frac{5}{2}$；$S_0''(1) = S_1''(1) = \\frac{9}{2}$；$S_0''(0) = S_1''(2) = 0$。\n(c) 因 $1.5 \\in [1, 2]$，代入 $S_1(x)$（$x - 1 = \\frac{1}{2}$）：\n$S(1.5) = S_1(1.5) = 2 + \\frac{5}{2}\\left(\\frac{1}{2}\\right) + \\frac{9}{4}\\left(\\frac{1}{2}\\right)^2 - \\frac{3}{4}\\left(\\frac{1}{2}\\right)^3 = 2 + \\frac{5}{4} + \\frac{9}{16} - \\frac{3}{32} = \\frac{64 + 40 + 18 - 3}{32} = \\frac{119}{32} = 3.71875$。",
+            "sourcePages": [
+              3
+            ],
+            "id": "na-2022-final-q15",
+            "inferred": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CO",
+    "name": "计算机系统原理",
+    "sets": [
+      {
+        "id": "co-2025-recall",
+        "title": "2025 年回忆重建卷",
+        "kind": "回忆卷",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。采用 RV64I，小端序，无 C 扩展。函数采用 LP64 调用约定，int 为 32 位。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>下列说法正确的是：</p>",
+            "options": [
+              "汇编程序一定比 C 程序快",
+              "主频越高任何程序都越快",
+              "同程序 CPU 时间取决于指令数、CPI 与周期时间",
+              "CPI 与程序无关。"
+            ],
+            "answer": "C",
+            "explanation": "参考答案：C。由 CPU 执行时间公式 $\\text{CPU Time} = \\text{IC} \\times \\text{CPI} \\times T_{\\text{clk}}$ 可知，同一程序的 CPU 时间取决于指令数、CPI 与时钟周期时间。现代优化编译器生成的 C 程序可能比手写汇编更快（A 错）；主频提高可能伴随 CPI 上升或访存瓶颈，不能保证任何程序都更快（B 错）；不同程序的指令组成和局部性不同，CPI 与程序相关（D 错）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2025-recall-q1"
+          },
+          {
+            "label": "I-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪种 ISA 属于 CISC？</p>",
+            "options": [
+              "RISC-V",
+              "MIPS",
+              "x86",
+              "ARM。"
+            ],
+            "answer": "C",
+            "explanation": "参考答案：C。x86 属于复杂指令集架构（CISC）；RISC-V、MIPS、ARM 均属于精简指令集架构（RISC）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2025-recall-q2"
+          },
+          {
+            "label": "I-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>jal 编码可表达的字节偏移范围：</p>",
+            "options": [
+              "$[-2^{20}, 2^{20} - 2]$",
+              "$[-2^{21}, 2^{21} - 2]$",
+              "$[-2^{19}, 2^{19} - 2]$",
+              "$[0, 2^{20} - 1]$。"
+            ],
+            "answer": "A",
+            "explanation": "参考答案：A。RISC-V 中 jal 指令采用 J 型编码，包含 20 位有符号立即数字段 imm[20:1]，并隐含最低位 imm[0]=0（2 字节对齐），构成 21 位有符号偶数偏移，可表达的字节偏移范围为 $[-2^{20}, 2^{20} - 2]$。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2025-recall-q3"
+          },
+          {
+            "label": "I-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>令 x 为 32 位有符号整数，f 为有限 IEEE754 binary32，d 为 binary64；采用默认最近偶数舍入。哪个恒真？</p>",
+            "options": [
+              "x==(int)(float)x（仅考虑转换有定义的 x）",
+              "f==(float)(double)f",
+              "d==(double)(float)d",
+              "所有整数均可被 float 精确表示。"
+            ],
+            "answer": "B",
+            "explanation": "参考答案：B。binary32 有限值可精确嵌入 binary64 后无损返回，故 f==(float)(double)f 恒真。float 仅有 24 位有效数字，不能精确表示全部 32 位有符号整数（A、D 错）；double 转 float 可能溢出或发生舍入精度损失（C 错）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2025-recall-q4"
+          },
+          {
+            "label": "I-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>在物理标记 Cache、有效 TLB 项与页表一致的模型中，哪种可能？</p>",
+            "options": [
+              "TLB miss、页表有效、Cache hit",
+              "TLB hit、同次翻译缺页",
+              "页表无效但继续用其物理页号完成本次 Cache hit",
+              "TLB miss 一定缺页。"
+            ],
+            "answer": "A",
+            "explanation": "参考答案：A。TLB miss 与 Cache hit 可以并存（页表翻译成功后，用得到的物理地址访问物理标记 Cache 可以命中），因此 TLB miss 不一定缺页（D 错）。有效 TLB 项与页表一致时，TLB 命中说明页表有效，不会同次缺页（B 错）；页表无效时会触发缺页异常，不得把缺页异常发生前后混成一次已完成的内存命中，也不能用无效页表项中的物理页号完成本次 Cache hit（C 错）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2025-recall-q5"
+          },
+          {
+            "label": "II-1",
+            "type": "fill",
+            "score": 4,
+            "html": "<p>写出 $-10$ 的 64 位补码十六进制表示：<input></p>",
+            "answer": [
+              [
+                "0xFFFFFFFFFFFFFFF6",
+                "0xfffffffffffffff6",
+                "FFFFFFFFFFFFFFF6",
+                "fffffffffffffff6"
+              ]
+            ],
+            "explanation": "参考答案：0xFFFFFFFFFFFFFFF6（4 分）。计算过程：$+10$ 的 64 位二进制十六进制表示为 0x000000000000000A，按位取反得 0xFFFFFFFFFFFFFFF5，加 1 得 $-10$ 的 64 位补码 0xFFFFFFFFFFFFFFF6。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q6",
+            "category": "填空题"
+          },
+          {
+            "label": "II-2",
+            "type": "fill",
+            "score": 4,
+            "html": "<p>RV64I 小端，a0 指向 8 字节对齐地址，x5=0x0123456789ABCDEF。执行 sd x5,0(a0)；lh x6,2(a0)；ld x7,0(a0)。写 x6、x7 的 64 位值。</p><p>x6 = <input>，x7 = <input></p>",
+            "answer": [
+              [
+                "0xFFFFFFFFFFFF89AB",
+                "0xffffffffffff89ab",
+                "FFFFFFFFFFFF89AB",
+                "ffffffffffff89ab"
+              ],
+              [
+                "0x0123456789ABCDEF",
+                "0x0123456789abcdef",
+                "0123456789ABCDEF",
+                "0123456789abcdef"
+              ]
+            ],
+            "explanation": "参考答案：x6=0xFFFFFFFFFFFF89AB，x7=0x0123456789ABCDEF（各 2 分）。按小端序存储后，从低地址 a0+0 到高地址 a0+7 的字节依次为 EF、CD、AB、89、67、45、23、01。lh x6,2(a0) 从偏移 2 读取 2 字节得半字 0x89AB，最高位为 1，经符号扩展至 64 位得 0xFFFFFFFFFFFF89AB；ld x7,0(a0) 读回全部 8 字节得 0x0123456789ABCDEF。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q7",
+            "category": "填空题"
+          },
+          {
+            "label": "II-3",
+            "type": "fill",
+            "score": 4,
+            "html": "<p>A、B、C 类指令各 $10^6$ 条，CPI 分别为 1、2、9；频率不变，A、B 的 CPI 不变。要将总时间减半，C 类 CPI 应为多少？<input></p>",
+            "answer": [
+              "3"
+            ],
+            "explanation": "参考答案：$\\text{CPI}_C = 3$。原总时钟周期数为 $(1 + 2 + 9) \\times 10^6 = 12 \\times 10^6$；频率不变时要使总时间减半，目标总周期数为 $6 \\times 10^6$。列式 $(1 + 2 + \\text{CPI}_C) \\times 10^6 = 6 \\times 10^6$，解得 $\\text{CPI}_C = 3$。评分要点：建式 2 分、解 2 分。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q8",
+            "category": "填空题"
+          },
+          {
+            "label": "II-4",
+            "type": "fill",
+            "score": 4,
+            "html": "<p>位于 0x1000 的 beq x11,x12,Exit，Exit=0x100C。写 32 位机器码。B 型 opcode=1100011、funct3=000；字段顺序：imm[12]、imm[10:5]、rs2、rs1、funct3、imm[4:1]、imm[11]、opcode。</p><p>32 位机器码：<input></p>",
+            "answer": [
+              [
+                "0x00C58663",
+                "0x00c58663",
+                "00C58663",
+                "00c58663",
+                "00000000110001011000011001100011"
+              ]
+            ],
+            "explanation": "参考答案：0x00C58663。跳转偏移量为 $\\text{0x100C} - \\text{0x1000} = 12 = (0000000001100)_2$，各字段为：imm[12]=0，imm[10:5]=000000，rs2=x12=01100，rs1=x11=01011，funct3=000，imm[4:1]=0110（即 6），imm[11]=0，opcode=1100011。拼接得 32 位二进制 0000 0000 1100 0101 1000 0110 0110 0011，即十六进制 0x00C58663。评分要点：偏移及字段 2 分、结果 2 分。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q9",
+            "category": "填空题"
+          },
+          {
+            "label": "II-5",
+            "type": "written",
+            "category": "简答题",
+            "score": 4,
+            "html": "<p>采用恢复余数除法的合并寄存器模型：128 位 [R,Q]，R 在高 64 位，Q 在低 64 位；初始 R=0，Q 为 64 位无符号被除数，除数非零；每轮左移 [R,Q] 一位，尝试 R 减除数，若非负则保留并置 Q 最低位 1，否则恢复 R 且置该位 0；实现含额外进位/借位以免中间结果截断。64 轮后高 64 位是什么？给出范围，不要求凭空写具体二进制数。</p>",
+            "answer": "高 64 位（R）为余数 $r$，满足范围 $0 \\le r < \\text{divisor}$；低 64 位（Q）为商，满足 $\\text{dividend} = \\text{quotient} \\times \\text{divisor} + r$。无具体输入无法给出具体二进制位串。",
+            "explanation": "参考答案与评分要点：64 轮迭代后，高半部 R 存放无符号除法的余数 $r$（语义 2 分），满足 $0 \\le r < \\text{divisor}$，低半部 Q 存放商，且满足 $\\text{dividend} = \\text{quotient} \\times \\text{divisor} + r$（范围和关系 2 分）；由于题目未给出具体的被除数和除数，无法给出具体位串。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q10"
+          },
+          {
+            "label": "III-1",
+            "type": "written",
+            "category": "综合题",
+            "score": 10,
+            "html": "<p>编写 RV64I 叶函数，统计入口 a0 中 64 位数据的 1 的个数，结果返回 a0。不得使用 Zbb 的 cpop。可使用调用者保存寄存器。</p>",
+            "answer": "popcount:\n    addi t0, a0, 0\n    addi a0, x0, 0\nloop:\n    beq t0, x0, done\n    andi t1, t0, 1\n    add a0, a0, t1\n    srli t0, t0, 1\n    jal x0, loop\ndone:\n    jalr x0, 0(ra)",
+            "explanation": "参考评分要点（共 10 分）：初始化 2 分、位提取和计数 3 分、逻辑右移和终止 3 分、返回 2 分。注意事项：零输入返回 0；全 1 输入返回 64；必须使用逻辑右移 srli，不能使用算术右移 srai，否则最高位为 1（如全 1）时高位不断补 1 导致无法清零终止。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q11"
+          },
+          {
+            "label": "III-2",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>把函数译成 RV64I 汇编：</p><pre class=\"language-c\">int fit(int n) {\n    if (n == 0) return 0;\n    if (n == 1) return 1;\n    return fit(n-1) + fit(n-2) + 1;\n}</pre><p>已知：$0 \\le n \\le 20$，保证有符号 int 不溢出；遵守 LP64 调用约定，栈 16 字节对齐，保存 ra 和使用的 callee-saved 寄存器。写完整递归实现。</p>",
+            "answer": "fit:\n    addi t0, x0, 2\n    blt a0, t0, base\n    addi sp, sp, -32\n    sd ra, 24(sp)\n    sd s0, 16(sp)\n    sd s1, 8(sp)\n    addi s0, a0, 0\n    addiw a0, s0, -1\n    jal ra, fit\n    addi s1, a0, 0\n    addiw a0, s0, -2\n    jal ra, fit\n    addw a0, a0, s1\n    addiw a0, a0, 1\n    ld s1, 8(sp)\n    ld s0, 16(sp)\n    ld ra, 24(sp)\n    addi sp, sp, 32\nbase:\n    jalr x0, 0(ra)",
+            "explanation": "参考评分要点（共 15 分）：基例 3 分，栈帧与保存恢复 4 分，两次递归及保留中间结果 5 分，加法和返回 3 分。说明：已知 $0 \\le n \\le 20$，当 $n < 2$（即 $n=0$ 或 $n=1$）时直接返回 a0；栈帧分配 32 字节以保持 16 字节对齐；callee-saved 寄存器 s0 用于保存参数 n，s1 用于保留第一次递归调用 fit(n-1) 的返回值；LP64 下 int 为 32 位，使用 addiw/addw 保证 32 位有符号整数运算与符号扩展语义。可验证 fit(2)=2，fit(3)=4，fit(4)=7。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q12"
+          },
+          {
+            "label": "III-3",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p>分别写 $-63.125$ 的 IEEE754 单精度与双精度编码（十六进制），列符号、无偏指数和有效数。</p>",
+            "answer": "规格化：$63.125 = 111111.001_2 = 1.11111001_2 \\times 2^5$\n符号位：1（负数）\n无偏指数：5\n有效数：$1.11111001_2$（小数部分为 $111110010\\ldots0_2$）\n单精度（binary32）移码指数：132（$10000100_2$），十六进制编码：0xC27C8000\n双精度（binary64）移码指数：1028（$10000000100_2$），十六进制编码：0xC04F900000000000",
+            "explanation": "计算过程与评分要点（共 10 分）：\n1. 规格化（4 分）：$63 = 111111_2$，$0.125 = 2^{-3} = 0.001_2$，故 $63.125 = 111111.001_2 = 1.11111001_2 \\times 2^5$。符号位为 1，无偏指数为 5，有效数为 $1.11111001_2$。\n2. 单精度编码（3 分）：移码指数 $= 5 + 127 = 132 = 10000100_2$，23 位尾数小数部分为 $11111001$ 后补 15 个 0，拼接为 1 10000100 11111001000000000000000，十六进制为 0xC27C8000。\n3. 双精度编码（3 分）：移码指数 $= 5 + 1023 = 1028 = 10000000100_2$，52 位尾数小数部分为 $11111001$ 后补 44 个 0，拼接为 1 10000000100 111110010...0，十六进制为 0xC04F900000000000。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q13"
+          },
+          {
+            "label": "III-4",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>单周期 RV64I 基础数据通路已支持 ld、sd、beq、add、or、and；有 PC+4、PC+ImmB，写回二选一为 ALU/内存。数据通路如下：PC 连接指令存储器；rs1/rs2 连寄存器堆；ALU 第一输入为 rs1，第二输入由 ALUSrc 选 rs2/立即数；写回由 MemtoReg 选 ALU/数据存储器；PC 由分支选择器选 PC+4/分支目标。</p><p>(a)（9 分）增加 jal，说明立即数生成、目标计算、PC 选择和写回路径，列 RegWrite 及新增控制信号。</p><p>(b)（6 分）仅对上述六条原有指令，MemtoReg 永久为 0（选 ALU）会使哪些指令不能保证正确？ALUSrc 永久为 0 会影响哪些？要求按任意合法操作数判断，而非偶然算对。</p>",
+            "answer": "(a) 增加 jal 所需修改与控制信号：\n1. 立即数生成：J 型立即数按 $\\{\\text{inst}[31], \\text{inst}[19:12], \\text{inst}[20], \\text{inst}[30:21], 0\\}$ 拼接并符号扩展至 64 位，立即数生成器增加 J 型选择（ImmSel=J）；无须将立即数再次左移 1 位。\n2. 目标计算：跳转目标为当前 $\\text{PC} + \\text{ImmJ}$，可复用已有分支加法器。\n3. PC 选择：PC 选择器增加 Jump 无条件覆盖控制，当 Jump=1 时无条件选择跳转目标 $\\text{PC} + \\text{ImmJ}$。\n4. 写回路径：写回选择器增加 $\\text{PC} + 4$ 输入，并将原二选一的 MemtoReg 扩展为三选一控制信号 ResultSrc（ALU / MEM / PC4）。\n5. 控制信号：RegWrite=1（当 rd=x0 时寄存器堆硬件自动丢弃写入），MemWrite=0，MemRead=0，Jump=1，ResultSrc=PC4，ImmSel=J。\n\n(b) 故障影响分析：\n1. MemtoReg 永久为 0（恒选 ALU 结果写回）影响：ld。\n2. ALUSrc 永久为 0（ALU 第二输入恒选 rs2）影响：ld、sd。",
+            "explanation": "参考评分要点（共 15 分）：\n(a)（9 分）：立即数生成（含 J 型位拼接、符号扩展、无须再左移 1）3 分；目标计算复用分支加法器、PC 选择增加 Jump 无条件覆盖与写回选择器增加 PC+4 并改用 ResultSrc（ALU/MEM/PC4）共 4 分；控制信号（RegWrite=1、MemWrite=0、MemRead=0、Jump=1、ResultSrc=PC4、ImmSel=J）2 分。\n(b)（6 分）：每种故障的指令集合及原因各 3 分。\n- MemtoReg 固定为 0 时，写回路径恒选择 ALU 结果而非数据存储器输出，因此只有需要从内存加载数据写回寄存器的 ld 不能保证正确（sd、beq 不写寄存器，add/or/and 本就写回 ALU 结果）。\n- ALUSrc 固定为 0 时，ALU 第二操作数恒选择 rs2 而非立即数，因此依赖 $\\text{rs1} + \\text{立即数}$ 计算访存地址的 ld、sd 不能保证正确；beq 比较两个寄存器（rs1 与 rs2），add/or/and 也使用两个寄存器操作数，均不受影响。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2025-recall-q14"
+          },
+          {
+            "label": "III-5",
+            "type": "written",
+            "category": "综合题",
+            "score": 10,
+            "html": "<p>48 位虚拟字节地址，页大小 4KiB，单级页表项 8 字节，页表覆盖整个虚拟地址空间。求 VPN/offset 位数、页表项数、整个页表大小。再说明采用多级页表为何可节约稀疏地址空间的实际页表占用。</p>",
+            "answer": "offset 位数：12 位；\nVPN 位数：36 位；\n单级页表项数：$2^{36}$ 项；\n整个单级页表大小：$2^{36} \\times 8 = 2^{39}$ 字节 $= 512\\text{ GiB}$。\n多级页表节约占用的原因：多级页表按需分配下层页表，对于稀疏地址空间中大量未映射的大块虚拟地址区域，上层页表项直接标记无效即可，无需为其分配对应的下层页表，从而大幅减少实际页表内存占用。",
+            "explanation": "计算过程与评分要点（共 10 分）：\n1. 字段位数（2 分）：页大小为 $4\\text{ KiB} = 2^{12}$ 字节，故页内偏移 $\\text{offset} = 12$ 位；虚拟地址总宽 48 位，故虚拟页号 $\\text{VPN} = 48 - 12 = 36$ 位。\n2. 页表项数（2 分）：覆盖整个虚拟地址空间需 $2^{36}$ 个页表项。\n3. 页表容量（4 分）：每项 8 字节（$2^3$ 字节），总大小为 $2^{36} \\times 8 = 2^{39}$ 字节 $= 512\\text{ GiB}$。\n4. 多级页表原因（2 分）：多级页表按需分配下层页表，避开稀疏地址空间中未映射的大块地址区域，从而显著节约实际内存占用。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2025-recall-q15"
+          },
+          {
+            "label": "III-6",
+            "type": "written",
+            "category": "综合题",
+            "score": 10,
+            "html": "<p>12 位 Hamming 码，从左至右编号 1–12，校验位在 1、2、4、8，采用偶校验，无全局校验位，假定至多 1 位错误。收到序列 011001100011。算综合症 $(s_8 s_4 s_2 s_1)$、定位并纠错，提取数据位；解释为什么本题不能据此可靠纠正双比特错误。</p>",
+            "answer": "综合症 $(s_8 s_4 s_2 s_1) = 0111$；\n出错位置：第 7 位；\n纠错后的 12 位码字：011001000011；\n提取的数据位（第 3,5,6,7,9,10,11,12 位）：10100011；\n不能可靠纠正双比特错误的原因：无额外全局奇偶校验位且未限定单错时，双比特错误产生的非零综合症可能落在有效位置范围内从而伪装为某个单比特错误位置，无法可靠判别是单错还是双错，按单错纠错反而会改错正常位，因此不能可靠纠正双比特错误。",
+            "explanation": "计算过程与评分要点（共 10 分）：\n收到序列按位置 1 至 12 分别为：0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1。\n1. 偶校验计算综合症（4 分）：\n- 校验位 1 覆盖位置 1,3,5,7,9,11，对应位为 0,1,0,1,0,1，异或得 $s_1 = 1$；\n- 校验位 2 覆盖位置 2,3,6,7,10,11，对应位为 1,1,1,1,0,1，异或得 $s_2 = 1$；\n- 校验位 4 覆盖位置 4,5,6,7,12，对应位为 0,0,1,1,1，异或得 $s_4 = 1$；\n- 校验位 8 覆盖位置 8,9,10,11,12，对应位为 0,0,0,1,1，异或得 $s_8 = 0$。\n因此综合症 $(s_8 s_4 s_2 s_1) = 0111_2 = 7$。\n2. 定位与纠错（2 分）：错误在第 7 位，将该位由 1 翻转为 0，纠正后的码字为 011001000011。\n3. 提取数据位（2 分）：取位置 3,5,6,7,9,10,11,12，得数据位 10100011。\n4. 双比特错误解释（2 分）：无额外全局奇偶位且未限定单错时，双错综合症（两出错位置编号按位异或）可能伪装为单错位置，不能可靠判别并纠正。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2025-recall-q16"
+          }
+        ]
+      },
+      {
+        "id": "co-2017-sample",
+        "title": "2017–2018 学年复习样卷",
+        "kind": "样卷",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。采用 RISC-V。w 位移码的偏置为 2 的 w−1 次方。",
+        "questions": [
+          {
+            "label": "一-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>按课程 PPT 口径（1 位全加器进位输出占 2 级门延迟），32 位串行进位加法器（RCA）从 $C_0$ 产生最终进位 $C_{32}$ 需要多少级门延迟？</p>",
+            "options": [
+              "12 级",
+              "32 级",
+              "64 级",
+              "65 级"
+            ],
+            "answer": "C",
+            "explanation": "按课程口径，1 位全加器产生进位输出需要 2 级门延迟，因此 $n$ 位串行进位加法器（RCA）从 $C_0$ 产生最终进位 $C_n$ 的门延迟为 $2n$ 级。当 $n = 32$ 时，需要 $2 \\times 32 = 64$ 级门延迟。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q1"
+          },
+          {
+            "label": "一-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>小端 <code>0x12345678</code> 低地址起：</p>",
+            "options": [
+              "21 43 65 87",
+              "12 34 56 78",
+              "87 65 43 21",
+              "78 56 34 12"
+            ],
+            "answer": "D",
+            "explanation": "小端序（Little-Endian）将数据的最低有效字节存放在最低内存地址，因此 0x12345678 从低地址起按字节依次为 78 56 34 12。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q2"
+          },
+          {
+            "label": "一-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>16 位补码 <code>0x7FF0</code> 扩展到 32 位：</p>",
+            "options": [
+              "<code>0xFFFF7FF0</code>",
+              "<code>0x11117FF0</code>",
+              "<code>0x00007FF0</code>",
+              "<code>0x80007FF0</code>"
+            ],
+            "answer": "C",
+            "explanation": "16 位补码 0x7FF0 的最高位（符号位）为 0（十六进制 7 对应二进制 0111），符号扩展到 32 位时高 16 位全补 0，结果为 0x00007FF0。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q3"
+          },
+          {
+            "label": "一-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>十进制 105 的十六进制值：</p>",
+            "options": [
+              "151",
+              "36",
+              "69",
+              "54"
+            ],
+            "answer": "C",
+            "explanation": "$105 = 6 \\times 16 + 9$，因此十进制 105 对应的十六进制值为 69（即 0x69）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q4"
+          },
+          {
+            "label": "一-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>存储程序核心思想：(1) 常见情况更快；(2) 指令用数表示；(3) 任意指令条件执行；(4) 程序也存入存储器。</p>",
+            "options": [
+              "(1)(2)",
+              "(3)(4)",
+              "(1)(3)",
+              "(2)(4)"
+            ],
+            "answer": "D",
+            "explanation": "存储程序概念的两个核心原则是：指令用数字表示，且程序与数据一样存储在存储器中可供读写，对应 (2)(4)。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q5"
+          },
+          {
+            "label": "一-6",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>在分支判断提前至 ID 级的五级流水线中，若条件分支指令的源寄存器由<strong>前第 2 条指令</strong> <code>ld</code> 产生（中间隔 1 条无关指令），仍需阻塞几个周期？</p>",
+            "options": [
+              "0 周期",
+              "1 周期",
+              "2 周期",
+              "3 周期"
+            ],
+            "answer": "B",
+            "explanation": "ID 级分支前第 2 条 Load 需停 1 周期。当条件分支进入 ID 级时，前第 2 条指令 ld 正处于 MEM 级，访存结果要到 MEM 级结束才能得到，无法在当前周期的 ID 级完成比较，因此仍需阻塞 1 个周期。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q6"
+          },
+          {
+            "label": "一-7",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>同一位串 <code>0xFF000000</code> 分别解释为 32 位原码、补码、反码、移码，哪个最大？（全卷说明：移码偏置 $2^{w-1}$）</p>",
+            "options": [
+              "反码",
+              "移码",
+              "原码",
+              "补码"
+            ],
+            "answer": "B",
+            "explanation": "位串 0xFF000000 的最高位为 1，按 32 位原码、补码、反码解释均为负数；按移码（偏置 $2^{31} = \\text{0x80000000}$）解释，其值为 $\\text{0xFF000000} - \\text{0x80000000} = \\text{0x7F000000} > 0$，是正数，故移码最大。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q7"
+          },
+          {
+            "label": "一-8",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>8 位补码 $-128$：</p>",
+            "options": [
+              "溢出",
+              "<code>01000000</code>",
+              "<code>10000000</code>",
+              "<code>00000000</code>"
+            ],
+            "answer": "C",
+            "explanation": "8 位补码的表示范围为 $[-128, 127]$，其中 $-128 = -2^7$ 的位串表示为 10000000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q8"
+          },
+          {
+            "label": "一-9",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>关于 RAID 0 / 1 / 5 的叙述，正确的是：</p>",
+            "options": [
+              "RAID 0 可容忍 1 块盘损坏",
+              "RAID 5 将奇偶校验集中存在单一校验盘",
+              "RAID 1 有效容量为总磁盘容量的一半",
+              "RAID 5 不支持并发小写入"
+            ],
+            "answer": "C",
+            "explanation": "RAID 1 镜像有效容量为总容量一半（C 正确）。RAID 0 无冗余不可容错（A 错）；RAID 5 将奇偶校验分布式交错存于所有磁盘，消除了单一校验盘瓶颈并支持并发小写入（B、D 错）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q9"
+          },
+          {
+            "label": "一-10",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>8 位补码最负值的位串：</p>",
+            "options": [
+              "<code>10000000</code>",
+              "<code>00000000</code>",
+              "<code>01111111</code>",
+              "<code>11111111</code>"
+            ],
+            "answer": "A",
+            "explanation": "8 位补码最负值为 $-2^7 = -128$，对应位串为 10000000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q10"
+          },
+          {
+            "label": "一-11",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>'A'</code> 的 ASCII 十进制值：</p>",
+            "options": [
+              "61",
+              "41",
+              "65",
+              "97"
+            ],
+            "answer": "C",
+            "explanation": "大写字母 'A' 的 ASCII 码为十进制 65（十六进制 0x41）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q11"
+          },
+          {
+            "label": "一-12",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>16 位移码 <code>0x8000</code> 表示：（全卷说明：移码偏置 $2^{w-1}$）</p>",
+            "options": [
+              "1",
+              "$-32768$",
+              "$-1$",
+              "0"
+            ],
+            "answer": "D",
+            "explanation": "全卷移码偏置为 $2^{w-1}$，16 位移码偏置为 $2^{15} = 32768 = \\text{0x8000}$，因此 0x8000 表示真值 $32768 - 32768 = 0$。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q12"
+          },
+          {
+            "label": "一-13",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>'1'</code> 的 ASCII 值：</p>",
+            "options": [
+              "41",
+              "<code>0x49</code>",
+              "31",
+              "<code>0x31</code>"
+            ],
+            "answer": "D",
+            "explanation": "数字字符 '0' 的 ASCII 码为十进制 48（0x30），因此 '1' 的 ASCII 码为十进制 49，即十六进制 0x31。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q13"
+          },
+          {
+            "label": "一-14",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>采用写回私有 Cache 与监听写失效协议的多核系统中，核 A 持有地址 X 的脏块（Modified），此时核 B 对 X 发生读缺失，正确行为是：</p>",
+            "options": [
+              "核 B 直接从主存读取旧值",
+              "核 A 监听到读缺失后介入，写回主存/提供最新值并转为共享",
+              "直接丢弃核 A 脏块",
+              "触发缺页异常"
+            ],
+            "answer": "B",
+            "explanation": "持脏块核监听读缺失后须介入提供最新值并写回主存，同时将自身块状态由 Modified 转为 Shared，以维持多核 Cache 一致性。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q14"
+          },
+          {
+            "label": "一-15",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>计算机经典五部件为：(1) 输入 (2) 输出 (3) 存储器 (4) 外存 (5) 控制器 (6) 数据通路 (7) CPU (8) 总线。</p>",
+            "options": [
+              "(1)(2)(4)(7)(8)",
+              "(1)(2)(3)(7)(8)",
+              "(1)(2)(3)(5)(6)",
+              "(1)(2)(5)(6)(8)"
+            ],
+            "answer": "C",
+            "explanation": "计算机经典五大部件为输入、输出、存储器、控制器和数据通路，对应 (1)(2)(3)(5)(6)。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2017-sample-q15"
+          },
+          {
+            "label": "二",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p>给定位串 <code>0x00A42023</code>，分别作为 32 位补码、无符号整数、IEEE 754 单精度精确值（二进制幂形式）、RV32I 指令解释（每问 3 分）。</p>",
+            "answer": "1. 32 位补码：10756131\n2. 32 位无符号整数：10756131\n3. IEEE 754 单精度精确值：$10756131 \\times 2^{-149}$\n4. RV32I 指令：sw x10, 0(x8)",
+            "explanation": "位串 0x00A42023 展开为 32 位二进制：0000 0000 1010 0100 0010 0000 0010 0011。\n1. 32 位补码与无符号整数（各 3 分）：最高位为 0，两者数值相同，为 $10 \\times 16^5 + 4 \\times 16^4 + 2 \\times 16^3 + 2 \\times 16 + 3 = 10756131$。\n2. IEEE 754 单精度精确值（3 分）：符号位 $S = 0$；阶码 $E = 00000001_2 = 1$（规格化数，真实指数 $e = 1 - 127 = -126$）；尾数域 $F = \\text{0x242023} = 2367523$。含隐含前导 1 后，精确值为 $(1 + F \\cdot 2^{-23}) \\times 2^{-126} = (2^{23} + 2367523) \\times 2^{-149} = 10756131 \\times 2^{-149}$。\n3. RV32I 指令（3 分）：按 S 型指令拆分：opcode[6:0] = 0100011（STORE）、funct3[14:12] = 010（sw）、rs1[19:15] = 01000（x8）、rs2[24:20] = 01010（x10）、imm[11:5] = 0000000 且 imm[4:0] = 00000（立即数偏移 0），故为 sw x10, 0(x8)。",
+            "sourcePages": [
+              1,
+              2
+            ],
+            "id": "co-2017-sample-q16"
+          },
+          {
+            "label": "三",
+            "type": "written",
+            "category": "简答题",
+            "score": 10,
+            "html": "<p>每种给出一条 RISC-V 真实指令并说明操作数或目标地址来源：寄存器寻址、基址加偏移、立即数、PC 相对分支、寄存器间接跳转（每项 2 分）。</p>",
+            "answer": "1. 寄存器寻址：add x5, x6, x7（操作数来自寄存器 x6、x7，结果写入寄存器 x5）\n2. 基址加偏移：lw x5, 12(x6) 或 ld x5, 12(x6)（访存有效地址为基址寄存器 x6 的值加上符号扩展偏移量 12）\n3. 立即数：addi x5, x6, -4（一个源操作数来自寄存器 x6，另一个源操作数为指令中编码的符号扩展立即数 -4）\n4. PC 相对分支：beq x5, x6, L（跳转目标地址由当前指令 PC 加上指令中编码的符号扩展偏移量得到）\n5. 寄存器间接跳转：jalr x1, 0(x5)（跳转目标地址为 $(x5 + 0) \\& \\sim 1$，同时将返回地址 $PC + 4$ 写入 x1）",
+            "explanation": "每项 2 分，需给出合法的 RISC-V 指令并准确说明操作数或目标地址来源：\n1. 寄存器寻址：如 add x5, x6, x7，源与目的操作数均位于通用寄存器堆中。\n2. 基址加偏移：如 lw/ld x5, 12(x6)，有效地址 = Reg[x6] + SignExt(12)，操作数从存储器该地址读取。\n3. 立即数：如 addi x5, x6, -4，常数操作数直接编码在指令立即数字段内并经符号扩展参与运算。\n4. PC 相对分支：如 beq x5, x6, L，分支目标地址 = PC + SignExt(offset)。\n5. 寄存器间接跳转：如 jalr x1, 0(x5)，目标地址由寄存器值加符号扩展立即数并将最低位清零得到，即 $(x5 + 0) \\& \\sim 1$，且将 $PC + 4$ 存入链接寄存器 x1。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2017-sample-q17"
+          },
+          {
+            "label": "四-1",
+            "type": "written",
+            "category": "计算题",
+            "score": 14,
+            "html": "<p>将 $-1234$ 写成 16 位和 32 位原码、补码、移码（偏置 $2^{15}$ 和 $2^{31}$），再写单精度与双精度 IEEE 754 编码。</p>",
+            "answer": "1. 16 位：原码 0x84D2，补码 0xFB2E，移码 0x7B2E\n2. 32 位：原码 0x800004D2，补码 0xFFFFFB2E，移码 0x7FFFFB2E\n3. IEEE 754 单精度：0xC49A4000\n4. IEEE 754 双精度：0xC093480000000000",
+            "explanation": "先将绝对值 1234 化为二进制与十六进制：$1234 = 1024 + 128 + 64 + 16 + 2 = 10011010010_2 = \\text{0x4D2}$。\n1. 16 位表示：\n   - 原码：符号位置 1，数值位为 0x04D2，得 0x84D2。\n   - 补码：按位取反加 1（或 $2^{16} - 1234$），得 0xFB2E。\n   - 移码（偏置 $2^{15}$）：补码符号位取反（或 $-1234 + 2^{15}$），得 0x7B2E。\n2. 32 位表示：\n   - 原码：符号位置 1，低位为 0x04D2，得 0x800004D2。\n   - 补码：符号扩展 16 位补码，得 0xFFFFFB2E。\n   - 移码（偏置 $2^{31}$）：补码符号位取反，得 0x7FFFFB2E。\n3. IEEE 754 编码：$-1234 = -1.0011010010_2 \\times 2^{10}$，符号位 $S = 1$，尾数高位为 0011010010（其余补 0）。\n   - 单精度：阶码 $E = 10 + 127 = 137 = 10001001_2$，拼接得 1 10001001 00110100100000000000000 = 0xC49A4000。\n   - 双精度：阶码 $E = 10 + 1023 = 1033 = 10000001001_2$，拼接得 1 10000001001 001101001000...0 = 0xC093480000000000。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2017-sample-q18"
+          },
+          {
+            "label": "四-2",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p>教学用 8 位加法器计算：(1) $A=121, B=107$；(2) $A=98, B=-112$。每组给出低 8 位和（十六进制）、低 8 位有符号值、CF、OF，以及有符号 <code>A&lt;B</code> 与无符号 <code>A&lt;B</code> 结果。</p>",
+            "answer": "(1) 低 8 位和：0xE4，低 8 位有符号值：-28，CF = 0，OF = 1，有符号 A < B：0，无符号 A < B：0\n(2) 低 8 位和：0xF2，低 8 位有符号值：-14，CF = 0，OF = 0，有符号 A < B：0，无符号 A < B：1",
+            "explanation": "(1) $A = 121 = \\text{0x79} = 01111001_2$，$B = 107 = \\text{0x6B} = 01101011_2$：\n   - 相加得 $121 + 107 = 228 = \\text{0xE4} = 11100100_2$，低 8 位有符号补码值为 $228 - 256 = -28$。\n   - 无符号和未产生向第 8 位进位，CF = 0；两个正数相加得到负数，发生有符号溢出，OF = 1。\n   - 有符号比较：$121 < 107$ 为假（0）；无符号比较：$121 < 107$ 为假（0）。\n(2) $A = 98 = \\text{0x62} = 01100010_2$，$B = -112 = \\text{0x90} = 10010000_2$（按无符号解释为 144）：\n   - 相加得 $\\text{0x62} + \\text{0x90} = \\text{0xF2} = 11110010_2$，低 8 位有符号补码值为 $-14$。\n   - 无符号和 $98 + 144 = 242 < 256$，未进位，CF = 0；异号相加不溢出，OF = 0。\n   - 有符号比较：$98 < -112$ 为假（0）；无符号比较：$98 < 144$ 为真（1）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2017-sample-q19"
+          },
+          {
+            "label": "五-1",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p><strong>分离式 I/D Cache 有效 CPI 与二级 Cache 局部/全局缺失率</strong></p><ul><li><strong>(a)（6 分）</strong>某 RV64I 处理器理想基础 <code>CPI = 1.5</code>，Load/Store 指令占比 30%；I-Cache 缺失率 2%，D-Cache 缺失率 5%，缺失惩罚均为 80 周期。① 求实际有效 CPI；② 若仅将处理器主频提升至 2 倍而主存延迟不变（缺失惩罚变为 160 周期），求实际性能加速比并简要解释原因。</li><li><strong>(b)（6 分）</strong>另一台 4 GHz 处理器，基础 <code>CPI = 1.0</code>，主存访问时间 100 ns（400 周期）。仅 L1 Cache 时每条指令缺失率 2%；加装统一 L2 Cache 后，L2 命中时间 5 ns（20 周期），L2 的<strong>局部缺失率（Local Miss Rate）</strong>为 25%。分别计算无 L2 时的有效 CPI、加装 L2 后的有效 CPI 及加速比。</li></ul>",
+            "answer": "(a)\n① 实际有效 CPI = 4.30\n② 主频翻倍后新有效 CPI = 7.10，实际性能加速比约为 1.21 倍（远低于 2 倍，原因是主存访存停顿占比过高，形成内存墙）。\n(b)\n① 无 L2 时有效 CPI = 9.00\n② 加装 L2 后有效 CPI = 3.40\n③ 加速比约为 2.65 倍",
+            "explanation": "(a)（6 分）：\n① 有效 $\\text{CPI} = 1.5 + 0.02 \\times 80 + 0.30 \\times 0.05 \\times 80 = 1.5 + 1.6 + 1.2 = 4.30$（3 分）。\n② 主频翻倍后缺失惩罚变为 160 周期，新有效 $\\text{CPI}_{\\text{new}} = 1.5 + 0.02 \\times 160 + 0.30 \\times 0.05 \\times 160 = 1.5 + 3.2 + 2.4 = 7.10$；加速比 $= (4.30 / 1) \\div (7.10 / 2) = 8.60 / 7.10 \\approx 1.21$ 倍。加速比远低于 2 倍，说明主存访存停顿占比过高，形成内存墙（3 分）。\n\n(b)（6 分）：\n① 无 L2：$\\text{CPI} = 1.0 + 0.02 \\times 400 = 9.00$（2 分）。\n② L2 全局缺失率 $= \\text{L1 缺失率} \\times \\text{L2 局部缺失率} = 2\\% \\times 25\\% = 0.5\\%$；加装 L2 后：$\\text{CPI} = 1.0 + 0.02 \\times 20 + 0.005 \\times 400 = 1.0 + 0.4 + 2.0 = 3.40$（3 分）。\n③ 加速比 $= 9.00 / 3.40 \\approx 2.65$ 倍（1 分）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2017-sample-q20"
+          },
+          {
+            "label": "五-2",
+            "type": "written",
+            "category": "综合题",
+            "score": 12,
+            "html": "<p><strong>主存带宽组织、多核监听写失效一致性与 RAID 0/1/5</strong></p><ul><li><strong>(a)（4 分）</strong>设主存送地址需 1 周期、DRAM 读需 15 周期、总线每传 1 个字（4 B）需 1 周期，每个 Cache 块含 4 字（16 B）。分别计算 ① <strong>单字宽主存+单字宽总线</strong>、② <strong>4 字宽主存+4 字宽总线</strong>、③ <strong>4 体交叉主存+单字宽总线</strong>传送一个 Cache 块的缺失惩罚周期数与有效带宽（B/周期），并简述为何工程上常选方案 ③ 而非方案 ②。</li><li><strong>(b)（5 分）</strong>双核处理器 A、B 各有私有写回 Cache，采用<strong>监听写失效协议（Write-Invalidate）</strong>。主存地址 X 初值为 10（两核初始均无 X）。按序发生：① 核 A 读 X；② 核 B 读 X；③ 核 A 写 X=20；④ 核 B 读 X；⑤ 核 B 写 X=30。逐行填写每步的总线活动、核 A Cache（值/状态）、核 B Cache（值/状态）及主存 X 的值。</li><li><strong>(c)（3 分）</strong>现有 4 块容量各为 2 TB 的相同磁盘，分别组建 <strong>RAID 0、RAID 1、RAID 5</strong>，列表给出各自的有效可用容量与最多允许同时坏盘数，并简述 RAID 5 相比 RAID 4 消除了什么瓶颈。</li></ul>",
+            "answer": "(a)\n① 单字宽主存+单字宽总线：缺失惩罚 65 周期，有效带宽 16/65 ≈ 0.246 B/周期；\n② 4 字宽主存+4 字宽总线：缺失惩罚 17 周期，有效带宽 16/17 ≈ 0.941 B/周期；\n③ 4 体交叉主存+单字宽总线：缺失惩罚 20 周期，有效带宽 16/20 = 0.800 B/周期。\n工程选型原因：方案 ③ 无需加宽 4 倍总线与大型多路选择器，显著节省引脚/布线成本却获得接近 ② 的高带宽。\n\n(b) 双核监听写失效状态追踪：\n① 核 A 读 X：总线活动：A 读缺失（BusRd）；核 A Cache：10 / Shared（干净）；核 B Cache：无（Invalid）；主存 X：10。\n② 核 B 读 X：总线活动：B 读缺失（BusRd）；核 A Cache：10 / Shared（干净）；核 B Cache：10 / Shared（干净）；主存 X：10。\n③ 核 A 写 X=20：总线活动：A 广播写失效（Invalidate）；核 A Cache：20 / Modified（脏）；核 B Cache：Invalid（失效）；主存 X：10（未写回）。\n④ 核 B 读 X：总线活动：B 读缺失；核 A 监听拦截并写回；核 A Cache：20 / Shared（转干净）；核 B Cache：20 / Shared（干净）；主存 X：20（已同步）。\n⑤ 核 B 写 X=30：总线活动：B 广播写失效（Invalidate）；核 A Cache：Invalid（失效）；核 B Cache：30 / Modified（脏）；主存 X：20（未写回）。\n\n(c) 4 块 2 TB 磁盘 RAID 对比：\n- RAID 0：有效可用容量 8 TB，最多允许同时坏盘 0 块；\n- RAID 1：有效可用容量 4 TB，最多允许同时坏盘 1 块（镜像对内每对至多 1 块）；\n- RAID 5：有效可用容量 6 TB，最多允许同时坏盘 1 块。\n消除瓶颈：RAID 5 将奇偶校验块分布式交错存储在所有磁盘上，消除了 RAID 4 单一专用校验盘在并发小写入时的写瓶颈。",
+            "explanation": "(a)（4 分）：\n① 单字宽：$1 + 4 \\times 15 + 4 \\times 1 = 65$ 周期，有效带宽 $= 16 / 65 \\approx 0.246$ B/周期。\n② 4 字宽：$1 + 15 + 1 = 17$ 周期，有效带宽 $= 16 / 17 \\approx 0.941$ B/周期。\n③ 4 体交叉：$1 + 15 + 4 \\times 1 = 20$ 周期，有效带宽 $= 16 / 20 = 0.800$ B/周期。\n方案 ③ 通过多体并行读取、单字宽总线分 4 拍流水传回，避免了 4 倍总线宽度与宽位多路选择器带来的高引脚和布线开销，以较低硬件成本实现了接近方案 ② 的有效带宽。\n\n(b)（5 分，每步 1 分）：\n① 核 A 读 X 发生读缺失，总线广播 BusRd 从主存读入 10，核 A 进入 Shared，核 B 仍为 Invalid，主存为 10。\n② 核 B 读 X 发生读缺失，总线广播 BusRd 读入 10，两核均为 Shared，主存为 10。\n③ 核 A 写 X=20，由于该块处于共享态，核 A 在总线上广播写失效信号（Invalidate）使核 B 副本失效（Invalid），核 A 更新为 20 并转为 Modified（脏），采用写回策略故主存仍为 10（未写回）。\n④ 核 B 读 X 发生读缺失并广播 BusRd，核 A 监听到后拦截请求，提供最新值 20 并写回主存，随后核 A 与核 B 均持有 20 且状态为 Shared，主存同步更新为 20。\n⑤ 核 B 写 X=30，核 B 广播写失效信号（Invalidate）使核 A 失效（Invalid），核 B 更新为 30 并转为 Modified（脏），主存暂维持 20（未写回）。\n\n(c)（3 分）：\n4 块 2 TB 磁盘总容量 8 TB。RAID 0 无冗余，可用容量 8 TB，容错 0 块；RAID 1 镜像冗余一半容量，可用容量 4 TB，保证任意故障不丢失数据最多容忍 1 块盘损坏（镜像对内每对至多坏 1 块）；RAID 5 占用 1 块盘等效容量存分布式奇偶校验，可用容量 $(4 - 1) \\times 2 = 6$ TB，最多允许同时坏盘 1 块。RAID 5 通过将校验块分散到所有盘上，消除了 RAID 4 单一校验盘在并发小写入时的写瓶颈。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2017-sample-q21"
+          }
+        ]
+      },
+      {
+        "id": "co-2016-mid",
+        "title": "2016–2017 学年期中卷",
+        "kind": "期中",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。采用 RV32I。每道选择题只有一个正确答案。",
+        "questions": [
+          {
+            "label": "一-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>add s0, s1, s2</code> 的操作数寻址方式：</p>",
+            "options": [
+              "伪直接",
+              "寄存器",
+              "PC 相对",
+              "立即数"
+            ],
+            "answer": "B",
+            "explanation": "add s0, s1, s2 为 RV32I 的 R 型指令，源操作数与目的操作数均位于通用寄存器中，采用寄存器寻址。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q1"
+          },
+          {
+            "label": "一-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>单精度负无穷的编码：</p>",
+            "options": [
+              "<code>0xFF000000</code>",
+              "<code>0xFF100000</code>",
+              "<code>0xFFFFFFFF</code>",
+              "<code>0xFF800000</code>"
+            ],
+            "answer": "D",
+            "explanation": "IEEE 754 单精度负无穷的符号位为 1，8 位指数域全为 1（11111111），23 位尾数域全为 0，拼接为 1 11111111 00000000000000000000000，对应十六进制 0xFF800000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q2"
+          },
+          {
+            "label": "一-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>单精度 $-1.0$ 的编码：</p>",
+            "options": [
+              "<code>0x3F800000</code>",
+              "<code>0xBF100000</code>",
+              "<code>0xBF800000</code>",
+              "<code>0x3F000000</code>"
+            ],
+            "answer": "C",
+            "explanation": "$-1.0 = (-1)^1 \\times 1.0 \\times 2^0$，单精度符号位为 1，偏置指数为 $0 + 127 = 127 = 01111111_2$，尾数全为 0，对应编码 0xBF800000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q3"
+          },
+          {
+            "label": "一-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪一项不属于教材四项指令集设计原则？</p>",
+            "options": [
+              "优秀设计需要折中",
+              "简单源于规整",
+              "使不常见情况更快",
+              "越小越快"
+            ],
+            "answer": "C",
+            "explanation": "教材中的四项指令集设计原则为：简单源于规整、越小越快、优秀设计需要折中、加速常见情况（使常见情况更快），而非“使不常见情况更快”。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q4"
+          },
+          {
+            "label": "一-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>0x7FF0</code> 从 16 位补码符号扩展到 32 位：</p>",
+            "options": [
+              "<code>0x11117FF0</code>",
+              "<code>0xFFFF7FF0</code>",
+              "<code>0x00007FF0</code>",
+              "<code>0x80007FF0</code>"
+            ],
+            "answer": "C",
+            "explanation": "16 位补码 0x7FF0 的最高十六进制位 7 对应二进制 0111，符号位为 0，符号扩展时高 16 位全部补 0，得到 0x00007FF0。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q5"
+          },
+          {
+            "label": "一-6",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>8 位 $-128$ 的补码：</p>",
+            "options": [
+              "溢出",
+              "<code>01000000</code>",
+              "<code>00000000</code>",
+              "<code>10000000</code>"
+            ],
+            "answer": "D",
+            "explanation": "8 位二进制补码可表示范围为 $[-128, 127]$，其中 $-128 = -2^7$ 的补码编码为 10000000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q6"
+          },
+          {
+            "label": "一-7",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>十进制 105 对应十六进制：</p>",
+            "options": [
+              "151",
+              "54",
+              "36",
+              "69"
+            ],
+            "answer": "D",
+            "explanation": "$105 = 6 \\times 16 + 9$，因此对应的十六进制数为 69。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q7"
+          },
+          {
+            "label": "一-8",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>下列哪一个 8 位有符号加法溢出？</p>",
+            "options": [
+              "$127+1$",
+              "$(-1)+1$",
+              "$(-128)+127$",
+              "$0+0$"
+            ],
+            "answer": "A",
+            "explanation": "8 位有符号数的表示范围为 $[-128, 127]$。$127 + 1 = 128 > 127$，超出表示范围发生正溢出；其余三项结果分别为 $0$、$-1$、$0$，均未溢出。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q8"
+          },
+          {
+            "label": "一-9",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>16 位移码采用偏置 $2^{15}$，<code>0x8000</code> 表示：</p>",
+            "options": [
+              "$-32768$",
+              "$0$",
+              "$-1$",
+              "$1$"
+            ],
+            "answer": "B",
+            "explanation": "16 位无符号值 0x8000 等于 $2^{15} = 32768$，减去偏置 $2^{15}$ 得到真值 $32768 - 32768 = 0$。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q9"
+          },
+          {
+            "label": "一-10",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪条不能实现 <code>rd = rs</code>？</p>",
+            "options": [
+              "<code>and rd, rs, x0</code>",
+              "<code>xor rd, rs, x0</code>",
+              "<code>or rd, rs, x0</code>",
+              "<code>add rd, rs, x0</code>"
+            ],
+            "answer": "A",
+            "explanation": "在 RV32I 中 x0 恒为 0，and rd, rs, x0 的结果恒为 0，不能实现 rd = rs；而 xor、or、add 与 0 运算结果均为 rs。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q10"
+          },
+          {
+            "label": "一-11",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>0x00A42023</code> 作为指令表示：</p>",
+            "options": [
+              "<code>lw x10, 0(x8)</code>",
+              "<code>sw x10, 0(x8)</code>",
+              "<code>sw x8, 0(x10)</code>",
+              "<code>addi x10, x8, 0</code>"
+            ],
+            "answer": "B",
+            "explanation": "将 0x00A42023 展开为二进制 0000000 01010 01000 010 00000 0100011：opcode=0100011（S 型存储指令），funct3=010（sw），rs1=01000（x8），rs2=01010（x10），立即数 imm=0，对应指令 sw x10, 0(x8)。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q11"
+          },
+          {
+            "label": "一-12",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪条使用 R 型编码？</p>",
+            "options": [
+              "<code>lw s0, 8(s1)</code>",
+              "<code>srl s0, s1, t0</code>",
+              "<code>beq s0, s1, L</code>",
+              "<code>xori s0, s1, 5</code>"
+            ],
+            "answer": "B",
+            "explanation": "srl 为寄存器-寄存器逻辑右移指令，采用 R 型编码；lw 和 xori 采用 I 型编码，beq 采用 B 型编码。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q12"
+          },
+          {
+            "label": "一-13",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>小端存储 <code>0x12345678</code>，低地址起为：</p>",
+            "options": [
+              "<code>78 56 34 12</code>",
+              "<code>21 43 65 87</code>",
+              "<code>12 34 56 78</code>",
+              "<code>87 65 43 21</code>"
+            ],
+            "answer": "A",
+            "explanation": "小端序（Little-Endian）按字节将最低有效字节存入最低地址，因此 0x12345678 从低地址到高地址依次存放 78 56 34 12。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q13"
+          },
+          {
+            "label": "一-14",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>分支目标缓冲器（BTB）主要在哪一流水线阶段按 PC 查表，以将“预测跳转且命中”的分支开销降至 0 周期？</p>",
+            "options": [
+              "WB 阶段",
+              "MEM 阶段",
+              "IF 阶段",
+              "EX 阶段"
+            ],
+            "answer": "C",
+            "explanation": "BTB 在 IF 阶段按当前 PC 查表，命中且预测跳转时可直接获取目标地址并在下一周期取指，实现 0 周期跳转开销。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q14"
+          },
+          {
+            "label": "一-15",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>按课程 PPT 口径（1 级 P/G + 2 级 CLU + 3 级 XOR），4 个 8 位 CLA 串联构成 32 位<strong>局部 CLA</strong> 产生最高位和数的关键路径总门延迟为：</p>",
+            "options": [
+              "6 级",
+              "10 级",
+              "12 级",
+              "65 级"
+            ],
+            "answer": "C",
+            "explanation": "32 位局部 CLA 由 4 个 8 位 CLA 串行传递进位构成：第 1 个 8 位 CLA 产生进位输出需 1 级 P/G + 2 级 CLU = 3 级；第 2、3 个 8 位 CLA 各经 2 级 CLU 传递进位；第 4 个 8 位 CLA 经 2 级 CLU 产生最高位进位再经 3 级 XOR 产生最高位和数（共 5 级）。关键路径总门延迟为 $3 + 2 + 2 + 5 = 12$ 级。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q15"
+          },
+          {
+            "label": "一-16",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>偏置 $2^{15}$ 的 16 位移码中，$-1$ 为：</p>",
+            "options": [
+              "<code>0x8000</code>",
+              "<code>0x8001</code>",
+              "<code>0x7FFF</code>",
+              "<code>0x0001</code>"
+            ],
+            "answer": "C",
+            "explanation": "移码等于真值加偏置，$-1 + 2^{15} = 32767$，对应 16 位十六进制编码为 0x7FFF。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q16"
+          },
+          {
+            "label": "一-17",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪个 8 位加法产生无符号进位但不产生有符号溢出？</p>",
+            "options": [
+              "<code>0xFF+0xFF</code>",
+              "<code>0x7F+0x80</code>",
+              "<code>0x64+0x64</code>",
+              "<code>0x80+0x80</code>"
+            ],
+            "answer": "A",
+            "explanation": "0xFF + 0xFF = 0x1FE，产生无符号进位（CF=1）；按 8 位有符号补码解释为 $(-1) + (-1) = -2$，未超出 $[-128, 127]$，不产生有符号溢出（OF=0）。其余选项：0x7F+0x80 为 CF=0、OF=0；0x64+0x64 为 CF=0、OF=1；0x80+0x80 为 CF=1、OF=1。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q17"
+          },
+          {
+            "label": "一-18",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>浮点数范围主要取决于 ______，精度主要取决于 ______：</p>",
+            "options": [
+              "双精度/规格化",
+              "尾数/指数",
+              "指数/有效数",
+              "溢出/下溢"
+            ],
+            "answer": "C",
+            "explanation": "浮点数的表示范围主要取决于指数（阶码）位宽，表示精度主要取决于有效数（尾数）位宽。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2016-mid-q18"
+          },
+          {
+            "label": "一-19",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>若调用后仍需使用 <code>t0</code>，保存责任属于：</p>",
+            "options": [
+              "被调用者 callee-saved",
+              "调用者 caller-saved",
+              "被调用者 caller-saved",
+              "调用者 callee-saved"
+            ],
+            "answer": "B",
+            "explanation": "在 RISC-V 调用约定中，t0–t6 属于临时寄存器（调用者保存，caller-saved）。若调用者在函数调用后仍需使用 t0，必须在调用前由调用者负责保存并在返回后恢复。",
+            "sourcePages": [
+              1,
+              2
+            ],
+            "id": "co-2016-mid-q19"
+          },
+          {
+            "label": "一-20",
+            "type": "mc",
+            "score": 2,
+            "html": "<p><code>add x5, x6, x7</code> 的机器码为：</p>",
+            "options": [
+              "<code>0x407302B3</code>",
+              "<code>0x007302B3</code>",
+              "<code>0x007332B3</code>",
+              "<code>0x00730293</code>"
+            ],
+            "answer": "B",
+            "explanation": "add 为 R 型指令：funct7=0000000，rs2=x7=00111，rs1=x6=00110，funct3=000，rd=x5=00101，opcode=0110011。拼接为 00000000011100110000001010110011，即 0x007302B3。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q20"
+          },
+          {
+            "label": "二-1",
+            "type": "written",
+            "category": "简答题",
+            "score": 8,
+            "html": "<p>（8 分，每项 2 分）解释 <code>0x00A42023</code>：32 位补码整数、无符号整数、IEEE 754 单精度精确值（可写整数乘 2 的幂）、RV32I 指令。</p>",
+            "answer": "1. 32 位补码整数：0x00A42023（十进制 10756131）\n2. 无符号整数：0x00A42023（十进制 10756131）\n3. IEEE 754 单精度精确值：$10756131 \\times 2^{-149}$（指数域 1，尾数 0x242023）\n4. RV32I 指令：sw x10, 0(x8)",
+            "explanation": "将 0x00A42023 展开为 32 位二进制：0000 0000 1010 0100 0010 0000 0010 0011。\n1. 32 位补码整数与无符号整数（各 2 分）：最高位为 0，故补码与无符号整数值相同，为 $10 \\times 16^5 + 4 \\times 16^4 + 2 \\times 16^3 + 2 \\times 16 + 3 = 10756131$（即 0x00A42023）。\n2. IEEE 754 单精度精确值（2 分）：符号位 s=0，指数域 E=00000001_2=1（规格化数），尾数域 frac=0x242023=2367523，精确值为 $(1 + \\frac{2367523}{2^{23}}) \\times 2^{1-127} = (2^{23} + 2367523) \\times 2^{-149} = 10756131 \\times 2^{-149}$。\n3. RV32I 指令（2 分）：opcode=0100011（S 型存储指令），funct3=010（sw），rs1=01000（x8），rs2=01010（x10），imm=0，即 sw x10, 0(x8)。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q21"
+          },
+          {
+            "label": "二-2",
+            "type": "written",
+            "category": "简答题",
+            "score": 12,
+            "html": "<p>（12 分）用 RV32I 真实指令实现（各项最多 3 条，不得调用其他伪指令）：(1) 复制 <code>rd=rs</code>（2 分）；(2) 不等置位 <code>rd=(rs!=rt)</code>（3 分，可用临时 <code>t0</code>）；(3) 有符号 <code>rs</code> $\\ge$ <code>rt</code> 转 <code>L</code>（2 分）；(4) 按位取反 <code>rd=~rs</code>（2 分）；(5) 仅用 <code>r1, r2</code> 交换它们（3 分）。</p>",
+            "answer": "(1) addi rd, rs, 0\n(2) xor t0, rs, rt; sltu rd, x0, t0\n(3) bge rs, rt, L\n(4) xori rd, rs, -1\n(5) xor r1, r1, r2; xor r2, r1, r2; xor r1, r1, r2",
+            "explanation": "逐项说明：\n(1) 复制（2 分）：加立即数 0 即可实现寄存器传送，addi rd, rs, 0。\n(2) 不等置位（3 分）：先异或 xor t0, rs, rt，当且仅当 rs != rt 时 t0 非零；再执行无符号比较 sltu rd, x0, t0，因 0 < t0（无符号）当且仅当 t0 != 0，故 rd 置 1，否则置 0。\n(3) 有符号大于等于跳转（2 分）：RV32I 原生提供有符号比较分支指令 bge rs, rt, L。\n(4) 按位取反（2 分）：-1 的 12 位补码符号扩展为全 1，xori rd, rs, -1 即可按位取反。\n(5) 原地交换（3 分）：利用异或自反性依次执行 xor r1, r1, r2; xor r2, r1, r2; xor r1, r1, r2（需注意 r1 与 r2 为不同寄存器）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q22"
+          },
+          {
+            "label": "三-1",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 10,
+            "html": "<p>（10 分）写 RV32I 叶函数 <code>overflow</code>：入口 <code>a0, a1</code> 为两个 32 位有符号数；返回 <code>a0</code> = 模加结果，<code>a1</code> = 有符号溢出标志（0 或 1），写清数学判据。</p>",
+            "answer": "数学判据：两输入同号相加且结果与输入异号时发生有符号溢出，即 $(a_0 \\oplus s) \\land (a_1 \\oplus s) < 0$（符号位为 1），其中 $s = (a_0 + a_1) \\bmod 2^{32}$。\n\nRV32I 汇编代码：\noverflow:\n    add t0, a0, a1\n    xor t1, a0, t0\n    xor t2, a1, t0\n    and t1, t1, t2\n    slt a1, t1, x0\n    addi a0, t0, 0\n    jalr x0, 0(ra)",
+            "explanation": "1. 数学判据：对于 32 位补码加法 $s = (a_0 + a_1) \\bmod 2^{32}$，仅当 $a_0$ 与 $a_1$ 同号且和 $s$ 与它们异号时溢出。$(a_0 \\oplus s)$ 的最高位为 1 表示 $a_0$ 与 $s$ 异号，$(a_1 \\oplus s)$ 的最高位为 1 表示 $a_1$ 与 $s$ 异号；二者按位与后最高位为 1（作为有符号数小于 0）当且仅当发生有符号溢出。\n2. 实现要点：用 t0 保存模加结果，依次计算 t1 = a0 ^ t0、t2 = a1 ^ t0、t1 = t1 & t2，通过 slt a1, t1, x0 提取符号位作为溢出标志（0 或 1），再将 t0 赋给 a0 并用 jalr x0, 0(ra) 返回。作为叶函数仅使用调用者保存寄存器 t0–t2 和参数/返回寄存器 a0–a1，无需保存栈帧。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q23"
+          },
+          {
+            "label": "三-2",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 15,
+            "html": "<p>（15 分）将 <code>a0</code> 指向的以零结尾 ASCII 字符串原地转为小写（仅改 <code>'A'..'Z'</code>），遵守 ILP32 调用约定。</p>",
+            "answer": "toLowerCase:\n    addi t0, a0, 0\nloop:\n    lbu t1, 0(t0)\n    beq t1, x0, done\n    addi t2, x0, 65\n    bltu t1, t2, next\n    addi t2, x0, 91\n    bgeu t1, t2, next\n    addi t1, t1, 32\n    sb t1, 0(t0)\nnext:\n    addi t0, t0, 1\n    jal x0, loop\ndone:\n    jalr x0, 0(ra)",
+            "explanation": "1. 遍历与终止：用 t0 保存当前字符指针，每次通过 lbu t1, 0(t0) 无符号加载字节，若 t1 == 0（遇到 '\\0'）则跳至 done 返回。\n2. 区间判断与转换：ASCII 码中 'A' 为 65，'Z' 为 90，大小写差值为 32。当 t1 < 65 或 t1 >= 91 时跳过修改；若在 [65, 90] 内则加 32 并用 sb t1, 0(t0) 原地写回。\n3. 调用约定：作为叶函数，仅使用调用者保存寄存器 t0–t2，未破坏任何被调用者保存寄存器（s0–s11、sp）及 ra，末尾用 jalr x0, 0(ra) 返回，符合 ILP32 ABI 规范。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q24"
+          },
+          {
+            "label": "四",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>基础 RV32I 单周期机支持 <code>add, lw, sw, beq</code>，有 ALU 零标志 <code>Zero</code>、<code>PC+4</code> 与 <code>PC+ImmB</code> 二选一通路（<code>ImmB</code> 已含最低位 0）。</p><p>1.（4 分）写 <code>bne</code> 的 B 型字段布局、<code>opcode</code>、<code>funct3</code> 与立即数拼接；</p><p>2.（6 分）增加 <code>Bne</code> 控制信号（<code>BranchEq</code> 仅对 <code>beq</code> 为 1，<code>Bne</code> 仅对 <code>bne</code> 为 1），推导 <code>PCSrc</code> 并列出新增控制连线；</p><p>3.（5 分）列出 <code>bne</code> 的 <code>RegWrite, MemRead, MemWrite, ALUSrc, ALUControl</code>，说明无需新增 ALU 运算或寄存器端口。</p>",
+            "answer": "1. B 型字段布局与编码：\nbit 31 = imm[12]，bit 30:25 = imm[10:5]，bit 24:20 = rs2，bit 19:15 = rs1，bit 14:12 = funct3 = 001，bit 11:8 = imm[4:1]，bit 7 = imm[11]，bit 6:0 = opcode = 1100011。\n立即数拼接：ImmB = sign_ext({inst[31], inst[7], inst[30:25], inst[11:8], 1'b0})（即按 {imm[12], imm[11], imm[10:5], imm[4:1], 0} 拼接并符号扩展至 32 位）。\n\n2. PCSrc 推导与新增控制连线：\n$\\text{PCSrc} = (\\text{BranchEq} \\land \\text{Zero}) \\lor (\\text{Bne} \\land \\neg \\text{Zero})$。\n新增控制连线与逻辑门：控制器新增输出信号 Bne；为 ALU 的 Zero 输出新增一个反相器（NOT 门）生成 $\\neg\\text{Zero}$；新增一个与门（AND 门）输入 Bne 与 $\\neg\\text{Zero}$；新增一个合并或门（OR 门）将 $(\\text{BranchEq} \\land \\text{Zero})$ 与 $(\\text{Bne} \\land \\neg\\text{Zero})$ 相或后输出至 PC 多路选择器的选择端 PCSrc。\n\n3. 控制信号及无需新增硬件说明：\nRegWrite = 0，MemRead = 0，MemWrite = 0，ALUSrc = 0，ALUControl = SUB。\n原因：bne 与 beq 一样只需比较两个源寄存器 rs1 与 rs2 是否相等，可完全复用现有的 2 个寄存器读端口读取 rs1、rs2，并复用 ALU 已有的减法运算（SUB）及零标志 Zero（当 rs1 != rs2 时减法结果非零，Zero = 0），且不写回寄存器堆，因此无需新增 ALU 运算或寄存器端口。",
+            "explanation": "评分要点：\n1.（4 分）正确给出 B 型全部字段位段划分（31=imm[12], 30:25=imm[10:5], 24:20=rs2, 19:15=rs1, 14:12=001, 11:8=imm[4:1], 7=imm[11], 6:0=1100011），写出 bne 的 opcode=1100011、funct3=001 以及 13 位有符号偏移量 ImmB 的拼接（含最低位补 0 与符号扩展）。\n2.（6 分）推导出 $\\text{PCSrc} = (\\text{BranchEq} \\land \\text{Zero}) \\lor (\\text{Bne} \\land \\neg\\text{Zero})$，明确列出新增 Zero 反相器、Bne 与 $\\neg\\text{Zero}$ 的与门以及将两条分支条件合并到 PCSrc 的或门连线。\n3.（5 分）列出 RegWrite=0、MemRead=0、MemWrite=0、ALUSrc=0、ALUControl=SUB，并说明复用现有双读口寄存器堆与 ALU 减法/Zero 标志即可完成不等判断，无需增加 ALU 功能或寄存器端口。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2016-mid-q25"
+          }
+        ]
+      },
+      {
+        "id": "co-2014-final",
+        "title": "2014–2015 学年期末卷",
+        "kind": "期末",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。RV32I，小端字节编址，32 位寄存器，无压缩指令和延迟槽。整数加法按模 2³² 执行。KiB 与 GiB 按二进制定义。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>组合逻辑包含存储元件，输出同时依赖输入和内部历史状态。</p>",
+            "answer": "F",
+            "explanation": "错误。组合逻辑不包含存储元件，不存储历史状态，其输出仅取决于当前输入；包含存储元件且输出依赖输入和内部历史状态的是时序逻辑。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q1"
+          },
+          {
+            "label": "I-2",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>主存保存正在运行的程序及其所需数据。</p>",
+            "answer": "T",
+            "explanation": "正确。按照存储程序计算机模型，主存用于存放当前正在执行的程序指令及其所需数据。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q2"
+          },
+          {
+            "label": "I-3",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>时钟频率更高的计算机，对任意程序执行时间都更短。</p>",
+            "answer": "F",
+            "explanation": "错误。CPU 执行时间等于 $\\text{IC} \\times \\text{CPI} / f$，还取决于指令数与 CPI，仅提高时钟频率不一定缩短执行时间。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q3"
+          },
+          {
+            "label": "I-4",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>RV32I 的 x0 总是读出零，写入它不会改变该值。</p>",
+            "answer": "T",
+            "explanation": "正确。RV32I 规范规定通用寄存器 x0 硬连线为常数 0，读出恒为 0，写入操作会被忽略。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q4"
+          },
+          {
+            "label": "I-5",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>写回 Cache 的脏块被替换时，需要将修改后的内容写到下一级存储器。</p>",
+            "answer": "T",
+            "explanation": "正确。采用写回（Write-Back）策略的 Cache 在修改块时只置脏位，直到该脏块被替换出 Cache 时才将修改后的内容写回下一级存储器。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q5"
+          },
+          {
+            "label": "I-6",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>TLB 未命中一定意味着缺页。</p>",
+            "answer": "F",
+            "explanation": "错误。TLB 只是页表的缓存，TLB 缺失时若主存页表中存在有效的页表项，只需将其装入 TLB 即可，并不一定发生缺页异常。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q6"
+          },
+          {
+            "label": "I-7",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>直接映射 Cache 中，每个主存块只有一个候选 Cache 行。</p>",
+            "answer": "T",
+            "explanation": "正确。直接映射 Cache 根据块号对 Cache 行数取模唯一确定映射位置，因此每个主存块只能映射到唯一一个候选 Cache 行。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q7"
+          },
+          {
+            "label": "I-8",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>RV32I 的 add 指令在有符号溢出时触发整数溢出异常。</p>",
+            "answer": "F",
+            "explanation": "错误。RISC-V 整数算术指令 add 按模 $2^{32}$ 运算，不因有符号溢出而陷入异常；如需溢出检测，由软件通过比较指令实现。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q8"
+          },
+          {
+            "label": "I-9",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>在其余条件不变时，流水线可以提高连续指令的吞吐率，但不保证降低单条指令延迟。</p>",
+            "answer": "T",
+            "explanation": "正确。流水线通过多条指令重叠执行提高指令吞吐率，但因流水段寄存器开销和各段延迟不均衡，单条指令的延迟通常不会降低甚至略有增加。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q9"
+          },
+          {
+            "label": "I-10",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>异步总线用握手协议协调传输，可以适配不同速度的设备。</p>",
+            "answer": "T",
+            "explanation": "正确。异步总线不依赖公共时钟，而是通过请求/应答握手信号协调数据传输，因此能够灵活适配不同速度的设备。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q10"
+          },
+          {
+            "label": "II-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>十进制 105 对应十六进制为：</p>",
+            "options": [
+              "151",
+              "69",
+              "36",
+              "54"
+            ],
+            "answer": "B",
+            "explanation": "$105 = 6 \\times 16 + 9$，故对应的十六进制为 $\\text{0x69}$，选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q11"
+          },
+          {
+            "label": "II-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>$-128$ 的 8 位补码为：</p>",
+            "options": [
+              "01000000",
+              "10000000",
+              "00000000",
+              "不可表示"
+            ],
+            "answer": "B",
+            "explanation": "8 位二进制补码的表示范围为 $[-128, 127]$，其中最小数 $-2^7 = -128$ 的补码编码为 10000000，选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2014-final-q12"
+          },
+          {
+            "label": "II-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>1 KiB 等于多少字节？</p>",
+            "options": [
+              "1000",
+              "1024",
+              "$1024^2$",
+              "8"
+            ],
+            "answer": "B",
+            "explanation": "KiB 按二进制前缀定义，$1\\text{ KiB} = 2^{10}\\text{ B} = 1024$ 字节，选 B。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q13"
+          },
+          {
+            "label": "II-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>单精度 1.0 的指数域无符号值是：</p>",
+            "options": [
+              "0",
+              "1",
+              "127",
+              "128"
+            ],
+            "answer": "C",
+            "explanation": "IEEE 754 单精度浮点数的指数偏置量为 127，$1.0 = 1.0 \\times 2^0$，故阶码无符号值为 $0 + 127 = 127$，选 C。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q14"
+          },
+          {
+            "label": "II-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>小端存储 0x12345678，从低地址到高地址为：</p>",
+            "options": [
+              "12 34 56 78",
+              "78 56 34 12",
+              "87 65 43 21",
+              "21 43 65 87"
+            ],
+            "answer": "B",
+            "explanation": "小端序（Little-Endian）将最低有效字节放在最低地址，因此 0x12345678 从低地址到高地址依次为 78 56 34 12，选 B。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q15"
+          },
+          {
+            "label": "II-6",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>将 16 位补码 0x8001 符号扩展到 32 位得到：</p>",
+            "options": [
+              "0x00008001",
+              "0xFFFF8001",
+              "0x80010000",
+              "0xFFFF0001"
+            ],
+            "answer": "B",
+            "explanation": "16 位补码 0x8001 的最高位（符号位）为 1，符号扩展到 32 位时高 16 位全补 1，得到 0xFFFF8001，选 B。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q16"
+          },
+          {
+            "label": "II-7",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>RV32I 的普通整数寄存器个数是：</p>",
+            "options": [
+              "8",
+              "16",
+              "32",
+              "64"
+            ],
+            "answer": "C",
+            "explanation": "RV32I 架构定义了 32 个 32 位通用整数寄存器（x0–x31），选 C。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q17"
+          },
+          {
+            "label": "II-8",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>RV32I 的 sw 指令用何种编码格式？</p>",
+            "options": [
+              "R",
+              "I",
+              "S",
+              "J"
+            ],
+            "answer": "C",
+            "explanation": "RV32I 中存储指令（如 sb、sh、sw）使用 S 型指令编码格式，选 C。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2014-final-q18"
+          },
+          {
+            "label": "II-9",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>RV32I 的 bne 依据什么决定跳转？</p>",
+            "options": [
+              "符号位相同",
+              "两个寄存器不等",
+              "进位位为 1",
+              "内存非零"
+            ],
+            "answer": "B",
+            "explanation": "RV32I 的 bne（branch if not equal）直接比较两个源寄存器 rs1 与 rs2 的值，不相等时发生分支跳转，选 B。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q19"
+          },
+          {
+            "label": "II-10",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>运行 $10^8$ 条指令，平均 CPI 为 2，时钟 1 GHz，CPU 时间为：</p>",
+            "options": [
+              "0.02s",
+              "0.2s",
+              "2s",
+              "20s"
+            ],
+            "answer": "B",
+            "explanation": "CPU 时间为 $10^8 \\times 2 / 10^9 = 0.2\\text{ s}$，选 B。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q20"
+          },
+          {
+            "label": "II-11",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>原执行时间的 40% 可加速至原来的两倍，整体加速比为：</p>",
+            "options": [
+              "1.25",
+              "1.4",
+              "1.6",
+              "2"
+            ],
+            "answer": "A",
+            "explanation": "由 Amdahl 定律，整体加速比为 $1 / (0.6 + 0.4/2) = 1 / 0.8 = 1.25$，选 A。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q21"
+          },
+          {
+            "label": "II-12",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>理想五级流水线、无停顿，执行 100 条指令需要多少周期？</p>",
+            "options": [
+              "100",
+              "104",
+              "105",
+              "500"
+            ],
+            "answer": "B",
+            "explanation": "理想 $k$ 级流水线无停顿执行 $n$ 条指令所需周期数为 $n + k - 1 = 100 + 5 - 1 = 104$，选 B。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q22"
+          },
+          {
+            "label": "II-13",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>五级流水线中，紧邻 load 的使用者即使具备常规 EX 转发，通常仍需：</p>",
+            "options": [
+              "0 个停顿",
+              "1 个停顿",
+              "4 个停顿",
+              "清空 Cache"
+            ],
+            "answer": "B",
+            "explanation": "load 指令在 MEM 阶段末才读出数据，紧邻其后的使用者在 EX 阶段就需要该数据，因此即使有前递通路仍需插入 1 个周期停顿（Load-Use 冒险），选 B。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q23"
+          },
+          {
+            "label": "II-14",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>容量固定时增大 Cache 块大小，块内偏移位数：</p>",
+            "options": [
+              "增加",
+              "减少",
+              "不变",
+              "恒为 0"
+            ],
+            "answer": "A",
+            "explanation": "块内偏移位数为 $\\log_2(\\text{块大小})$，块大小增大时块内偏移位数随之增加，选 A。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-2014-final-q24"
+          },
+          {
+            "label": "II-15",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>首次访问从未装入过的块造成的失配为：</p>",
+            "options": [
+              "冲突",
+              "容量",
+              "强制",
+              "写回"
+            ],
+            "answer": "C",
+            "explanation": "首次访问从未装入过 Cache 的数据块所引起的失配称为强制失配（冷启动失配，Compulsory Miss），选 C。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q25"
+          },
+          {
+            "label": "II-16",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>4 KiB 页的页内偏移位数是：</p>",
+            "options": [
+              "10",
+              "12",
+              "16",
+              "20"
+            ],
+            "answer": "B",
+            "explanation": "$4\\text{ KiB} = 2^{12}\\text{ B}$，故页内偏移位数为 12 位，选 B。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q26"
+          },
+          {
+            "label": "II-17",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>DMA 的主要作用是：</p>",
+            "options": [
+              "取消全部 CPU 参与",
+              "由控制器执行设备与内存之间的数据块传输",
+              "增加页表级数",
+              "替代 Cache"
+            ],
+            "answer": "B",
+            "explanation": "DMA（直接存储器访问）在 CPU 初始化参数后，由 DMA 控制器直接完成外设与主存之间的数据块传输，传输完成后再中断通知 CPU，选 B。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q27"
+          },
+          {
+            "label": "II-18",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>存储程序计算机的两项核心思想是：(1) 使常见情况更快；(2) 指令用数表示；(3) 所有指令均可条件执行；(4) 程序可与数据一样保存在存储器。</p>",
+            "options": [
+              "(1)(3)",
+              "(2)(4)",
+              "(1)(2)",
+              "(3)(4)"
+            ],
+            "answer": "B",
+            "explanation": "存储程序（冯·诺依曼）概念的两项核心思想是指令用数字表示、程序可与数据一样存放在存储器中，即 (2)(4)，选 B。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q28"
+          },
+          {
+            "label": "II-19",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>若 Cache 命中时间 1ns，失配率 5%，额外失配代价 40ns，平均访问时间为：</p>",
+            "options": [
+              "1ns",
+              "2ns",
+              "3ns",
+              "41ns"
+            ],
+            "answer": "C",
+            "explanation": "平均访存时间 $\\text{AMAT} = 1 + 0.05 \\times 40 = 3\\text{ ns}$，选 C。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q29"
+          },
+          {
+            "label": "II-20",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>位串 0x00A42023 作为 RV32I 指令解释，结果为：</p>",
+            "options": [
+              "lw x10,0(x8)",
+              "sw x8,0(x10)",
+              "sw x10,0(x8)",
+              "add x8,x10,x0"
+            ],
+            "answer": "C",
+            "explanation": "将 0x00A42023 展开为二进制 0000000_01010_01000_010_00000_0100011，得 opcode=0100011（S 型存储）、funct3=010（sw）、rs1=01000（x8）、rs2=01010（x10）、立即数 0，故为 sw x10,0(x8)，选 C。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-2014-final-q30"
+          },
+          {
+            "label": "III",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 15,
+            "html": "<p>将下列函数译为 RV32I 汇编，遵守 ILP32 调用约定。$n \\ge 1$，p 指向至少 n 个有效的 32 位 int，数组地址对齐。入口 a0=n、a1=p，结果返回 a0。可以使用 ABI 寄存器别名；写出完整函数，说明有符号比较与步长。</p><pre class=\"language-c\">int min(int n, int *p) {\n    int i, m = p[0];\n    for (i = 1; i &lt; n; i++)\n        if (p[i] &lt; m) m = p[i];\n    return m;\n}</pre>",
+            "answer": "min:\n    lw t0, 0(a1)\n    addi t1, x0, 1\nloop:\n    bge t1, a0, done\n    slli t2, t1, 2\n    add t2, a1, t2\n    lw t3, 0(t2)\n    bge t3, t0, next\n    addi t0, t3, 0\nnext:\n    addi t1, t1, 1\n    jal x0, loop\ndone:\n    addi a0, t0, 0\n    jalr x0, 0(ra)\n\n说明：\n1. 有符号比较：int 为有符号 32 位整数，使用真实 RV32I 有符号分支指令 bge 进行循环边界判断（i >= n 退出）与元素比较（p[i] >= m 跳过更新）。\n2. 步长：32 位 int 占 4 字节，数组元素步长为 4，通过 slli t2, t1, 2 计算字节偏移 4*i。\n3. 调用约定：仅使用 caller-saved 寄存器（t0–t3、a0–a1），作为叶函数无需建栈，结果放入 a0 并通过 jalr x0, 0(ra) 返回。",
+            "explanation": "评分要点（共 15 分）：初始化 3 分，循环边界 3 分，地址计算与读取 3 分，有符号比较更新 3 分，返回值及调用约定 3 分。仅用 caller-saved 寄存器，叶函数不必建栈；int 步长 4；bge 为真实 RV32I 指令。",
+            "sourcePages": [
+              5
+            ],
+            "id": "co-2014-final-q31"
+          },
+          {
+            "label": "IV",
+            "type": "written",
+            "category": "计算题",
+            "score": 15,
+            "html": "<p>主存容量 2 GiB，按字节编址；直接映射 Cache 的数据容量为 256 KiB，每块 4 字节。元数据不计入数据容量。</p><p>1.（3 分）求物理地址、Tag、Index、Byte offset 的位数，画地址划分。</p><p>2.（4 分）每行含 1 个有效位和 1 个脏位。求含标签及这些状态位的 Cache 总位数。</p><p>3.（5 分）Cache 初始为空，依次读字节地址 0x00000000、0x00000004、0x00040000、0x00000000、0x00000004，逐次列出索引、标签及命中/失配；求命中率。</p><p>4.（3 分）改为二路组相联，容量和块大小不变。求地址划分，说明为何上述访问中的冲突可能减少。</p>",
+            "answer": "1. 物理地址 31 位；Cache 行数为 $2^{18}/2^2 = 2^{16}$ 行；Tag=13 位，Index=16 位，Byte offset=2 位。地址划分为 Tag[30:18] | Index[17:2] | Byte offset[1:0]。\n2. 每行共 $32 + 13 + 1 + 1 = 47$ 位；总位数为 $65536 \\times 47 = 3\\,080\\,192$ 位，合 $385\\,024$ 字节（376 KiB）。\n3. 逐次访问结果 (index, tag, result)：\n   - 0x00000000：(0, 0, M)\n   - 0x00000004：(1, 0, M)\n   - 0x00040000：(0, 1, M)\n   - 0x00000000：(0, 0, M)\n   - 0x00000004：(1, 0, H)\n   命中率为 $1/5 = 20\\%$。\n4. 改为二路组相联后共有 $2^{15}$ 组；Byte offset=2 位，Index=15 位，Tag=14 位，地址划分为 Tag[30:17] | Index[16:2] | Byte offset[1:0]。地址 0x00000000 与 0x00040000 虽落在同一组，但可分别占据该组的不同路而不互相替换；因此该序列后两次访问均命中，命中率升至 $40\\%$。",
+            "explanation": "评分要点：\n（1）3 分：物理地址 31 位（$2\\text{ GiB} = 2^{31}\\text{ B}$），行数 $2^{18}/2^2 = 2^{16}$，Tag=13、Index=16、offset=2，地址位 $[30:18] \\mid [17:2] \\mid [1:0]$。\n（2）4 分：每行数据 32 位加 Tag 13 位、有效位 1 位、脏位 1 位共 47 位，总计 $65536 \\times 47 = 3\\,080\\,192$ 位（385 024 字节，即 376 KiB）。\n（3）5 分：逐项列出索引、标签及命中/失配（前 4 次失配，第 5 次命中）及命中率 $1/5 = 20\\%$。\n（4）3 分：二路组相联 $2^{15}$ 组，offset=2、index=15、tag=14；说明 0 与 0x40000 同组不同路避免冲突替换，后两次访问均命中，命中率升至 40%。",
+            "sourcePages": [
+              5
+            ],
+            "id": "co-2014-final-q32"
+          },
+          {
+            "label": "V-1",
+            "type": "written",
+            "category": "设计题",
+            "score": 4,
+            "html": "<p>1.（4 分）设计带高有效使能 E 的 2–4 译码器。输入 A、B，输出 Y0–Y3，高有效。给出布尔表达式。</p>",
+            "answer": "$Y_0 = E \\cdot A' \\cdot B'$\n$Y_1 = E \\cdot A' \\cdot B$\n$Y_2 = E \\cdot A \\cdot B'$\n$Y_3 = E \\cdot A \\cdot B$",
+            "explanation": "高有效使能 E 与输入 A、B 的四个最小项分别相与即得四个输出布尔表达式，每式 1 分，共 4 分。",
+            "sourcePages": [
+              5
+            ],
+            "id": "co-2014-final-q33"
+          },
+          {
+            "label": "V-2",
+            "type": "written",
+            "category": "综合题",
+            "score": 4,
+            "html": "<p>2.（4 分）设计教学用自定义指令 <code>addm rd,imm(rs1)</code>，语义为 $x[rd] \\leftarrow x[rd] + M_{32}[x[rs1] + \\text{sext}(imm)]$，模 $2^{32}$ 相加。它不是标准 RISC-V 指令。使用 I 型布局，opcode=0001011（custom-0）、funct3=000，立即数 12 位。写出字段布局，并编码 <code>addm x5,12(x6)</code>。</p>",
+            "answer": "字段布局：[31:20]=imm[11:0]，[19:15]=rs1，[14:12]=000，[11:7]=rd，[6:0]=0001011。\naddm x5, 12(x6) 机器码为 0x00C3028B。",
+            "explanation": "I 型布局各字段依次为 imm[11:0]=12（000000001100）、rs1=x6（00110）、funct3=000、rd=x5（00101）、opcode=0001011。拼接得 32 位二进制 0000_0000_1100_0011_0000_0010_1000_1011，即十六进制 0x00C3028B（共 4 分）。",
+            "sourcePages": [
+              5
+            ],
+            "id": "co-2014-final-q34"
+          },
+          {
+            "label": "V-3",
+            "type": "written",
+            "category": "计算题",
+            "score": 6,
+            "html": "<p>3.（6 分）</p><p>(a)（3 分）按课程 PPT 口径（1 位全加器进位输出占 2 级门延迟，异或门算 3 级；8 位 CLA 内部产生 $P_i = X_i + Y_i$、$G_i = X_i Y_i$ 占 1 级，CLU 与或阵列占 2 级，求和 $F_i = P_i \\oplus C_{i-1}$ 占 3 级）：① 32 位串行进位加法器（RCA）产生最终进位 $C_{32}$ 和最高位和数 $S_{31}$ 各需多少级门延迟？② 由 4 个 8 位 CLA 级联构成的 32 位局部 CLA 产生最高位和数 $S_{31}$ 的关键路径与总门延迟是多少？</p><p>(b)（3 分）使用 4 位无符号优化版乘法器（合并 9 位寄存器 [C | P(4b) | Y(4b)]）计算 $6 \\times 5$（被乘数 M = 0110，乘数 Y = 0101）。逐轮列出初始态及 4 轮“按 Y 最低位条件加 → 整体逻辑右移 1 位”后 [C | P | Y] 的二进制值，并写出最终乘积。</p>",
+            "answer": "(a)\n① 32 位 RCA：产生最终进位 $C_{32}$ 需 $2n = 64$ 级门延迟；产生最高位和数 $S_{31}$ 需 $2n + 1 = 65$ 级门延迟。\n② 32 位局部 CLA（4×8 位串联）：关键路径为 $(A_{7..0}, B_{7..0}, C_0) \\to (\\text{3级})\\, C_8 \\to (\\text{2级})\\, C_{16} \\to (\\text{2级})\\, C_{24} \\to (\\text{2级CLU}+\\text{3级XOR})\\, S_{31}$，总门延迟为 $3 + 2 + 2 + 5 = 12$ 级。\n\n(b) 4 位优化乘法器 $6 \\times 5$（M = 0110）追踪过程：\n- 初始：载入 P=0000, Y=0101，[C | P | Y] = 0 | 0000 | 0101\n- 第 1 轮：Y0=1，P ← P + 0110，加法后 0 | 0110 | 0101，右移 1 位后 0 | 0011 | 0010\n- 第 2 轮：Y0=0，不加，加法后 0 | 0011 | 0010，右移 1 位后 0 | 0001 | 1001\n- 第 3 轮：Y0=1，P ← P + 0110，加法后 0 | 0111 | 1001，右移 1 位后 0 | 0011 | 1100\n- 第 4 轮：Y0=0，不加，加法后 0 | 0011 | 1100，右移 1 位后 0 | 0001 | 1110\n最终乘积 $[P|Y] = 0001\\_1110_2 = 30$。",
+            "explanation": "（a）3 分：① 32 位 RCA 每级进位占 2 级门延迟，$C_{32}$ 需 $2 \\times 32 = 64$ 级；$C_{31}$ 需 62 级，再经 3 级异或门产生 $S_{31}$，共 $62 + 3 = 65$ 级（即 $2n + 1$）。② 第 1 个 8 位 CLA 经 1 级产生 $P/G$ 加 2 级 CLU（共 3 级）得到 $C_8$；后续各 8 位 CLA 的 $P/G$ 已并行备好，经 2 级 CLU 依次产生 $C_{16}$、$C_{24}$ 和 $C_{30}$，最后经 3 级 XOR 产生 $S_{31}$，总延迟 $3 + 2 + 2 + 2 + 3 = 12$ 级。\n（b）3 分：按 4 轮条件加与整体逻辑右移 1 位追踪，最终 $[P|Y] = 0001\\_1110_2 = 30$，验证 $6 \\times 5 = 30$ 正确。",
+            "sourcePages": [
+              6
+            ],
+            "id": "co-2014-final-q35"
+          },
+          {
+            "label": "V-4",
+            "type": "written",
+            "category": "综合题",
+            "score": 6,
+            "html": "<p>4.（6 分）</p><p>(a)（2 分）简述分支目标缓冲器（BTB）在流水线哪一阶段查表、存放什么内容，如何将“预测跳转且猜对”的开销从 1 周期降至 0 周期；并指出 ID 级分支判断架构下，分支前第 1 条 / 第 2 条指令为 <code>ld</code> 时各需停顿几个周期。</p><p>(b)（4 分）给定如下 RV64I 循环体，在标准静态双发射处理器（每拍 1 条 ALU/Branch 槽 + 1 条 Load/Store 槽，Load-Use 延迟 1 周期，同包无 EX 转发）上执行：</p><pre class=\"language-riscv\">Loop: ld   x31, 0(x20)\n      add  x31, x31, x21\n      sd   x31, 0(x20)\n      addi x20, x20, -8\n      bne  x20, x22, Loop</pre><p>假设循环次数为偶数，请将循环展开 2 次并使用寄存器重命名（x30、x31），写出最优双发射调度表、计算展开后的 IPC（对比未展开的 $5/4 = 1.25$），并说明寄存器重命名消除了哪种数据相关。</p>",
+            "answer": "(a) BTB 在 IF（取指）阶段以分支指令 PC 为索引查表，存储已解析的分支目标地址（及预测状态）；命中且预测跳转时，IF 级直接按目标地址取指，将“预测跳转且猜对”的跳转气泡从 1 周期降至 0 周期。ID 级分支判断架构下：分支前第 1 条指令为 ld 需停顿 2 周期，前第 2 条指令为 ld 需停顿 1 周期。\n\n(b) 展开 2 次并寄存器重命名（x30, x31）后的最优双发射调度表：\n- 周期 1：ALU/Branch 槽 addi x20, x20, -16；Load/Store 槽 ld x30, 0(x20)（同包 ld 读旧 x20，即 M[old]）\n- 周期 2：ALU/Branch 槽 nop；Load/Store 槽 ld x31, 8(x20)（x20 已减 16，8(x20) = old-8）\n- 周期 3：ALU/Branch 槽 add x30, x30, x21；Load/Store 槽 nop（x30 已满足 1 拍 Load-Use 延迟）\n- 周期 4：ALU/Branch 槽 add x31, x31, x21；Load/Store 槽 sd x30, 16(x20)（16(x20) = old，x30 写回）\n- 周期 5：ALU/Branch 槽 bne x20, x22, Loop；Load/Store 槽 sd x31, 8(x20)（8(x20) = old-8，x31 写回）\n\nIPC 计算：展开后共 8 条有效指令、耗费 5 周期，IPC = $8/5 = 1.60$，较未展开的 1.25 提升 28%。\n数据相关说明：寄存器重命名（改用 x30、x31）消除了两次展开迭代间因复用 x31 引起的反相关 / 名相关（Anti-dependence / Name Dependence）。",
+            "explanation": "（a）2 分：准确答出 IF 阶段查表、存放分支目标地址（及预测状态）、IF 级直接取目标地址消除 1 周期气泡，以及 ID 级分支判断前第 1 条 / 第 2 条为 ld 分别停顿 2 周期 / 1 周期。\n（b）4 分：正确展开 2 次、调整偏移量并满足同包无 EX 转发及 1 周期 Load-Use 延迟约束，得到 8 条指令 5 周期的最优调度表，计算得 IPC = 8/5 = 1.60（较 1.25 提升 28%），并指出寄存器重命名消除了反相关/名相关（Anti-dependence / Name Dependence）。",
+            "sourcePages": [
+              6
+            ],
+            "id": "co-2014-final-q36"
+          }
+        ]
+      },
+      {
+        "id": "co-2011-final",
+        "title": "2011–2012 学年期末卷",
+        "kind": "期末",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。第五大题采用 RV64I，其余采用 RV32I。小端字节编址，无压缩指令和延迟槽，KiB、MiB、GiB 按二进制定义。",
+        "questions": [
+          {
+            "label": "I-1",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>优秀设计不需要任何折中。</p>",
+            "answer": "F",
+            "explanation": "计算机体系结构设计本质上需要在性能、功耗、面积、成本、复杂度等指标之间进行权衡与折中（经典设计原则之一即“好设计需要好的折中”），因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q1"
+          },
+          {
+            "label": "I-2",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>callee-saved 寄存器由发起调用的函数负责保存。</p>",
+            "answer": "F",
+            "explanation": "callee-saved（被调用者保存）寄存器由被调用的函数（callee）在使用前负责保存并在返回前恢复；由发起调用的函数（caller）负责保存的是 caller-saved 寄存器，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q2"
+          },
+          {
+            "label": "I-3",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>伪指令是常见的汇编写法，汇编器将其视为指令并展开为实际机器指令。</p>",
+            "answer": "T",
+            "explanation": "伪指令不是硬件直接执行的指令，而是汇编语言提供的常用缩写写法，汇编器会将其识别并展开为一条或多条实际的机器指令，因此说法正确。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q3"
+          },
+          {
+            "label": "I-4",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>采用偏置 $2^{w-1}$ 的 $w$ 位移码，最小值编码为全 0、最大值为全 1，零编码为最高位 1 其余位 0。</p>",
+            "answer": "T",
+            "explanation": "偏置为 $2^{w-1}$ 的 $w$ 位移码将真值 $x \\in [-2^{w-1}, 2^{w-1}-1]$ 映射为无符号编码 $x + 2^{w-1} \\in [0, 2^w - 1]$。最小值 $-2^{w-1}$ 编码为 $0$（全 0），最大值 $2^{w-1}-1$ 编码为 $2^w - 1$（全 1），真值 $0$ 编码为 $2^{w-1}$（最高位为 1，其余位为 0），因此说法正确。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q4"
+          },
+          {
+            "label": "I-5",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>写直达策略只更新 Cache，等脏块替换时才写下一级存储器。</p>",
+            "answer": "F",
+            "explanation": "题干描述的是写回（Write-Back）策略；写直达（Write-Through）策略在更新 Cache 的同时也会将数据写入下一级存储器，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q5"
+          },
+          {
+            "label": "I-6",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>SRAM 需要周期性刷新。</p>",
+            "answer": "F",
+            "explanation": "SRAM 采用双稳态电路保存数据，只要持续供电就无需刷新；需要周期性刷新的是利用电容存储电荷的 DRAM，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q6"
+          },
+          {
+            "label": "I-7",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>流水线在其余条件不变时，既能提高连续指令的吞吐率，也能降低单条指令的执行延迟。</p>",
+            "answer": "F",
+            "explanation": "流水线能提高连续指令的吞吐率，但因各阶段耗时不均衡以及流水线寄存器的锁存开销，不会降低（甚至会增加）单条指令的执行延迟，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q7"
+          },
+          {
+            "label": "I-8",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>覆盖完整虚拟地址空间的单级页表，其表项数等于物理页框数。</p>",
+            "answer": "F",
+            "explanation": "覆盖完整虚拟地址空间的单级页表按虚拟页号（VPN）索引，其表项数等于虚拟页数（虚拟地址空间大小除以页大小），而非物理页框数，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q8"
+          },
+          {
+            "label": "I-9",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>异步总线以握手协议而非统一时钟协调传输，能够适配不同速度的设备。</p>",
+            "answer": "T",
+            "explanation": "异步总线不依赖统一的全局时钟，而是通过请求/应答握手协议协调每次传输，因而可以灵活适配不同速度的设备，因此说法正确。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q9"
+          },
+          {
+            "label": "I-10",
+            "type": "tf",
+            "score": 1,
+            "html": "<p>轮询的优点是能节省大量处理器时间。</p>",
+            "answer": "F",
+            "explanation": "轮询（Polling）需要处理器不断主动查询 I/O 设备状态，往往会浪费大量处理器时间；其主要优点是实现简单、硬件开销低，因此说法错误。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q10"
+          },
+          {
+            "label": "II-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>存储程序计算机的两项核心原则是：(1) 指令用数表示；(2) 程序和数据一样存储在存储器；(3) 加速常见情况；(4) 所有指令都可条件执行。</p>",
+            "options": [
+              "(1)(3)",
+              "(2)(4)",
+              "(1)(2)",
+              "(3)(4)"
+            ],
+            "answer": "C",
+            "explanation": "存储程序计算机的两项核心原则为：(1) 指令用数表示；(2) 程序和数据一样存储在存储器中。因此选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q11"
+          },
+          {
+            "label": "II-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>IEEE 754 单精度负无穷的编码是：</p>",
+            "options": [
+              "0xFF000000",
+              "0xFF100000",
+              "0xFF800000",
+              "0xFFFFFFFF"
+            ],
+            "answer": "C",
+            "explanation": "IEEE 754 单精度格式为 1 位符号位、8 位阶码、23 位尾数。负无穷要求符号位为 1、阶码全 1（11111111）、尾数全 0（23 个 0），对应 32 位十六进制编码为 0xFF800000，因此选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q12"
+          },
+          {
+            "label": "II-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>需要周期刷新的是：</p>",
+            "options": [
+              "SRAM",
+              "DRAM",
+              "EPROM",
+              "Flash"
+            ],
+            "answer": "B",
+            "explanation": "DRAM 使用电容保存电荷，电荷会随时间泄漏，必须周期性刷新；SRAM、EPROM、Flash 均无需周期刷新，因此选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q13"
+          },
+          {
+            "label": "II-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>容量及块大小不变，提高相联度主要可以减少：</p>",
+            "options": [
+              "强制失配",
+              "容量失配",
+              "冲突失配",
+              "三者都一定减少"
+            ],
+            "answer": "C",
+            "explanation": "在总容量和块大小不变时，提高相联度可以增加同一组内可同时容纳的块数，从而主要减少冲突失配，因此选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q14"
+          },
+          {
+            "label": "II-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>设主存送地址需 1 周期，DRAM 读数据需 15 周期，单字宽总线每传送 1 个字需 1 周期。采用 4 体交叉主存（4-bank interleaved）传送一个 4 字 Cache 块的总缺失惩罚为：</p>",
+            "options": [
+              "17 周期",
+              "20 周期",
+              "61 周期",
+              "65 周期"
+            ],
+            "answer": "B",
+            "explanation": "4 体交叉主存并行读取 4 个字只需 1 次送地址 + 1 次 DRAM 读 + 4 次总线传送，即 $1 + 15 + 4 = 20$ 周期，因此选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q15"
+          },
+          {
+            "label": "II-6",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>采用串行“先地址翻译、后访问物理索引物理标记 Cache”的模型，虚拟访存首先检查：</p>",
+            "options": [
+              "Cache 是否命中",
+              "TLB 是否命中",
+              "物理内存是否命中",
+              "脏位"
+            ],
+            "answer": "B",
+            "explanation": "在串行“先地址翻译、后访问物理索引物理标记 Cache”的模型中，需先将虚拟地址转换为物理地址，因此首先检查 TLB 是否命中，因此选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q16"
+          },
+          {
+            "label": "II-7",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>虚拟字节地址 32 位、页 4 KiB、每个 PTE 为 32 位、物理内存 512 MiB。覆盖整个虚拟空间的单级页表大小为：</p>",
+            "options": [
+              "1 MiB",
+              "约 3 MiB",
+              "4 MiB",
+              "8 MiB"
+            ],
+            "answer": "C",
+            "explanation": "32 位虚拟地址空间大小为 $2^{32}\\text{ B}$，页大小为 $4\\text{ KiB} = 2^{12}\\text{ B}$，故虚拟页数为 $2^{32}/2^{12} = 2^{20}$。每个 PTE 占 32 位（4 B），单级页表总大小为 $2^{20} \\times 4\\text{ B} = 4\\text{ MiB}$，因此选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q17"
+          },
+          {
+            "label": "II-8",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>通常额外硬件支持最少的 I/O 方式是：</p>",
+            "options": [
+              "轮询",
+              "中断",
+              "DMA",
+              "以上都完全不需硬件支持"
+            ],
+            "answer": "A",
+            "explanation": "轮询方式主要靠 CPU 执行指令定期查询设备状态寄存器，无需中断控制器或 DMA 控制器等额外专用硬件，所需额外硬件支持最少，因此选 A。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q18"
+          },
+          {
+            "label": "II-9",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>用 4 块容量各为 2 TB 的相同磁盘组建 RAID 5，其有效可用容量与执行一次“单块小写入”所需的磁盘访问次数分别为：</p>",
+            "options": [
+              "8 TB；1 读 1 写",
+              "6 TB；2 读 2 写",
+              "6 TB；1 读 2 写",
+              "4 TB；2 读 2 写"
+            ],
+            "answer": "B",
+            "explanation": "4×2 TB 组建 RAID 5 需留出 1 盘等价容量作为分布式奇偶校验，有效可用容量为 $(4 - 1) \\times 2 = 6\\text{ TB}$；执行一次单块小写入需读旧数据与读旧校验、计算新校验、写新数据与写新校验，共 2 读 2 写，因此选 B。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q19"
+          },
+          {
+            "label": "II-10",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>共享总线的主要缺点是：</p>",
+            "options": [
+              "通用性",
+              "低成本",
+              "可能形成通信瓶颈",
+              "任何情况下都比其他互连慢"
+            ],
+            "answer": "C",
+            "explanation": "共享总线通用性强、成本低，但多个设备共用同一通信通路，在高并发访存或 I/O 负载下容易产生争用并形成通信瓶颈，因此选 C。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-final-q20"
+          },
+          {
+            "label": "III-1",
+            "type": "written",
+            "category": "计算题",
+            "score": 10,
+            "html": "<p>将下列值从小到大排列，只写字母。移码偏置为 $2^{31}$。</p><table><thead><tr><th>字母</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>位串</td><td><code>0xFF000000</code></td><td><code>0xFF000000</code></td><td><code>0xFF000000</code></td><td><code>0xFF000000</code></td><td><code>0xF0000000</code></td><td><code>0xF0000000</code></td></tr><tr><td>解释方式</td><td>IEEE754 单精度</td><td>32 位补码</td><td>32 位原码</td><td>32 位移码</td><td>32 位补码</td><td>32 位反码</td></tr></tbody></table>",
+            "answer": "A < C < E < F < B < D",
+            "explanation": "分别计算各项真值：\n- A（0xFF000000，IEEE 754 单精度）：符号位为 1，阶码为 0xFE = 254（真实指数 $254 - 127 = 127$），尾数全 0，故 $A = -1.0 \\times 2^{127} = -2^{127}$。\n- B（0xFF000000，32 位补码）：$B = -2^{24} = -16777216$。\n- C（0xFF000000，32 位原码）：符号位为 1，数值位为 0x7F000000 = $127 \\times 2^{24}$，故 $C = -2130706432$。\n- D（0xFF000000，偏置 $2^{31}$ 的 32 位移码）：$D = \\text{0xFF000000} - \\text{0x80000000} = \\text{0x7F000000} = +2130706432$。\n- E（0xF0000000，32 位补码）：$E = -2^{28} = -268435456$。\n- F（0xF0000000，32 位反码）：按位取反得 0x0FFFFFFF = $2^{28} - 1$，符号为负，故 $F = -268435455$。\n按从小到大排列得：$A < C < E < F < B < D$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-final-q21"
+          },
+          {
+            "label": "III-2",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 15,
+            "html": "<p>仅用 RV32I 整数指令实现正浮点数加法。<code>a0</code>、<code>a1</code> 分别保存两个 binary32 位串，满足 $0 \\lt \\mathrm{a0}_{\\mathrm{float}} \\lt \\mathrm{a1}_{\\mathrm{float}}$，均为正规数且不溢出；向零舍入，对阶舍弃右移丢失位，尾数产生第 25 位进位则右移 1 且指数加 1。返回 <code>a0</code>，遵守 ILP32 约定，不得使用 F 扩展或库函数。</p>",
+            "answer": "softadd: srli t0,a0,23; srli t1,a1,23; lui t2,0x800; addi t3,t2,-1\n         and t4,a0,t3; or t4,t4,t2; and t5,a1,t3; or t5,t5,t2\nalign:   beq t0,t1,aligned; srli t4,t4,1; addi t0,t0,1; jal x0,align\naligned: add t5,t5,t4; srli t6,t5,24; beq t6,x0,pack; srli t5,t5,1; addi t1,t1,1\npack:    and t5,t5,t3; slli t1,t1,23; or a0,t1,t5; jalr x0,0(ra)",
+            "explanation": "评分要点（共 15 分）：提取指数与恢复隐含 1 占 4 分，循环对阶 4 分，尾数相加与规格化 4 分，结果拼装与遵守 ILP32 约定返回 3 分。\n实现说明：\n1. 两数均为正正规数且 $0 < \\mathrm{a0}_{\\mathrm{float}} < \\mathrm{a1}_{\\mathrm{float}}$，符号位为 0，故 `srli t0,a0,23` 与 `srli t1,a1,23` 直接取出 8 位移码阶码且满足 $t0 \\le t1$。`lui t2,0x800` 构造隐含位 $2^{23}$（0x00800000），`addi t3,t2,-1` 构造 23 位尾数掩码 0x007FFFFF，经按位与和按位或得到 24 位有效尾数 `t4`、`t5`。\n2. `align` 循环将较小数的尾数 `t4` 逻辑右移 1 位并将阶码 `t0` 加 1，直至 $t0 = t1$，自然舍弃移出位实现向零舍入。\n3. `aligned` 将两尾数相加至 `t5`，检查第 25 位（索引 24，即 `srli t6,t5,24`）；若有进位则尾数右移 1 位且阶码 `t1` 加 1。\n4. `pack` 清除隐含 1（`and t5,t5,t3`），将阶码左移 23 位并与尾数组合到 `a0`，全程仅使用临时寄存器 `t0`–`t6`，无需保存 callee-saved 寄存器，最后 `jalr x0,0(ra)` 返回。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-final-q22"
+          },
+          {
+            "label": "IV-1",
+            "type": "written",
+            "category": "计算题",
+            "score": 15,
+            "html": "<p>存储层次参数：Cache（2 ns，256 KiB，块 16 B）、DRAM（20 ns，4 GiB）、磁盘（20 ms，400 GiB）。</p><ul><li>(a)（6 分）假设为每一个物理内存块建立映射表项（含 Cache 行号和 1 个有效位，紧密按位存储），求表项数、每项位数、总表容量，并与 Cache 数据容量比较。</li><li>(b)（4 分）直接映射 Cache 每行存一个标签（物理地址 32 位），求标签位数及“标签+有效位”总容量，与 (a) 比较。</li><li>(c)（5 分）计算磁盘与 DRAM 访问时间之比，结合该比值解释为何虚拟页允许全相联映射到任意物理页框，且页表查找为何无需对全部物理页框并行比较。</li></ul>",
+            "answer": "(a) 表项数为 $2^{28}$ 项，每项 15 位，总表容量为 480 MiB，为 256 KiB Cache 数据容量的 1920 倍。\n(b) 标签位数为 14 位，“标签+有效位”总容量为 30 KiB，比 (a) 小 $2^{14}$（16384）倍。\n(c) 磁盘与 DRAM 访问时间之比为 $10^6$。因缺页代价极大，虚拟页采用全相联映射以尽量降低冲突失配；页表按虚拟页号（VPN）直接索引并配合 TLB 加速，无需对全部物理页框并行比较。",
+            "explanation": "(a)（6 分）：\n- 物理内存容量 $4\\text{ GiB} = 2^{32}\\text{ B}$，块大小 $16\\text{ B} = 2^4\\text{ B}$，故物理内存块数（表项数）$= 2^{32}/2^4 = 2^{28}$ 项。\n- Cache 数据容量 $256\\text{ KiB} = 2^{18}\\text{ B}$，Cache 行数 $= 2^{18}/2^4 = 2^{14}$ 行，行号需 $\\log_2(2^{14}) = 14$ 位；加上 1 位有效位，每项共 $14 + 1 = 15$ 位。\n- 总表容量 $= 2^{28} \\times 15\\text{ bit} = 15 \\times 2^{25}\\text{ B} = 480\\text{ MiB}$。\n- 与 Cache 数据容量比较：$480\\text{ MiB} / 256\\text{ KiB} = (480 \\times 1024) / 256 = 1920$ 倍。\n\n(b)（4 分）：\n- 块大小 $16\\text{ B} = 2^4\\text{ B} \\Rightarrow \\text{offset} = 4$ 位；Cache 行数 $2^{14} \\Rightarrow \\text{index} = 14$ 位；32 位物理地址的标签位数 $\\text{tag} = 32 - 14 - 4 = 14$ 位。\n- 每行元数据（标签+有效位）占 $14 + 1 = 15$ 位，总容量 $= 2^{14} \\times 15\\text{ bit} = 15 \\times 2^{11}\\text{ B} = 30\\text{ KiB}$。\n- 与 (a) 比较：$480\\text{ MiB} / 30\\text{ KiB} = 2^{14} = 16384$，故 (b) 的元数据容量比 (a) 小 $2^{14}$ 倍。\n\n(c)（5 分）：\n- 磁盘与 DRAM 访问时间之比为 $\\frac{20\\text{ ms}}{20\\text{ ns}} = \\frac{20 \\times 10^{-3}}{20 \\times 10^{-9}} = 10^6$。\n- 由于缺页访问磁盘的代价是访问 DRAM 的 $10^6$ 倍，开销极其高昂，因此虚拟存储允许虚拟页全相联映射到任意物理页框，以最大限度减少冲突失配、降低缺页率。\n- 页表按虚拟页号（VPN）直接作为索引查找对应页表项（PTE）即可获得物理页框号，并利用 TLB 缓存常用映射加速地址翻译，因此无需对全部物理页框进行并行比较。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-final-q23"
+          },
+          {
+            "label": "IV-2",
+            "type": "written",
+            "category": "计算题",
+            "score": 15,
+            "html": "<p>物理主存 1 GiB（按字节编址，物理地址位宽按主存实际容量取值），Cache 数据容量 128 KiB，访存地址 <code>0x00123456</code>。对以下四种组织：(1) 直接映射 16B；(2) 直接映射 64B；(3) 二路组相联 16B；(4) 四路组相联 32B，分别求映射的行/组及候选路、Tag 十六进制值、Tag 位数以及含数据、Tag 和 1 位有效位的总容量（不计脏位与替换位）。</p>",
+            "answer": "物理地址为 30 位（$1\\text{ GiB} = 2^{30}\\text{ B}$）：\n(1) 直接映射 16B：行 0x345；Tag 值 0x9；Tag 位数 13 位；总容量 142 KiB。\n(2) 直接映射 64B：行 0xD1；Tag 值 0x9；Tag 位数 13 位；总容量 131.5 KiB。\n(3) 二路组相联 16B：组 0x345，候选路 0/1；Tag 值 0x12；Tag 位数 14 位；总容量 143 KiB。\n(4) 四路组相联 32B：组 0x1A2，候选路 0–3；Tag 值 0x24；Tag 位数 15 位；总容量 136 KiB。",
+            "explanation": "物理主存 $1\\text{ GiB} = 2^{30}\\text{ B}$，故物理地址为 30 位；Cache 数据容量 $128\\text{ KiB} = 2^{17}\\text{ B}$。访存地址 0x00123456 的 30 位二进制为 00 0000 0001 0010 0011 0100 0101 0110。\n\n(1) 直接映射 16B：\n- 块大小 $2^4\\text{ B} \\Rightarrow \\text{offset} = 4$ 位；行数 $2^{17}/2^4 = 2^{13} \\Rightarrow \\text{index} = 13$ 位；$\\text{tag} = 30 - 13 - 4 = 13$ 位。\n- 映射行号为 `(0x00123456 >> 4) & 0x1FFF = 0x345`；Tag 值为 `0x00123456 >> 17 = 0x9`。\n- 元数据容量 $= 2^{13} \\times (13 + 1)\\text{ bit} = 14\\text{ KiB}$，总容量 $= 128 + 14 = 142\\text{ KiB}$。\n\n(2) 直接映射 64B：\n- 块大小 $2^6\\text{ B} \\Rightarrow \\text{offset} = 6$ 位；行数 $2^{17}/2^6 = 2^{11} \\Rightarrow \\text{index} = 11$ 位；$\\text{tag} = 30 - 11 - 6 = 13$ 位。\n- 映射行号为 `(0x00123456 >> 6) & 0x7FF = 0xD1`；Tag 值为 `0x00123456 >> 17 = 0x9`。\n- 元数据容量 $= 2^{11} \\times (13 + 1)\\text{ bit} = 3.5\\text{ KiB}$，总容量 $= 128 + 3.5 = 131.5\\text{ KiB}$。\n\n(3) 二路组相联 16B：\n- 块大小 $2^4\\text{ B} \\Rightarrow \\text{offset} = 4$ 位；总块数 $2^{13}$，组数 $2^{13}/2 = 2^{12} \\Rightarrow \\text{index} = 12$ 位；$\\text{tag} = 30 - 12 - 4 = 14$ 位。\n- 映射组号为 `(0x00123456 >> 4) & 0xFFF = 0x345`，候选路为路 0/1；Tag 值为 `0x00123456 >> 16 = 0x12`。\n- 元数据容量 $= 2^{13} \\times (14 + 1)\\text{ bit} = 15\\text{ KiB}$，总容量 $= 128 + 15 = 143\\text{ KiB}$。\n\n(4) 四路组相联 32B：\n- 块大小 $2^5\\text{ B} \\Rightarrow \\text{offset} = 5$ 位；总块数 $2^{12}$，组数 $2^{12}/4 = 2^{10} \\Rightarrow \\text{index} = 10$ 位；$\\text{tag} = 30 - 10 - 5 = 15$ 位。\n- 映射组号为 `(0x00123456 >> 5) & 0x3FF = 0x1A2`，候选路为路 0–3；Tag 值为 `0x00123456 >> 15 = 0x24`。\n- 元数据容量 $= 2^{12} \\times (15 + 1)\\text{ bit} = 8\\text{ KiB}$，总容量 $= 128 + 8 = 136\\text{ KiB}$。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-final-q24"
+          },
+          {
+            "label": "V",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>标准课本 RV64I 五级流水线（IF / ID / EX / MEM / WB），具备完整 EX/MEM → EX 与 MEM/WB → EX 前递通路、Load-Use 冒险检测单元（Hazard Detection Unit），且寄存器堆支持同一时钟周期前半拍写、后半拍读。执行如下 6 条指令序列：</p><pre class=\"language-riscv\">I1: ld  x5, 0(x10)\nI2: add x6, x5, x7\nI3: sub x6, x6, x8\nI4: and x9, x6, x5\nI5: add x0, x6, x9\nI6: or  x11, x0, x6</pre><ol><li>（7 分）画出 6 条指令的五级流水线时空图（标明每个时钟周期各指令所处阶段、停顿气泡 stall/bubble 及全部有效前递箭头来源与去向），并给出执行完 I6 写回所需的总时钟周期数。</li><li>（5 分）针对 I4 读 x6（双数据冒险）和 I6 读 x0（零寄存器干扰），分别写出课本前递单元（Forwarding Unit）中对应的完整判定逻辑表达式，并说明硬件如何保证不会取错操作数。</li><li>（3 分）说明 I6 在 ID 阶段读取 x6 时为何既不需要停顿也不需要前递。</li></ol>",
+            "answer": "1.（7 分）总时钟周期数为 11 个时钟周期（C1–C11）。\n各指令时空分布（* 表示因 Load-Use 冒险停顿 1 拍，在 C4 插入气泡）：\n- I1 (ld x5, 0(x10)): C1=IF, C2=ID, C3=EX, C4=MEM, C5=WB\n- I2 (add x6, x5, x7): C2=IF, C3=ID, C4=ID*(stall), C5=EX, C6=MEM, C7=WB\n- I3 (sub x6, x6, x8): C3=IF, C4=IF*(stall), C5=ID, C6=EX, C7=MEM, C8=WB\n- I4 (and x9, x6, x5): C5=IF, C6=ID, C7=EX, C8=MEM, C9=WB\n- I5 (add x0, x6, x9): C6=IF, C7=ID, C8=EX, C9=MEM, C10=WB\n- I6 (or x11, x0, x6): C7=IF, C8=ID, C9=EX, C10=MEM, C11=WB\n全部有效前递路径：\n- C5：I1(MEM/WB) → I2(EX)，前递 x5\n- C6：I2(EX/MEM) → I3(EX)，前递 x6\n- C7：I3(EX/MEM) → I4(EX)，前递 x6（双冒险优先取最新结果 I3）\n- C8：I4(EX/MEM) → I5(EX)，前递 x9；I3(MEM/WB) → I5(EX)，前递 x6\n\n2.（5 分）\n- I4 读 x6（双数据冒险）：C7 时 I3 在 EX/MEM 且 I2 在 MEM/WB，二者均满足 RegWrite=1 且 Rd=x6!=0。课本规定 EX 冒险优先于 MEM 冒险：EX 冒险条件 EX/MEM.RegWrite && (EX/MEM.Rd != 0) && (EX/MEM.Rd == ID/EX.Rs1) 成立（ForwardA = 10）；MEM 冒险条件显式加入排除项 MEM/WB.RegWrite && (MEM/WB.Rd != 0) && !(EX/MEM.RegWrite && EX/MEM.Rd != 0 && EX/MEM.Rd == ID/EX.Rs1) && (MEM/WB.Rd == ID/EX.Rs1)，由此屏蔽较旧的 I2，仅前递最新的 I3 结果。\n- I6 读 x0（零寄存器干扰）：C9 时 I5 在 EX/MEM 中有 EX/MEM.Rd = x0 == ID/EX.Rs1，但前递条件强制要求 EX/MEM.RegisterRd != 0（即 EX/MEM.RegWrite && (EX/MEM.RegisterRd != 0) && (EX/MEM.RegisterRd == ID/EX.RegisterRs1)），因目标寄存器为 x0 导致条件不成立，故不前递（ForwardA = 00），确保读出的 x0 恒为 0。\n\n3.（3 分）C8 时 I3 处于 WB 阶段、I6 处于 ID 阶段（间隔 2 条指令）。因寄存器堆采用前半时钟周期写入、后半时钟周期读取，I3 在 C8 前半拍将新 x6 写入寄存器堆，I6 在 C8 后半拍直接读出最新值，故既无需停顿也无需前递。",
+            "explanation": "1. 时空图与前递分析（7 分）：\n- I1 在 C4 末（MEM 阶段结束）才得到从主存读出的 x5，而 I2 在 C4 需要进入 EX 阶段使用 x5，触发 Load-Use 冒险检测单元。因此在 C4 冻结 PC 和 IF/ID 流水线寄存器并向 ID/EX 插入气泡，使 I2 保持 ID*、I3 保持 IF* 停顿 1 拍；C5 时 I2 进入 EX，通过 I1 的 MEM/WB → EX 前递通路取得 x5。\n- C6 时 I3 进入 EX，通过 I2 的 EX/MEM → EX 前递通路取得 x6。\n- C7 时 I4 进入 EX，其源操作数 x5 已由 I1 在 C5 的 WB 阶段写回并在 C6 的 ID 阶段正确读出；源操作数 x6 同时存在 I3（EX/MEM）和 I2（MEM/WB）的双冒险，前递单元选择 I3 的 EX/MEM → EX 前递结果。\n- C8 时 I5 进入 EX，源操作数 x9 由 I4 的 EX/MEM → EX 前递，源操作数 x6 由 I3 的 MEM/WB → EX 前递。\n- C8 时 I6 处于 ID 阶段，利用半周期先写后读直接读到 I3 写回的 x6；C9 进入 EX 时不接受 I5 对 x0 的前递，最终在 C11 完成 WB，总耗时 11 个时钟周期。\n\n2. 判定逻辑说明（5 分）：\n- 双数据冒险通过 MEM 冒险条件中的“非 EX 冒险”排除项确保最新指令优先；\n- 零寄存器干扰通过 `RegisterRd != 0` 约束避免向 x0 写入的指令把非零计算结果错误前递给后续读 x0 的指令。\n\n3. 同周期读写说明（3 分）：\n- 间隔 2 条指令时，写回（WB）与译码读寄存器（ID）落在同一周期 C8，依靠寄存器堆前半拍写、后半拍读的硬件时序即可直接读到新值，无需停顿也无需前递。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-final-q25"
+          }
+        ]
+      },
+      {
+        "id": "co-2011-mid",
+        "title": "2011–2012 学年期中卷",
+        "kind": "期中",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。RV32I，小端字节编址，32 位寄存器，无压缩指令和延迟槽。KiB、MiB、GiB 按二进制定义。",
+        "questions": [
+          {
+            "label": "一-1",
+            "type": "written",
+            "category": "计算题",
+            "score": 9,
+            "html": "<p>将位串 <code>0x8D100123</code> 分别解释为 32 位补码整数、32 位原码数、IEEE754 单精度数。整数可用带符号十六进制，浮点数写成精确二进制有效数乘 2 的幂。每项 3 分。</p>",
+            "answer": "1. 32 位补码整数：-0x72EFFEDD\n2. 32 位原码数：-0x0D100123\n3. IEEE754 单精度数：符号位 1，指数域 26（无偏指数 -101），尾数域 fraction = 0x100123，精确值为 $-(1.00100000000000100100011)_2 \\times 2^{-101}$。",
+            "explanation": "将 0x8D100123 展开为 32 位二进制：1000 1101 0001 0000 0000 0001 0010 0011。\n1. 32 位补码整数：最高位为 1，表示负数；其绝对值为 $2^{32} - \\text{0x8D100123} = \\text{0x72EFFEDD}$，故补码值为 -0x72EFFEDD。\n2. 32 位原码数：符号位为 1（负号），低 31 位数值部分为 0x0D100123，故原码值为 -0x0D100123。\n3. IEEE754 单精度浮点数：按 1 位符号位 + 8 位指数域 + 23 位尾数域划分，符号位 $S = 1$；指数域 $E = (00011010)_2 = 26$，无偏指数为 $26 - 127 = -101$；尾数域 $F = (00100000000000100100011)_2 = \\text{0x100123}$。由于是规格化数，带隐藏位 1 的精确值为 $-(1.00100000000000100100011)_2 \\times 2^{-101}$。\n评分要点：每项 3 分；浮点的隐藏 1 不可省略。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-mid-q1"
+          },
+          {
+            "label": "一-2",
+            "type": "written",
+            "category": "计算题",
+            "score": 3,
+            "html": "<p>将 <code>0x12442803</code> 解释为 RV32I 指令，给出操作码、<code>rd</code>、<code>rs1</code>、立即数和汇编指令。</p>",
+            "answer": "opcode = 0000011，funct3 = 010，rd = 16（x16），rs1 = 8（x8），imm = 292，汇编指令为 lw x16, 292(x8)。",
+            "explanation": "将 0x12442803 写成 32 位二进制：000100100100 01000 010 10000 0000011。\n按 I 型指令格式 [imm11:0, rs1, funct3, rd, opcode] 拆分：\n- opcode（6:0）= 0000011（加载类指令 LOAD）\n- rd（11:7）= 10000 = 16（即 x16）\n- funct3（14:12）= 010（对应 lw）\n- rs1（19:15）= 01000 = 8（即 x8）\n- imm[11:0]（31:20）= 000100100100 = 0x124 = 292\n故对应汇编指令为 lw x16, 292(x8)。\n评分要点：字段 2 分、指令 1 分。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-mid-q2"
+          },
+          {
+            "label": "一-3",
+            "type": "written",
+            "category": "计算题",
+            "score": 6,
+            "html": "<p>将十进制 $-12.3$ 转换为 IEEE754 单精度，采用最近偶数舍入。写规格化形式、指数域和最终十六进制编码。</p>",
+            "answer": "规格化形式：$-(1.1000100110011001100110011\\dots)_2 \\times 2^3$（其绝对值 $12.3 = (1.1000100110011001100110011\\dots)_2 \\times 2^3$）；\n指数域：130 = $(10000010)_2$；\n最终十六进制编码：0xC144CCCD。",
+            "explanation": "1. 整数与小数转二进制：$12 = (1100)_2$，$0.3 = (0.0100110011001100110011\\dots)_2$（循环节为 0011），因此 $12.3 = (1100.010011001100110011\\dots)_2 = (1.1000100110011001100110011\\dots)_2 \\times 2^3$。\n2. 符号位为 1；指数域为 $3 + 127 = 130 = (10000010)_2$。\n3. 23 位尾数截断为 10001001100110011001100，后续残余位为 1100...，大于最低位的一半，按最近偶数舍入规则进 1，得尾数域 10001001100110011001101。\n4. 拼接 32 位编码：1 10000010 10001001100110011001101 = 1100 0001 0100 0100 1100 1100 1100 1101 = 0xC144CCCD（注意它不等于截断编码 0xC144CCCC）。\n评分要点：规格化 2 分、指数 1 分、尾数舍入与结果 3 分。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-mid-q3"
+          },
+          {
+            "label": "一-4",
+            "type": "written",
+            "category": "计算题",
+            "score": 12,
+            "html": "<p>对下表每组 8 位补码输入，给出低 8 位和的十六进制值、无符号进位 CF、有符号溢出 OF，以及有符号 A&lt;B 和无符号位串 A&lt;B 的结果（0 或 1）。每行 3 分。CF、OF 是本题加法器的分析量，RISC-V 没有对应条件码寄存器。</p><table><thead><tr><th>A</th><th>B</th><th>低 8 位和</th><th>CF</th><th>OF</th><th>有符号比较</th><th>无符号比较</th></tr></thead><tbody><tr><td>121</td><td>107</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>98</td><td>$-112$</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>$-87$</td><td>$-76$</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>$-67$</td><td>123</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+            "answer": "第 1 行（A=121, B=107）：低 8 位和 = E4，CF = 0，OF = 1，有符号 < = 0，无符号 < = 0\n第 2 行（A=98, B=-112）：低 8 位和 = F2，CF = 0，OF = 0，有符号 < = 0，无符号 < = 1\n第 3 行（A=-87, B=-76）：低 8 位和 = 5D，CF = 1，OF = 1，有符号 < = 1，无符号 < = 1\n第 4 行（A=-67, B=123）：低 8 位和 = 38，CF = 1，OF = 0，有符号 < = 1，无符号 < = 0",
+            "explanation": "逐行将 8 位补码转为十六进制与无符号值计算：\n1. A = 121 = 0x79（无符号 121），B = 107 = 0x6B（无符号 107）：0x79 + 0x6B = 0xE4，无进位故 CF = 0；两正数相加得负数故 OF = 1；有符号 121 < 107 为 0；无符号 121 < 107 为 0。\n2. A = 98 = 0x62（无符号 98），B = -112 = 0x90（无符号 144）：0x62 + 0x90 = 0xF2，无进位故 CF = 0；异号相加不溢出故 OF = 0；有符号 98 < -112 为 0；无符号 98 < 144 为 1。\n3. A = -87 = 0xA9（无符号 169），B = -76 = 0xB4（无符号 180）：0xA9 + 0xB4 = 0x15D，低 8 位和为 5D，CF = 1；两负数相加得正数故 OF = 1；有符号 -87 < -76 为 1；无符号 169 < 180 为 1。\n4. A = -67 = 0xBD（无符号 189），B = 123 = 0x7B（无符号 123）：0xBD + 0x7B = 0x138，低 8 位和为 38，CF = 1；异号相加不溢出故 OF = 0；有符号 -67 < 123 为 1；无符号 189 < 123 为 0。\n评分要点：每行低位和 1 分、CF/OF 合计 1 分、两种比较合计 1 分。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-mid-q4"
+          },
+          {
+            "label": "二",
+            "type": "written",
+            "category": "计算题",
+            "score": 20,
+            "html": "<p>下面的地址为十六进制，每条指令 4 字节。写每条指令的 32 位机器码，十六进制表示；分支与跳转还须写实际字节偏移。每条 4 分。</p><pre class=\"language-riscv\">0x1000 R1: beq x8, x5, R1\n0x1004 sub x8, x9, x18\n0x1008 bne x9, x6, R1\n0x100C lw x5, -124(x8)\n0x1010 jal x0, R1</pre><p>提供格式：R 型 <code>[funct7,rs2,rs1,funct3,rd,opcode]</code>；I 型 <code>[imm11:0,rs1,funct3,rd,opcode]</code>。<code>sub</code>：<code>funct7=0100000</code>、<code>funct3=000</code>、<code>opcode=0110011</code>；<code>lw</code>：<code>funct3=010</code>、<code>opcode=0000011</code>；<code>beq/bne</code>：<code>funct3=000/001</code>、<code>opcode=1100011</code>；<code>jal</code>：<code>opcode=1101111</code>。B 型立即数字段依次为 <code>inst31=imm12</code>、<code>30:25=imm10:5</code>、<code>11:8=imm4:1</code>、<code>7=imm11</code>；J 型 <code>inst31=imm20</code>、<code>30:21=imm10:1</code>、<code>20=imm11</code>、<code>19:12=imm19:12</code>。</p>",
+            "answer": "0x1000（beq x8, x5, R1）：字节偏移 = 0，机器码 = 0x00540063\n0x1004（sub x8, x9, x18）：字节偏移/立即数 = 不适用，机器码 = 0x41248433\n0x1008（bne x9, x6, R1）：字节偏移 = -8，机器码 = 0xFE649CE3\n0x100C（lw x5, -124(x8)）：立即数 = -124，机器码 = 0xF8442283\n0x1010（jal x0, R1）：字节偏移 = -16，机器码 = 0xFF1FF06F",
+            "explanation": "分支与 jal 的目标偏移量均以当前指令 PC 为基准（不能用 PC+4 作基准，也不能把字节偏移先除 4），隐含最低位 0 通过字段布局编码：\n1. 0x1000 beq x8, x5, R1（B 型）：偏移 = 0x1000 - 0x1000 = 0；rs2 = x5(00101)，rs1 = x8(01000)，funct3 = 000，opcode = 1100011。拼得 0_000000_00101_01000_000_0000_0_1100011 = 0x00540063。\n2. 0x1004 sub x8, x9, x18（R 型）：funct7 = 0100000，rs2 = x18(10010)，rs1 = x9(01001)，funct3 = 000，rd = x8(01000)，opcode = 0110011。拼得 0100000_10010_01001_000_01000_0110011 = 0x41248433。\n3. 0x1008 bne x9, x6, R1（B 型）：偏移 = 0x1000 - 0x1008 = -8，13 位补码为 1_1_111111_1100_0（imm12=1，imm11=1，imm10:5=111111，imm4:1=1100）；rs2 = x6(00110)，rs1 = x9(01001)，funct3 = 001，opcode = 1100011。拼得 1_111111_00110_01001_001_1100_1_1100011 = 0xFE649CE3。\n4. 0x100C lw x5, -124(x8)（I 型）：imm = -124，12 位补码为 0xF84（111110000100）；rs1 = x8(01000)，funct3 = 010，rd = x5(00101)，opcode = 0000011。拼得 111110000100_01000_010_00101_0000011 = 0xF8442283。\n5. 0x1010 jal x0, R1（J 型）：偏移 = 0x1000 - 0x1010 = -16，21 位补码为 1_11111111_1_1111111000_0（imm20=1，imm19:12=11111111，imm11=1，imm10:1=1111111000）；rd = x0(00000)，opcode = 1101111。拼得 1_1111111000_1_11111111_00000_1101111 = 0xFF1FF06F。\n评分要点：每题字段构造 2 分、结果 2 分。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-2011-mid-q5"
+          },
+          {
+            "label": "三",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>仅用 RV32I 真实指令完成，禁止再调用其他伪指令；比较为有符号比较。寄存器 <code>t0</code> 与所有题目操作数不同。</p><p>1.（3 分）当 <code>x5≤x6</code> 时转到 <code>L</code>，最多 1 条。</p><p>2.（3 分）当 <code>x5≥x6</code> 时转到 <code>L</code>，最多 1 条。</p><p>3.（5 分）把 32 位常量 <code>0x12345ABC</code> 装入 <code>x5</code>，恰用 <code>lui</code> 和 <code>addi</code> 两条。写出两个立即数并说明低 12 位符号扩展的处理。</p><p>4.（4 分）令 <code>x5=(x6!=x7)?1:0</code>，最多 2 条。</p>",
+            "answer": "1. bge x6, x5, L\n2. bge x5, x6, L\n3. lui x5, 0x12346\n   addi x5, x5, -1348\n   说明：低 12 位 0xABC 最高位为 1，在 addi 中符号扩展为 12 位有符号补码 -1348，因此在 lui 中需将高 20 位先加 1 得到 0x12346，使得 0x12346000 + (-1348) = 0x12345ABC。\n4. xor t0, x6, x7\n   sltu x5, x0, t0",
+            "explanation": "1. 有符号比较 $x5 \\le x6$ 等价于 $x6 \\ge x5$，故用真实指令 bge x6, x5, L。\n2. 有符号比较 $x5 \\ge x6$ 直接对应真实指令 bge x5, x6, L。\n3. 0x12345ABC 的低 12 位为 0xABC（最高位 bit11 = 1），作为 12 位补码值为 $2748 - 4096 = -1348$。由于 addi 会对 12 位立即数做符号扩展，相当于减去 $2^{12}$ 后加上无符号 0xABC，所以高 20 位需预先加 1（0x12345 + 1 = 0x12346），即 lui x5, 0x12346 与 addi x5, x5, -1348，满足 0x12346000 - 1348 = 0x12345ABC。\n4. 先用 xor t0, x6, x7 计算差异：当且仅当 x6 != x7 时 t0 != 0；再用无符号小于比较 sltu x5, x0, t0，因为任意非零 32 位无符号数均严格大于 0，从而实现 x5 = (x6 != x7) ? 1 : 0。\n评分要点：第三项两条指令 3 分、解释 2 分；其余按题定分值给分（第 1 项 3 分、第 2 项 3 分、第 4 项 4 分）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-mid-q6"
+          },
+          {
+            "label": "四",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 20,
+            "html": "<p>将下列 C 函数翻译为 RV32I，遵守 ILP32 调用约定。入口 <code>a0=p</code>、<code>a1=n</code>，<code>a0</code> 返回结果。$n \\ge 1$，数组有效且 4 字节对齐，所有中间有符号运算均不溢出。注意首元素直接作为初值，不取绝对值。</p><pre class=\"language-c\">int abssum(int *p, int n) {\n    int i, m = p[0];\n    for (i = 1; i &lt; n; i++) {\n        if (p[i] &gt; 0) m += p[i];\n        else m -= p[i];\n    }\n    return m;\n}</pre>",
+            "answer": "abssum:\n    lw t0, 0(a0)\n    addi t1, x0, 1\nloop:\n    bge t1, a1, done\n    slli t2, t1, 2\n    add t2, a0, t2\n    lw t3, 0(t2)\n    blt x0, t3, positive\n    sub t0, t0, t3\n    jal x0, next\npositive:\n    add t0, t0, t3\nnext:\n    addi t1, t1, 1\n    jal x0, loop\ndone:\n    addi a0, t0, 0\n    jalr x0, 0(ra)",
+            "explanation": "寄存器分配：t0 存累加结果 m，t1 存循环变量 i，t2 存元素地址，t3 存当前元素 p[i]。\n1. 初始化：lw t0, 0(a0) 装入 p[0] 作为初值（不取绝对值），addi t1, x0, 1 置 i = 1。\n2. 循环边界与更新：bge t1, a1, done 在 $i \\ge n$ 时跳出（$n=1$ 时直接返回 p[0]）；每次迭代末尾 addi t1, t1, 1 并用 jal x0, loop 跳回。\n3. 索引地址计算：int 占 4 字节，slli t2, t1, 2 得偏移 $4i$，add t2, a0, t2 得 &p[i]，lw t3, 0(t2) 读取 p[i]。\n4. 正负分支：blt x0, t3, positive 判断 $p[i] > 0$；若成立则执行 add t0, t0, t3，否则执行 sub t0, t0, t3 并跳过 positive 分支。例如 p = [-5, -2, 3] 时依次计算 -5 - (-2) + 3 = 0。\n5. 返回与 ABI：本函数为叶函数，仅使用 caller-saved 临时寄存器（t0~t3），无需建立栈帧或保存 callee-saved 寄存器；结束时通过 addi a0, t0, 0 将返回值放入 a0，并用 jalr x0, 0(ra) 返回。\n评分要点：初始化 3 分、循环边界与更新 4 分、索引地址 4 分、正负分支 5 分、返回与 ABI 4 分。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-mid-q7"
+          },
+          {
+            "label": "五",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p>基础单周期机支持 <code>add</code>、<code>lw</code>、<code>sw</code>、<code>beq</code>。寄存器堆双读单写，ALU 可作减法并输出 <code>Zero</code>，分支目标由 <code>PC+ImmB</code> 生成；<code>ImmB</code> 已符号扩展且含最低位 0。PC 选择器在 <code>PC+4</code> 和分支目标之间选择。</p><p>1.（4 分）写 <code>bne</code> 字段布局及立即数的拼接方式。</p><p>2.（6 分）令 <code>Branch</code> 只对 <code>beq/bne</code> 为 1，新增控制信号 <code>Bne</code> 对 <code>bne</code> 为 1、<code>beq</code> 为 0。给出分支是否跳转的逻辑表达式，画逻辑框图或列出连线关系。</p><p>3.（5 分）给出 <code>bne</code> 的 <code>RegWrite</code>、<code>MemRead</code>、<code>MemWrite</code>、<code>ALUSrc</code>、<code>ALUControl</code>，解释 PC 相对偏移的基准。</p>",
+            "answer": "1. bne 为 B 型指令，字段布局为：inst[31] = imm[12]，inst[30:25] = imm[10:5]，inst[24:20] = rs2，inst[19:15] = rs1，inst[14:12] = 001（funct3），inst[11:8] = imm[4:1]，inst[7] = imm[11]，inst[6:0] = 1100011（opcode）。\n立即数拼接方式：ImmB = 符号扩展 {imm[12], imm[11], imm[10:5], imm[4:1], 0}。\n2. 分支是否跳转的逻辑表达式：$\\text{Taken} = \\text{Branch} \\land (\\text{Zero} \\oplus \\text{Bne})$。\n连线关系：ALU 输出的 Zero 与控制信号 Bne 接入一个异或门（XOR），异或门的输出与控制信号 Branch 接入一个与门（AND），与门的输出 Taken 驱动 PC 选择器（PCSrc），在 PC+4（Taken=0）和分支目标 PC+ImmB（Taken=1）之间选择；也可等价使用以 Bne 为选择端、在 Zero 与非 Zero 之间选择的二选一多路器（MUX），再与 Branch 相与。\n3. 控制信号：RegWrite = 0，MemRead = 0，MemWrite = 0，ALUSrc = 0，ALUControl = SUB。\nPC 相对偏移基准：分支目标地址为当前指令的 PC 加上 ImmB（即目标地址 = 当前 PC + ImmB），以当前分支指令自身的地址 PC 为基准，而不是 PC+4。",
+            "explanation": "1. bne 与 beq 同属 B 型指令（opcode 均为 1100011），区别在于 funct3 为 001；按 B 型位域抽取并补最低位 0 后做符号扩展即得 32 位字节偏移 ImmB（4 分）。\n2. 当指令为 beq 时，Branch=1、Bne=0，要求 Zero=1 才跳转，此时 $\\text{Zero} \\oplus 0 = \\text{Zero}$；当指令为 bne 时，Branch=1、Bne=1，要求 Zero=0 才跳转，此时 $\\text{Zero} \\oplus 1 = \\neg\\text{Zero}$；非分支指令 Branch=0，Taken 恒为 0。故 $\\text{Taken} = \\text{Branch} \\land (\\text{Zero} \\oplus \\text{Bne})$。硬件上将 Zero 与 Bne 送入异或门，再与 Branch 送入与门驱动 PC 选择器，或等价用 MUX 选择 Zero/非 Zero 后与 Branch 相与（6 分）。\n3. bne 不写寄存器（RegWrite=0）、不访存（MemRead=0、MemWrite=0），ALU 第二操作数来自寄存器堆读口 2（ALUSrc=0），ALU 做减法（ALUControl=SUB）以生成 Zero 标志；RISC-V 中分支偏移均以当前指令 PC 为基准，目标为当前 PC + ImmB（5 分）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-2011-mid-q8"
+          }
+        ]
+      },
+      {
+        "id": "co-undated",
+        "title": "未标年份回忆卷",
+        "kind": "回忆卷",
+        "note": "RISC-V 复习卷 · 附配套参考答案",
+        "instructions": "建议 120 分钟。采用 RV64I。w 位移码的偏置为 2 的 w−1 次方。",
+        "questions": [
+          {
+            "label": "一-1",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>8 位移码中最小数的编码：</p>",
+            "options": [
+              "00000000",
+              "10000000",
+              "11111111",
+              "01111111"
+            ],
+            "answer": "A",
+            "explanation": "卷首约定移码偏置为 $2^{w-1}$。对 8 位移码，偏置为 $2^7 = 128$，数值 $x$ 的编码为 $x + 128$ 的无符号二进制表示，表示范围为 $-128 \\sim +127$。最小数 $-128$ 对应的移码编码为 $-128 + 128 = 0$，即 00000000。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-undated-q1"
+          },
+          {
+            "label": "一-2",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>0x7FFF 从 16 位补码扩展到 32 位：</p>",
+            "options": [
+              "0xFFFF7FFF",
+              "0x00007FFF",
+              "0x7FFF0000",
+              "0x80007FFF"
+            ],
+            "answer": "B",
+            "explanation": "16 位补码 0x7FFF 的最高位（符号位）为 0（二进制 0111 1111 1111 1111，为正数），符号扩展到 32 位时高 16 位补符号位 0，结果为 0x00007FFF。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-undated-q2"
+          },
+          {
+            "label": "一-3",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>单精度 1.0 的指数域无符号值：</p>",
+            "options": [
+              "0",
+              "1",
+              "127",
+              "1023"
+            ],
+            "answer": "C",
+            "explanation": "IEEE 754 单精度浮点数的指数偏置为 127。$1.0 = (-1)^0 \\times 1.0 \\times 2^0$，真实指数为 0，故指数域无符号值为 $0 + 127 = 127$。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-undated-q3"
+          },
+          {
+            "label": "一-4",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>ROM 的典型性质：</p>",
+            "options": [
+              "断电必丢失",
+              "内容通常非易失",
+              "只能作为 Cache",
+              "与寄存器同义"
+            ],
+            "answer": "B",
+            "explanation": "ROM（只读存储器）在断电后仍能保留所存储的信息，其典型性质是内容通常非易失。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-undated-q4"
+          },
+          {
+            "label": "一-5",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>写回 Cache 的脏位表示：</p>",
+            "options": [
+              "行无效",
+              "数据已修改而尚未同步下层",
+              "地址未翻译",
+              "块为只读"
+            ],
+            "answer": "B",
+            "explanation": "在写回（write-back）策略的 Cache 中，脏位（dirty bit）置 1 表示该 Cache 块中的数据已被修改，但尚未写回同步到下层存储器（替换出该块时需写回）。",
+            "sourcePages": [
+              1
+            ],
+            "id": "co-undated-q5"
+          },
+          {
+            "label": "一-6",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>全相联 Cache 中一个主存块可放入：</p>",
+            "options": [
+              "唯一一行",
+              "唯一一组固定两行",
+              "任意一行",
+              "只能第 0 行"
+            ],
+            "answer": "C",
+            "explanation": "全相联 Cache 不对块位置做组索引限制（等价于只有 1 个组），一个主存块可以映射到 Cache 中的任意一行。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q6"
+          },
+          {
+            "label": "一-7",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>第一次访问从未装入的块造成：</p>",
+            "options": [
+              "强制失配",
+              "仅容量失配",
+              "仅冲突失配",
+              "写命中"
+            ],
+            "answer": "A",
+            "explanation": "第一次访问从未装入过 Cache 的块必然发生未命中，称为强制失配（冷失配，compulsory miss）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q7"
+          },
+          {
+            "label": "一-8",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>共享总线的主要局限：</p>",
+            "options": [
+              "用途少",
+              "低成本",
+              "可能成为通信瓶颈",
+              "无需仲裁"
+            ],
+            "answer": "C",
+            "explanation": "共享总线由多个部件分时复用，同一时刻只能进行一次传输且需要总线仲裁，当连接设备多或并发通信需求大时容易成为系统通信瓶颈。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q8"
+          },
+          {
+            "label": "一-9",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>哪种机制由设备控制器直接执行设备与内存的数据传输？</p>",
+            "options": [
+              "轮询",
+              "DMA",
+              "普通函数调用",
+              "TLB"
+            ],
+            "answer": "B",
+            "explanation": "DMA（直接存储器访问）由 DMA/设备控制器直接控制外设与主存之间的数据成块传输，无需 CPU 逐字搬运。注意：TLB 与页表处理地址翻译，Cache 处理物理数据块驻留，不能混淆。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q9"
+          },
+          {
+            "label": "一-10",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>紧邻 load 的依赖指令，在常规五级流水线与完整 EX 转发下通常需：</p>",
+            "options": [
+              "一次停顿",
+              "永不暂停",
+              "清空页表",
+              "修改 ISA"
+            ],
+            "answer": "A",
+            "explanation": "在常规五级流水线（IF-ID-EX-MEM-WB）中，load 指令在 MEM 阶段结束才能得到数据，而紧邻的依赖指令在 EX 阶段就需要该数据，因此即使有完整的转发通路，仍需要插入 1 个周期的停顿（load-use 冒险停顿）。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q10"
+          },
+          {
+            "label": "一-11",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>小端存 0x12345678 的低地址字节序：</p>",
+            "options": [
+              "21 43 65 87",
+              "12 34 56 78",
+              "87 65 43 21",
+              "78 56 34 12"
+            ],
+            "answer": "D",
+            "explanation": "小端序（little-endian）将多字节数据的最低有效字节存放在最低地址，且单个字节内部的位序不变，因此 0x12345678 从低地址到高地址依次为 78 56 34 12。",
+            "sourcePages": [
+              2
+            ],
+            "id": "co-undated-q11"
+          },
+          {
+            "label": "一-12",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>通常额外硬件支持最少的 I/O 控制方式：</p>",
+            "options": [
+              "轮询",
+              "中断",
+              "DMA",
+              "三者完全相同"
+            ],
+            "answer": "A",
+            "explanation": "轮询（程序查询）只需 CPU 反复检查设备状态位，不需要中断控制器或 DMA 控制器等额外专用硬件支持，因此通常额外硬件支持最少。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-undated-q12"
+          },
+          {
+            "label": "一-13",
+            "type": "mc",
+            "score": 2,
+            "html": "<p>RV64I 中 <code>lbu x5,0(x6)</code> 将一个字节：</p>",
+            "options": [
+              "符号扩展到 64 位",
+              "零扩展到 64 位",
+              "写入内存",
+              "加到 PC"
+            ],
+            "answer": "B",
+            "explanation": "RV64I 中 lbu（load byte unsigned）从内存地址 x6+0 处读取 1 个无符号字节，零扩展到 64 位后写入目标寄存器 x5（lb 才是符号扩展）。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-undated-q13"
+          },
+          {
+            "label": "二",
+            "type": "written",
+            "category": "计算题",
+            "score": 14,
+            "html": "<p><strong>六种解释的大小关系</strong></p><p>将 0xF0000000 分别解释为 32 位原码 A、补码 B、偏置 $2^{31}$ 移码 C、IEEE754 单精度 D、无符号整数 E；另将 0xFFFFFFFF 解释为 32 位补码 F。求六个精确值并从小到大排序。每值 2 分、排序 2 分。</p>",
+            "answer": "A = -0x70000000 = -1879048192；\nB = -0x10000000 = -268435456；\nC = 0x70000000 = 1879048192；\nD = $-2^{97}$；\nE = 0xF0000000 = 4026531840；\nF = -1。\n从小到大排序：$D < A < B < F < C < E$。",
+            "explanation": "将 0xF0000000 展开为 32 位二进制：1111 0000 0000 0000 0000 0000 0000 0000。\n1. 32 位原码 A：最高位符号位为 1（负），数值位为 0x70000000 $= 7 \\times 2^{28} = 1879048192$，故 $A = -\\text{0x70000000} = -1879048192$（2 分）。\n2. 32 位补码 B：$-2^{31} + 7 \\times 2^{28} = -2^{28} = -\\text{0x10000000} = -268435456$（2 分）。\n3. 偏置 $2^{31}$ 移码 C：无符号值减去偏置 $2^{31}$（0x80000000），即 $\\text{0xF0000000} - \\text{0x80000000} = \\text{0x70000000} = 1879048192$（2 分）。\n4. IEEE754 单精度 D：符号位 $s = 1$，指数域为 11100000（无符号值 224），无偏指数为 $224 - 127 = 97$，尾数域 fraction 为 0，故 $D = (-1)^1 \\times (1.0)_2 \\times 2^{97} = -2^{97}$（2 分）。\n5. 32 位无符号整数 E：$15 \\times 2^{28} = \\text{0xF0000000} = 4026531840$（2 分）。\n6. 0xFFFFFFFF 的 32 位补码 F：全 1 补码表示 $-1$（2 分）。\n7. 排序：$-2^{97} < -1879048192 < -268435456 < -1 < 1879048192 < 4026531840$，即 $D < A < B < F < C < E$（2 分）。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-undated-q14"
+          },
+          {
+            "label": "三",
+            "type": "written",
+            "category": "计算题",
+            "score": 15,
+            "html": "<p><strong>Cache 计算</strong></p><p>32 位物理字节地址，4KiB 数据容量，16B 块，二路组相联，LRU 替换，初始为空。访问字节地址 0x0000、0x0800、0x0000、0x1000、0x0800。</p><ol><li>（4 分）求组数和 tag/index/offset 位数。</li><li>（7 分）逐次判定命中与否及被替换块，求命中率。</li><li>（4 分）命中时间 1ns，额外失配代价 50ns，按这段序列的失配率求 AMAT；说明它不能直接代表其他程序的长期失配率。</li></ol>",
+            "answer": "1. 共有 256 行、128 组；offset 为 4 位，index 为 7 位，tag 为 21 位。\n2. 5 次访问均落在组 0，标签依次为 0、1、0、2、1。结果依次为：Miss（无替换）、Miss（无替换）、Hit（无替换，LRU 更新使标签 0 最新）、Miss（替换标签 1）、Miss（替换标签 0）。命中率为 $1/5 = 20\\%$。\n3. 失配率为 $4/5 = 0.8$，$\\text{AMAT} = 1 + 0.8 \\times 50 = 41\\text{ ns}$。该短序列样本极小且从空 Cache（冷启动）开始、访问全部冲突映射到同一组，受强制失配与特定冲突模式影响大，不能直接代表其他程序的长期失配率。",
+            "explanation": "1. 组数与地址划分（4 分）：\n   - Cache 总行数 = $4\\text{ KiB} / 16\\text{ B} = 4096 / 16 = 256$ 行；\n   - 二路组相联，故组数 = $256 / 2 = 128 = 2^7$ 组；\n   - 块大小为 $16\\text{ B} = 2^4\\text{ B}$，故 offset = 4 位；\n   - 组数为 $2^7$，故 index = 7 位；\n   - 32 位物理地址，故 tag = $32 - 7 - 4 = 21$ 位。\n2. 逐次判定及命中率（逐次结果及替换 6 分、命中率 1 分，共 7 分）：\n   低 11 位（index + offset）对应跨度为 $2^{11} = 2048 = \\text{0x800}$，5 个地址低 11 位全为 0，均落入组 0，tag 分别为地址右移 11 位：\n   - 第 1 次访问 0x0000（组 0，tag=0）：空组，Miss，装入 tag=0；组 0 状态（旧→新）：[0]。\n   - 第 2 次访问 0x0800（组 0，tag=1）：有空路，Miss，装入 tag=1；组 0 状态（旧→新）：[0, 1]。\n   - 第 3 次访问 0x0000（组 0，tag=0）：Hit，LRU 更新使 tag=0 变为最新；组 0 状态（旧→新）：[1, 0]。\n   - 第 4 次访问 0x1000（组 0，tag=2）：组满，Miss，按 LRU 替换最久未使用的 tag=1；组 0 状态（旧→新）：[0, 2]。\n   - 第 5 次访问 0x0800（组 0，tag=1）：组满，Miss，按 LRU 替换最久未使用的 tag=0；组 0 状态（旧→新）：[2, 1]。\n   LRU 更新是关键：第 3 次命中让标签 0 成为最新。5 次访问中仅 1 次命中，命中率 = $1/5 = 20\\%$。\n3. AMAT 与样本限制（AMAT 3 分、样本限制 1 分，共 4 分）：\n   - 失配率 = $1 - 20\\% = 80\\% = 0.8$，$\\text{AMAT} = \\text{Hit Time} + \\text{Miss Rate} \\times \\text{Miss Penalty} = 1 + 0.8 \\times 50 = 41\\text{ ns}$。\n   - 该序列仅含 5 次访存、初始为空（含强制失配）且所有地址高度冲突于同一组，缺乏统计代表性；其他程序的工作集大小、空间/时间局部性和地址分布均可能完全不同，因此不能直接用此失配率代表其他程序的长期失配率。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-undated-q15"
+          },
+          {
+            "label": "四",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p><strong>虚拟存储</strong></p><p>32 位虚拟地址、4KiB 页、PTE 为 4B；TLB 初始为空。页表 VPN0 映射 PPN3、VPN1 无效、VPN2 映射 PPN7。虚拟地址 0x2345 和 0x1234 依次发起读请求。</p><ol><li>（4 分）给出每个地址的 VPN 和页内偏移。</li><li>（5 分）说明 TLB 查找、页表查找及缺页的结果；能翻译的写物理地址，不能翻译的说明原因。</li><li>（3 分）覆盖完整虚拟空间的单级页表有多大？</li><li>（3 分）用文字流程图说明 TLB、页表和物理 Cache 的先后关系。异常时不得继续使用无效物理页号。</li></ol>",
+            "answer": "1. 0x2345：VPN = 2，页内偏移 offset = 0x345；0x1234：VPN = 1，页内偏移 offset = 0x234。\n2. 第一次访问 0x2345：TLB 初始为空，TLB miss；查页表得 VPN2 有效且映射到 PPN7，可填充 TLB（VPN2 -> PPN7），不缺页，翻译得到物理地址 0x7345。\n第二次访问 0x1234：TLB 中无 VPN1 表项，TLB miss；查页表发现 VPN1 无效，触发缺页异常，不能产生有效物理地址。\n3. 单级页表大小为 $2^{20} \\times 4\\text{ B} = 2^{22}\\text{ B} = 4\\text{ MiB}$。\n4. 文字流程图：VA 拆分为 VPN 和 offset -> 查 TLB -> 若 TLB 命中，直接取 PPN；若 TLB 缺失，则查页表 -> 若页表项有效，取 PPN 并填充 TLB；若页表项无效，陷入缺页异常处理（中止翻译，不得继续使用无效 PPN 访问 Cache） -> 有效 PPN 与 offset 拼接成物理地址 PA -> 访问物理 Cache。",
+            "explanation": "1. VPN 与页内偏移（4 分）：\n   页大小为 $4\\text{ KiB} = 2^{12}\\text{ B}$，故页内偏移占低 12 位（3 位十六进制），VPN 占高 $32 - 12 = 20$ 位。\n   - 0x2345：VPN = 0x2（即 2），offset = 0x345；\n   - 0x1234：VPN = 0x1（即 1），offset = 0x234。\n2. 地址翻译过程（5 分）：\n   - 首次访问 0x2345：TLB 初始为空，发生 TLB miss；随后查询页表，VPN2 有效且对应 PPN7，将映射填入 TLB，组合 PPN7 与偏移 0x345 得物理地址 0x7345，无缺页。\n   - 第二次访问 0x1234：TLB 中无 VPN1，发生 TLB miss；查询页表发现 VPN1 无效，触发缺页异常，交由操作系统处理，不产生有效的访问物理地址。\n3. 单级页表大小（3 分）：\n   32 位虚拟地址空间共有 $2^{32} / 2^{12} = 2^{20}$ 个虚拟页，每个 PTE 占 4B，故单级页表总大小为 $2^{20} \\times 4\\text{ B} = 2^{22}\\text{ B} = 4\\text{ MiB}$。\n4. 地址翻译与物理 Cache 访问流程（3 分）：\n   VA 拆分 VPN 和 offset -> 查 TLB；TLB 命中则取 PPN，否则查页表；页表有效则填 TLB，否则陷入缺页处理（异常时不得继续使用无效物理页号）；有效 PPN 与 offset 组合成 PA，再访问物理 Cache（若 Cache 缺失再访问主存）。",
+            "sourcePages": [
+              3
+            ],
+            "id": "co-undated-q16"
+          },
+          {
+            "label": "五",
+            "type": "written",
+            "category": "汇编程序题",
+            "score": 15,
+            "html": "<p><strong>函数翻译</strong></p><p>用 RV64I 实现下面函数，LP64 调用约定；len 非负且不超过有效字符串长度。外部函数 <code>void putchar1(int c)</code> 接受 <code>a0</code> 中的字符，可能破坏所有 caller-saved 寄存器；它遵守 ABI 并保存 callee-saved 寄存器。要求 16 字节栈对齐。</p><pre class=\"language-c\"><code>long printn(const unsigned char *s, long len) {\n    long i;\n    for (i = 0; i &lt; len; ++i) putchar1(s[i]);\n    return i;\n}</code></pre>",
+            "answer": "printn:\n    addi sp, sp, -32\n    sd ra, 24(sp)\n    sd s0, 16(sp)\n    sd s1, 8(sp)\n    sd s2, 0(sp)\n    addi s0, a0, 0\n    addi s1, a1, 0\n    addi s2, x0, 0\nloop:\n    bge s2, s1, done\n    add t0, s0, s2\n    lbu a0, 0(t0)\n    jal ra, putchar1\n    addi s2, s2, 1\n    jal x0, loop\ndone:\n    addi a0, s2, 0\n    ld s2, 0(sp)\n    ld s1, 8(sp)\n    ld s0, 16(sp)\n    ld ra, 24(sp)\n    addi sp, sp, 32\n    jalr x0, 0(ra)",
+            "explanation": "评分要点：\n1. 栈帧及保存恢复（5 分）：分配 32 字节栈空间满足 16 字节栈对齐，保存并恢复返回地址 ra 以及被使用的 callee-saved 寄存器 s0、s1、s2。\n2. 循环控制（4 分）：用 s 寄存器保留跨函数调用存活的指针 s（s0）、长度 len（s1）、循环计数 i（s2），不依赖被调用函数保留 t/a 寄存器；循环入口用 bge s2, s1, done 判定退出条件，每次迭代后执行 i++ 并跳转回 loop。\n3. 正确字节读取与调用（3 分）：计算地址 s + i 存入 t0，使用无符号字节加载指令 lbu a0, 0(t0) 正确零扩展 unsigned char 后放入参数寄存器 a0，再用 jal ra, putchar1 调用外部函数。\n4. 返回（3 分）：将循环结束后的 i（s2）移入返回值寄存器 a0，恢复寄存器与栈指针后用 jalr x0, 0(ra) 返回。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-undated-q17"
+          },
+          {
+            "label": "六",
+            "type": "written",
+            "category": "综合题",
+            "score": 15,
+            "html": "<p><strong>寄存器–存储器加法数据流</strong></p><p>内存地址在 a1，初始累加值在 a0，内存中为 64 位数，地址对齐；实现 a0←a0+M64[a1]，模 $2^{64}$ 相加。写汇编（3 分），列每条指令需要的寄存器堆、ALU、数据内存及写回路径（8 分）；说明为何标准 RISC-V 不能用一条普通 add 直接读内存（4 分）。</p>",
+            "answer": "1. 汇编代码：\nld t0, 0(a1)\nadd a0, a0, t0\n\n2. 各指令数据通路：\n- ld t0, 0(a1)：寄存器堆读 a1；ALU 计算有效地址 a1 + 0；数据内存执行 64 位读（MemRead = 1, MemWrite = 0）；写回路径选择数据内存输出并写入寄存器 t0（RegWrite = 1）。\n- add a0, a0, t0：寄存器堆读 a0 与 t0；ALU 执行 64 位加法求和（a0 + t0，自然模 $2^{64}$）；不访问数据内存（MemRead = 0, MemWrite = 0）；写回路径选择 ALU 结果并写入寄存器 a0（RegWrite = 1）。\n\n3. 原因：标准 RISC-V 基础 ISA 采用 load/store 架构，R 型运算指令 add 的两个源操作数和目标操作数编码字段均为寄存器编号，不能直接寻址或读取内存；所有内存读写操作必须由专门的 load/store 指令完成。",
+            "explanation": "评分要点：\n1. 汇编实现（3 分）：先用 ld t0, 0(a1) 从对齐地址 a1 读取 64 位双字到临时寄存器 t0，再用 add a0, a0, t0 完成 64 位模 $2^{64}$ 加法并存回 a0。\n2. ld 数据通路（4 分）：寄存器堆读 a1，ALU 算 a1 + 0，数据内存读 64 位，写回选择内存并写 t0。\n3. add 数据通路（4 分）：寄存器堆读 a0 与 t0，ALU 求和，MemRead = MemWrite = 0，写回选择 ALU 并写 a0。\n4. 架构原因（4 分）：RISC-V 基础 ISA 为 load/store 结构，add 的两个源操作数均为寄存器编号，不具备访存字段与访存通路，内存操作只能由 load/store 指令执行。",
+            "sourcePages": [
+              4
+            ],
+            "id": "co-undated-q18"
+          }
+        ]
+      }
+    ]
+  }
+]

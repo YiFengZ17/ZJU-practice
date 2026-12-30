@@ -6,7 +6,7 @@ try {
   const p = await browser.newPage();
   await p.goto(process.env.BASE_URL || "http://127.0.0.1:5173");
   const report = await p.evaluate(async () => {
-    const { rich, math } = await import("/src/content.js");
+    const { rich, math, escapeText: esc, cleanTitle } = await import("/src/content.js");
     const sets = (
       await Promise.all(
         ["exams", "pintia"].map((f) =>
@@ -16,10 +16,16 @@ try {
     ).flat();
     const oopCourses = await fetch("/data/courses.json").then((r) => r.json());
     const oopSets = oopCourses.flatMap((c) => c.sets);
+    const paperCourses = await fetch("/data/papers.json").then((r) => {
+      if (!r.ok) throw new Error("/data/papers.json " + r.status);
+      return r.json();
+    });
+    const paperSets = paperCourses.flatMap((c) => c.sets);
 
     const report = {
       adsCount: 0,
       oopCount: 0,
+      paperCount: 0,
       images: 0,
       issues: [],
       formulas: 0,
@@ -83,9 +89,66 @@ try {
       }
     }
 
+    for (const id of ["NA", "CO"]) {
+      if (!paperCourses.some((c) => c.id === id))
+        report.issues.push(`missing course in papers.json: ${id}`);
+    }
+    for (const c of paperCourses) {
+      for (const s of c.sets) {
+        for (const q of s.questions) {
+          const stemEl = document.createElement("div");
+          stemEl.innerHTML = rich(q.html || "");
+          math(stemEl);
+          const optEl = document.createElement("div");
+          optEl.innerHTML = (q.options || [])
+            .map((o) => `<div>${rich(o)}</div>`)
+            .join("");
+          math(optEl, { inlineOnly: true });
+          const answerText = Array.isArray(q.answer)
+            ? q.answer
+                .map((a, k) => `[${k + 1}] ${Array.isArray(a) ? (q.inferred ? a[0] : a.join(" / ")) : a}`)
+                .join("\n")
+            : String(q.answer ?? "");
+          const explainHtml = esc(q.explanation || "").replace(
+            /`([^`\n]+)`/g,
+            "<code>$1</code>",
+          );
+          const reviewEl = document.createElement("div");
+          reviewEl.innerHTML =
+            `<div class="review-ans">${esc(answerText)}</div>` +
+            `<div class="review-explain">${explainHtml}</div>`;
+          math(reviewEl);
+
+          report.paperCount++;
+          for (const [part, node] of [
+            ["stem", stemEl],
+            ["options", optEl],
+            ["review", reviewEl],
+          ]) {
+            report.formulas += node.querySelectorAll(".katex").length;
+            const kErr = node.querySelectorAll(".katex-error").length;
+            if (kErr) {
+              report.errors += kErr;
+              report.issues.push(
+                `${c.id} ${part} katex error: ${s.id} ${q.label || q.id}`,
+              );
+            }
+          }
+          if (q.type === "fill") {
+            const gaps = stemEl.querySelectorAll(".gap").length;
+            if (gaps !== q.answer.length)
+              report.issues.push(
+                `${c.id} fill gap mismatch: ${s.id} ${q.label || q.id} (${gaps} vs ${q.answer.length})`,
+              );
+          }
+        }
+      }
+    }
+
     // Regression bb9b902: all public titles plus generated delimiter/markup combinations.
-    const {cleanTitle} = await import("/src/content.js");
-    const titles = [...sets,...oopSets].flatMap(s => s.questions.map(q => q.title || ""));
+    const titles = [...sets, ...oopSets, ...paperSets].flatMap((s) =>
+      s.questions.map((q) => q.title || ""),
+    );
     const html = document.createElement("div");
     for (const tag of ["th","td","strong","h1"]) {
       for (const [l,r] of [["$$","$$"], ["$","$"], ["\\[","\\]"], ["\\(","\\)"]]) {

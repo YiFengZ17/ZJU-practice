@@ -148,15 +148,16 @@ export function highlightCppLine(rawLine, state) {
   return out;
 }
 
-export function buildCodeCardHtml(rawCode, lang = "C++", gapHtmlMap = null) {
+export function buildCodeCardHtml(rawCode, lang = "", gapHtmlMap = null) {
   let clean = String(rawCode ?? "").replace(/\r\n/g, "\n");
   // Trim single leading/trailing blank line common in <pre><code>
   clean = clean.replace(/^\n/, "").replace(/\n$/, "");
   const lines = clean.split("\n");
+  const useCpp = lang === "C++" || lang === "C";
   const state = { inBlockComment: false };
   const rows = lines
     .map((line, idx) => {
-      let html = highlightCppLine(line, state);
+      let html = useCpp ? highlightCppLine(line, state) : escapeText(line);
       if (gapHtmlMap) {
         html = html.replace(/@@PTA_GAP_(\d+)@@/g, (_, id) => gapHtmlMap[id] || "");
       }
@@ -165,7 +166,7 @@ export function buildCodeCardHtml(rawCode, lang = "C++", gapHtmlMap = null) {
     .join("");
   return `<div class="pta-code-card" data-raw="${escapeText(clean.replace(/@@PTA_GAP_\d+@@/g, "________"))}">
     <div class="pta-code-head">
-      <span class="pta-code-lang">[ ${escapeText(lang)} ]</span>
+      <span class="pta-code-lang">${lang ? `[ ${escapeText(lang)} ]` : "代码"}</span>
       <div class="pta-code-tools">
         <button type="button" data-code-act="copy">复制内容</button>
         <button type="button" data-code-act="wrap">格式</button>
@@ -177,15 +178,21 @@ export function buildCodeCardHtml(rawCode, lang = "C++", gapHtmlMap = null) {
   </div>`;
 }
 
-function detectLang(pre) {
+function detectLang(pre, fallback = "") {
   const code = pre.querySelector("code");
   const cls = (code?.className || pre.className || "").toLowerCase();
-  if (cls.includes("python") || cls.includes("py")) return "Python";
-  if (cls.includes("java")) return "Java";
-  if (cls.includes("c++") || cls.includes("cpp") || cls.includes("cxx"))
+  if (/\b(?:language-)?py(?:thon)?\b/.test(cls)) return "Python";
+  if (/\b(?:language-)?java\b/.test(cls)) return "Java";
+  if (cls.includes("c++") || /\b(?:language-)?(?:cpp|cxx)\b/.test(cls))
     return "C++";
-  if (cls.includes("language-c")) return "C";
-  return "C++";
+  if (/\b(?:language-)?c\b/.test(cls)) return "C";
+  if (cls.includes("riscv") || cls.includes("risc-v")) return "RISC-V";
+  if (cls.includes("mips")) return "MIPS";
+  if (cls.includes("verilog")) return "Verilog";
+  if (cls.includes("matlab")) return "MATLAB";
+  if (/\b(?:language-)?(?:asm|assembly)\b/.test(cls)) return "Assembly";
+  if (cls.includes("pseudo")) return "伪代码";
+  return fallback;
 }
 
 export function makeBlankHtml(idx, q, qIndex, value, locked, detail) {
@@ -222,7 +229,7 @@ export function makeBlankHtml(idx, q, qIndex, value, locked, detail) {
   return `<span class="pta-blank-wrap${stateCls}"><input type="text" class="pta-blank-input" data-q="${qIndex}" data-fill="${idx}" value="${escapeText(val)}" placeholder="填空 ${idx + 1}" aria-label="第${idx + 1}空" style="width:${minChars}ch" ${locked ? "readonly" : ""} autocomplete="off" spellcheck="false"><span class="pta-blank-tag">${escapeText(scoreTag)}</span></span>${hint}`;
 }
 
-export function enhanceStem(container, q, qIndex, value, locked, detail) {
+export function enhanceStem(container, q, qIndex, value, locked, detail, defaultLang = "") {
   // First assign deterministic sequential index to every .gap in document order
   const allGaps = [...container.querySelectorAll(".gap")];
   allGaps.forEach((gap, idx) => {
@@ -231,7 +238,7 @@ export function enhanceStem(container, q, qIndex, value, locked, detail) {
 
   // Upgrade every <pre> into a PTA framed line-numbered code card, preserving inline blanks!
   for (const pre of [...container.querySelectorAll("pre")]) {
-    const lang = detectLang(pre);
+    const lang = detectLang(pre, defaultLang);
     const gapHtmlMap = {};
     const clone = pre.cloneNode(true);
     clone.querySelectorAll(".gap").forEach((gap) => {

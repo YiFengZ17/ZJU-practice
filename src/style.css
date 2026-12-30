@@ -123,6 +123,7 @@ header {
   gap: 8px;
 }
 .title {
+  flex: 1 1 auto;
   font-size: 18px;
   font-weight: 500;
   color: var(--ink-strong);
@@ -629,12 +630,16 @@ footer,
   max-width: 920px;
   margin: 24px auto;
 }
+#rows {
+  overflow-x: auto;
+}
 .exam-card {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 24px 28px;
   background: #fff;
   margin-bottom: 18px;
+  overflow-x: auto;
 }
 .exam-card h1 {
   font-size: 20px;
@@ -669,11 +674,32 @@ footer,
   margin: 0 auto;
   padding: 4px 8px 24px;
 }
+.paper-note {
+  margin: 14px 4px 4px;
+  padding: 12px 16px;
+  border: 1px solid #d9e7fa;
+  border-radius: 6px;
+  background: #f5f9ff;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.paper-note strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--blue);
+}
+.paper-note-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .q-card {
   padding: 22px 4px 24px;
   border-bottom: 1px solid var(--line-soft);
   scroll-margin-top: calc(var(--top) + 46px);
   font-size: var(--size);
+  min-width: 0;
 }
 .q-card:last-child {
   border-bottom: 0;
@@ -723,6 +749,12 @@ footer,
   font-weight: 600;
   color: var(--ink-strong);
 }
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
 .q-head .katex-display,
 .data .katex-display,
 .pager .katex-display {
@@ -735,6 +767,9 @@ footer,
   line-height: 1.72;
   color: var(--ink);
   overflow-wrap: anywhere;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px 0;
 }
 .stem p {
   margin: 0 0 10px;
@@ -762,13 +797,23 @@ footer,
   border-radius: 3px;
   font-size: 0.91em;
 }
-.stem table:not(.pta-code-table) {
+.stem table:not(.pta-code-table),
+.option-body table,
+.review table:not(.pta-code-table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   margin: 10px 0;
   font-size: 0.95em;
 }
 .stem table:not(.pta-code-table) td,
-.stem table:not(.pta-code-table) th {
+.stem table:not(.pta-code-table) th,
+.option-body table td,
+.option-body table th,
+.review table:not(.pta-code-table) td,
+.review table:not(.pta-code-table) th {
   border: 1px solid #dfe3e8;
   padding: 6px 10px;
 }
@@ -977,11 +1022,12 @@ footer,
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .opts-grid.cols-1 {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 .option {
   display: flex;
   width: 100%;
+  min-width: 0;
   padding: 7px 6px;
   border-radius: 5px;
   text-align: left;
@@ -1035,7 +1081,10 @@ footer,
   flex: none;
 }
 .option-body {
+  flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   line-height: 1.6;
 }
 .option-body p {
@@ -1101,6 +1150,8 @@ footer,
   padding: 14px 18px;
   font-size: 14px;
   border: 1px solid #eef0f3;
+  min-width: 0;
+  max-width: 100%;
 }
 .verdict-grid {
   display: grid;
@@ -1155,11 +1206,14 @@ footer,
   padding: 8px 12px;
   margin: 6px 0 8px;
   color: #1f2329;
+  overflow-x: auto;
 }
 .review-explain {
   color: #3f4752;
   line-height: 1.68;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
 }
 .orig-scans {
   margin-top: 10px;
@@ -1534,6 +1588,9 @@ output:not(:empty) {
     min-width: 0;
     padding: 0 8px;
   }
+  .tools .round {
+    padding: 0;
+  }
   article {
     padding: 0 12px 84px;
   }
@@ -1544,7 +1601,7 @@ output:not(:empty) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .opts-grid.cols-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pta-split {
     grid-template-columns: 1fr;
@@ -1553,6 +1610,25 @@ output:not(:empty) {
   }
 }
 @media (max-width: 600px) {
+  header {
+    padding: 0 6px;
+    gap: 6px;
+  }
+  .title {
+    font-size: 14px;
+  }
+  .round {
+    width: 30px;
+    height: 30px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools .border {
+    height: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
   .data:has(.bar) :is(td, th):nth-child(3),
   .data:has(.bar) :is(td, th):nth-child(5),
   .rate,
@@ -1572,10 +1648,10 @@ output:not(:empty) {
     width: 120px;
   }
   .opts-tf {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .opts-grid.cols-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .actions button {
     padding: 0 10px;

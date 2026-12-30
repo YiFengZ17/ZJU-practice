@@ -220,6 +220,26 @@ try {
     await inline(".pager strong");
     await inline("#wsLeftScroll h1");
   }
+  // Both new banks must be usable from public course links, without private PDFs.
+  for (const [course, count, exam] of [
+    ["NA", 3, "na-2024-final"],
+    ["CO", 7, "co-2025-recall"],
+  ]) {
+    await p.goto((process.env.BASE_URL || "http://127.0.0.1:5173") + "#" + course);
+    await p.waitForSelector('[data-action=open][data-value="' + exam + '"]');
+    assert.equal(await p.locator(".row").count(), count);
+    await click("open", exam);
+    await p.waitForSelector(".paper-note");
+    await p.locator(".option").first().click();
+    await p.waitForSelector(".review");
+    await click("switch-cat", "填空题");
+    await p.locator(".pta-blank-input").first().fill("test");
+    await click("finish");
+    await p.waitForSelector(".summary-card");
+    await click("jump");
+    assert.equal(await p.locator(".katex-error").count(), 0);
+    assert.equal(await p.locator(".inferred-tag").count() > 0, course === "NA");
+  }
   assert.deepEqual(errors, []);
   console.log("browser ok, full ADS:", full);
 } finally {

@@ -5,7 +5,7 @@ import { adapt, answered, blankMatch, gradeDetail, hasProgress, scorePaper } fro
 import { questionKey, remap } from "../src/progress.js";
 
 const bank = (name) => JSON.parse(readFileSync("public/data/" + name + ".json"));
-const sets = [...adapt(bank("exams"), bank("pintia")), ...bank("courses").flatMap((c) => c.sets)];
+const sets = [...adapt(bank("exams"), bank("pintia")), ...[...bank("courses"), ...bank("papers")].flatMap((c) => c.sets)];
 const leaked = new Set([
   "2100121644972277760",
   "2101572333522403330",

@@ -112,3 +112,38 @@ test("公开静态 OOP 题库结构与行内填空校验", { skip: !existsSync("
     }
   }
 });
+
+test("公开静态 NA 与 CO 题库结构、分值与填空校验", () => {
+  const papers = read("public/data/papers.json");
+  assert.equal(new Set(papers.map((c) => c.id)).size, papers.length);
+  const qIds = new Set();
+  for (const [id, expectedSets] of [
+    ["NA", 3],
+    ["CO", 7],
+  ]) {
+    const course = papers.find((c) => c.id === id);
+    assert.ok(course && course.name, `missing course ${id}`);
+    assert.equal(course.sets.length, expectedSets, `${id} sets length`);
+    validate(course.sets);
+    for (const s of course.sets) {
+      const totalScore = s.questions.reduce((sum, q) => sum + Number(q.score || 0), 0);
+      assert.ok(
+        Math.abs(totalScore - 100) < 1e-6,
+        `${id} ${s.id}: total score (${totalScore}) !== 100`,
+      );
+      for (const q of s.questions) {
+        assert.ok(q.id, `${id} ${s.id} ${q.label || ""}: missing id`);
+        assert.ok(!qIds.has(q.id), `duplicate question id: ${q.id}`);
+        qIds.add(q.id);
+        if (q.type === "fill") {
+          const inputs = (String(q.html || "").match(/<input\b[^>]*>/gi) || []).length;
+          assert.equal(
+            inputs,
+            q.answer.length,
+            `${s.id} ${q.label}: <input> count (${inputs}) !== answer.length (${q.answer.length})`,
+          );
+        }
+      }
+    }
+  }
+});
